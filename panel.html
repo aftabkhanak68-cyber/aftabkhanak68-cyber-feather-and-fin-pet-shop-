@@ -1,0 +1,1517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f6f5c">
+<title>Feather & Fin · Business Panel</title>
+<style>
+[hidden]{display:none!important}
+:root{--bg:#f4f7f5;--card:#fff;--ink:#1c2b26;--muted:#6b7b75;--brand:#1f6f5c;--danger:#c0392b;--ok:#2e8b57;--warn:#d68910;--info:#2980b9;--line:#e1e8e4}
+@media (prefers-color-scheme:dark){:root{--bg:#101815;--card:#18231f;--ink:#e8f2ee;--muted:#8fa39b;--line:#263630}}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;padding-bottom:env(safe-area-inset-bottom,0px)}
+header{background:var(--brand);color:#fff;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+header h1{font-size:16px;margin:0}
+header small{opacity:.85;font-size:12px}
+#tabs{display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:58px;z-index:4;scrollbar-width:none}
+#tabs button{flex:0 0 auto;padding:12px 14px;border:0;background:none;color:var(--muted);font-weight:600;font-size:14px;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+#tabs button.on{color:var(--brand);border-bottom-color:var(--brand)}
+main{padding:14px;max-width:760px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi span{color:var(--muted);font-size:12px;display:block}
+.kpi b{font-size:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:4px 0}
+.muted{color:var(--muted);font-size:13px}
+.badge{color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:99px;white-space:nowrap;display:inline-block}
+button,.btn{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px;font-size:14px;text-decoration:none;display:inline-block}
+.primary{background:var(--brand);color:#fff;border:0;border-radius:12px;padding:12px;font-size:15px;font-weight:700;width:100%;margin:6px 0}
+.small{padding:5px 10px;font-size:13px}
+.danger{color:var(--danger)!important}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px;margin:3px 0 8px}
+input[type=number]{font-variant-numeric:tabular-nums}
+label{font-size:12px;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.list>div{border-bottom:1px solid var(--line);padding:10px 0}
+.list>div:last-child{border-bottom:0}
+h3{font-size:15px;margin:4px 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-weight:600;font-size:12px}
+.r{text-align:right}
+.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.chart{display:flex;align-items:flex-end;gap:8px;height:120px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--muted)}
+.chart i{width:100%;background:var(--brand);border-radius:6px 6px 0 0;min-height:2px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;scrollbar-width:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px}
+.chips button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+#lock{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock .card{width:100%;max-width:340px;text-align:center}
+#pinerr{color:var(--danger);font-size:13px;min-height:18px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1c2b26;color:#fff;padding:10px 16px;border-radius:99px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;z-index:20;max-width:90%}
+#toast.show{opacity:1}
+#print{display:none}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:30}
+.sheet{background:var(--card);border-radius:16px;padding:16px;max-width:480px;width:100%;max-height:90vh;overflow:auto}
+@media print{
+  body *{visibility:hidden}
+  #print,#print *{visibility:visible}
+  #print{display:block;position:absolute;left:0;top:0;width:100%;padding:24px;color:#000;background:#fff;font-size:13px}
+  #print table{width:100%;border-collapse:collapse}
+  #print th,#print td{border-bottom:1px solid #ccc;padding:5px;text-align:left}
+  #print .r{text-align:right}
+}
+/* ===== Nature theme: greens, sunlit gold, sky and earth ===== */
+:root{--bg:#f3f8ef;--card:#ffffff;--ink:#23372b;--muted:#5f7a68;--brand:#2d7a4f;--brand2:#7bc47f;--accent:#f4a261;--danger:#d1495b;--ok:#2a9d6b;--warn:#e9a03b;--info:#3a86c8;--line:#d9eadb}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1f17;--card:#16291f;--ink:#e6f4ea;--muted:#9bbfa6;--line:#2a4a37}}
+body{background:radial-gradient(circle at 10% 0%,#dff5e1 0,transparent 40%),radial-gradient(circle at 90% 10%,#fde9c9 0,transparent 35%),var(--bg);background-attachment:fixed;min-height:100vh}
+@media (prefers-color-scheme:dark){body{background:radial-gradient(circle at 10% 0%,#1d3a2a 0,transparent 40%),radial-gradient(circle at 90% 10%,#3a2c1a 0,transparent 35%),var(--bg)}}
+header{background:linear-gradient(135deg,#1f5e3c,#3c9d5d 55%,#8cc84b);box-shadow:0 4px 14px rgba(31,94,60,.25)}
+header h1::before{content:"🌿 "}
+#tabs{border-bottom:none;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+#tabs button{border-bottom:none;border-radius:99px;margin:8px 3px;padding:7px 14px;color:var(--brand)}
+#tabs button.on{background:linear-gradient(135deg,#2d7a4f,#6fbf73);color:#fff;border-bottom:none}
+.card{border:none;border-radius:18px;box-shadow:0 6px 18px rgba(45,122,79,.10);border-left:5px solid var(--brand2)}
+.kpi{border:none;border-radius:18px;box-shadow:0 6px 18px rgba(45,122,79,.10);background:linear-gradient(160deg,#ffffff,#eef9ee)}
+.kpi:nth-child(4n+1){background:linear-gradient(160deg,#e3f6e8,#c8eccf)}
+.kpi:nth-child(4n+2){background:linear-gradient(160deg,#fff4e0,#ffe2b8)}
+.kpi:nth-child(4n+3){background:linear-gradient(160deg,#e2f1fb,#c4e4f7)}
+.kpi:nth-child(4n+4){background:linear-gradient(160deg,#fbe9f0,#f6cfe0)}
+.kpi b{color:var(--brand)}
+.primary{background:linear-gradient(135deg,#2d7a4f,#5fb06a);box-shadow:0 4px 12px rgba(45,122,79,.3)}
+.btn{border:none;background:#eaf6ea;color:#245c3a;border-radius:12px;font-weight:600}
+.btn:hover{filter:brightness(.97)}
+.danger{color:#c0392b!important}
+.badge{box-shadow:0 2px 6px rgba(0,0,0,.12)}
+input,select,textarea{border:1.5px solid var(--line);background:#fbfff9;border-radius:12px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#5fb06a;box-shadow:0 0 0 3px rgba(95,176,106,.2)}
+.chips button{border:none;background:#e8f5e9;color:#2d6b45;font-weight:600}
+.chips button.on{background:linear-gradient(135deg,#f4a261,#e76f51);color:#fff}
+.bar i{background:linear-gradient(90deg,#5fb06a,#f4a261)}
+.chart i{background:linear-gradient(180deg,#f4a261,#2d7a4f);border-radius:10px 10px 0 0}
+.list>div{border-bottom:1px dashed #cfe5cf}
+h3{color:#1f5e3c}
+th{color:#2d7a4f}
+.overlay .sheet{border-top:6px solid #f4a261}
+#lock{background:radial-gradient(circle at 20% 20%,#c8eccf,transparent 45%),radial-gradient(circle at 80% 80%,#ffe2b8,transparent 45%),var(--bg)}
+#lock .card{border-top:6px solid #5fb06a}
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="card">
+    <div style="font-size:40px">🐾</div>
+    <h3>Feather &amp; Fin · Business Panel</h3>
+    <p class="muted">Enter your PIN to continue</p>
+    <input id="pin" type="password" inputmode="numeric" placeholder="PIN" onkeydown="if(event.key==='Enter')login()">
+    <button class="primary" onclick="login()">Open panel</button>
+    <div id="pinerr"></div>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header>
+    <div><h1 id="hname">Feather &amp; Fin</h1><small>Business panel</small></div>
+    <button class="btn small" onclick="lockNow()">Lock</button>
+  </header>
+  <nav id="tabs">
+    <button class="on" data-t="home" onclick="setTab('home')">Home</button>
+    <button data-t="bill" onclick="setTab('bill')">Sell</button>
+    <button data-t="inv" onclick="setTab('inv')">Stock</button>
+    <button data-t="cat" onclick="setTab('cat')">Share</button>
+    <button data-t="web" onclick="setTab('web')">Website</button>
+    <button data-t="crm" onclick="setTab('crm')">Customers</button>
+    <button data-t="exp" onclick="setTab('exp')">Money</button>
+    <button data-t="rep" onclick="setTab('rep')">Reports</button>
+    <button data-t="set" onclick="setTab('set')">Settings</button>
+  </nav>
+
+  <main>
+    <!-- HOME -->
+    <section id="s-home">
+      <div class="grid" id="kpis"></div>
+      <div class="card">
+        <h3>Quick actions</h3>
+        <div class="grid" style="margin:0">
+          <button class="btn" onclick="setTab('bill')">🧾 New bill</button>
+          <button class="btn" onclick="openInv()">🐦 Add item</button>
+          <button class="btn" onclick="setTab('cat')">📤 Share catalogue</button>
+          <button class="btn" onclick="setTab('exp')">💸 Add expense</button>
+        </div>
+      </div>
+      <details class="card" style="padding:12px 14px">
+        <summary style="font-weight:700;cursor:pointer;color:var(--brand)">Show charts and details</summary>
+      <div class="card"><h3>Sales vs expenses, last 30 days</h3><div id="d-trend"></div></div>
+      <div class="grid">
+        <div class="card"><h3>Net margin, this month</h3><div id="d-ring"></div></div>
+        <div class="card"><h3>Stock health</h3><div id="d-stock"></div></div>
+        <div class="card"><h3>Sales by category, this month</h3><div id="d-cats"></div></div>
+        <div class="card"><h3>Customer pipeline</h3><div id="d-funnel"></div></div>
+        <div class="card"><h3>Payments, this month</h3><div id="d-pay"></div></div>
+        <div class="card"><h3>Top items, this month</h3><div id="d-top"></div></div>
+      </div>
+      </details>
+      <div class="card"><h3>Follow-ups due</h3><div id="h-follow" class="list"></div></div>
+      <div class="card"><h3>Reorder reminders (no purchase in 30+ days)</h3><div id="h-reorder" class="list"></div></div>
+      <div class="card"><h3>Low or sold-out stock</h3><div id="h-stock" class="list"></div></div>
+      <div class="card"><h3>Sales, last 7 days</h3><div id="h-chart"></div></div>
+      <div class="card"><h3>Recent bills</h3><div id="h-bills" class="list"></div></div>
+    </section>
+
+    <!-- BILLING -->
+    <section id="s-bill" hidden>
+      <div class="card">
+        <h3>New bill</h3>
+        <label>Existing customer (optional)</label>
+        <select id="b-cust" onchange="pickCust(this.value)"></select>
+        <div class="two">
+          <div><label>Customer name</label><input id="b-name" oninput="draft.name=this.value"></div>
+          <div><label>Phone</label><input id="b-phone" inputmode="tel" oninput="draft.phone=this.value"></div>
+        </div>
+        <label>Address</label>
+        <input id="b-addr" oninput="draft.addr=this.value">
+        <div class="two">
+          <div><label>Item</label><select id="b-item"></select></div>
+          <div><label>Qty</label><input id="b-qty" type="number" value="1" min="1"></div>
+        </div>
+        <button class="btn" style="width:100%" onclick="addLine()">+ Add item</button>
+        <div id="b-lines" style="margin-top:10px"></div>
+        <div class="two">
+          <div><label>Discount (₹)</label><input id="b-disc" type="number" inputmode="numeric" oninput="draft.discount=+this.value||0;renderTotals()"></div>
+          <div><label>Payment method</label>
+            <select id="b-method" onchange="draft.method=this.value;renderTotals()">
+              <option>Cash</option><option>UPI</option><option>Card</option><option>Credit (pay later)</option>
+            </select></div>
+        </div>
+        <label>Amount paid now (₹), blank = full payment</label>
+        <input id="b-paid" type="number" inputmode="numeric" oninput="draft.paid=this.value===''?null:+this.value;renderTotals()">
+        <label>Note</label>
+        <input id="b-note" oninput="draft.note=this.value">
+        <div id="b-totals" class="card" style="margin:10px 0"></div>
+        <div class="two">
+          <button class="btn" style="padding:12px" onclick="saveBill('save')">Save bill</button>
+          <button class="primary" style="margin:0" onclick="saveBill('print')">Save &amp; print</button>
+        </div>
+        <button class="btn" style="width:100%;margin-top:8px;padding:12px" onclick="saveBill('wa')">Save &amp; send on WhatsApp</button>
+        <button class="muted" style="background:none;border:0;margin-top:6px" onclick="resetDraft()">Clear bill</button>
+      </div>
+
+      <div class="card"><h3>Open orders from website</h3><div id="b-orders" class="list"></div></div>
+
+      <div class="card">
+        <h3>Bills</h3>
+        <input id="b-search" placeholder="Search bill no., name or phone" oninput="renderBills()">
+        <div id="b-list" class="list"></div>
+      </div>
+    </section>
+
+    <!-- INVENTORY -->
+    <section id="s-inv" hidden>
+      <button class="primary" onclick="openInv()">+ Add pet or product</button>
+      <div class="card" id="inv-form" hidden>
+        <h3 id="inv-title">New item</h3>
+        <label>Choose from animal and bird library</label>
+        <select id="iSpecies" onchange="pickSpecies(this.value)"></select>
+        <div class="row"><span class="muted">Ready image:</span><span id="iTile" style="font-size:36px">🐾</span></div>
+        <p class="muted" style="font-size:12px;margin:0 0 8px">Many species are protected under India's Wildlife (Protection) Act, 1972. Check the legal status and papers before listing.</p>
+        <label>Name</label><input id="iName">
+        <div class="two">
+          <div><label>Category</label><select id="iCat"></select></div>
+          <div><label>Selling price (₹)</label><input id="iPrice" type="number" inputmode="numeric"></div>
+        </div>
+        <div class="two">
+          <div><label>Your cost (₹)</label><input id="iCost" type="number" inputmode="numeric"></div>
+          <div><label>Stock count</label><input id="iStock" type="number" inputmode="numeric"></div>
+        </div>
+        <div class="two">
+          <div><label>Low-stock alert at</label><input id="iLow" type="number" inputmode="numeric" value="2"></div>
+          <div><label>Note (age, size, etc.)</label><input id="iNote"></div>
+        </div>
+        <div class="two" style="margin-top:4px">
+          <button class="btn" onclick="quickAssist()">⚡ Smart suggest</button>
+        </div>
+        <div id="aiOut"></div>
+        <div class="two" style="margin-top:4px">
+          <button class="btn" onclick="useTile()">Use ready image</button>
+          <button class="btn" onclick="enhancePhoto()">Enhance my photo</button>
+        </div>
+        <div class="two" style="margin-top:6px">
+          <button class="btn" onclick="findPhoto('commons')">Find free photo (Wikimedia)</button>
+          <button class="btn" onclick="findPhoto('pexels')">Find photo (Pexels)</button>
+        </div>
+        <p class="muted" style="font-size:12px">Internet photos are not copied automatically, to respect copyright. Download a photo you have the right to use, upload it below, then enhance it.</p>
+        <label>Photo (AI reads it and fills in details)</label>
+        <input id="iPhoto" type="file" accept="image/*" onchange="readPhoto(this)">
+        <img id="iPreview" alt="" hidden style="width:100%;max-height:200px;object-fit:cover;border-radius:12px;margin-bottom:10px">
+        <div class="row">
+          <button class="btn" onclick="closeInv()">Cancel</button>
+          <button class="primary" style="width:auto;margin:0" onclick="saveItem()">Save item</button>
+        </div>
+      </div>
+      <input id="invQ" placeholder="Search items" oninput="renderInv()" style="margin-top:6px">
+      <div class="chips" id="invChips"></div>
+      <div id="inv-list"></div>
+    </section>
+
+    <!-- CATALOGUE -->
+    <section id="s-cat" hidden>
+      <div class="card">
+        <h3>Send catalogue to customers</h3>
+        <p class="muted">Builds your full catalogue from Inventory. Sold-out items are hidden automatically.</p>
+        <button class="primary" onclick="shareCatalogue()">📤 Share catalogue with photos (WhatsApp)</button>
+        <div class="two">
+          <button class="btn" onclick="copyCatalogue()">Copy text</button>
+          <button class="btn" onclick="printCatalogue()">Print / save PDF</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Customer-by-customer send</h3>
+        <p class="muted" id="bc-info"></p>
+        <button class="primary" onclick="sendNextCustomer()">Send to next customer on WhatsApp</button>
+        <button class="btn" style="width:100%" onclick="resetBroadcast()">Start list again</button>
+      </div>
+      <div class="card">
+        <h3>Smart fill</h3>
+        <p class="muted">Adds a standard description and a suggested price to items that don't have them yet, based on your cost and similar items. You check everything before sharing.</p>
+        <button class="btn" style="width:100%" onclick="smartFillAll()">⚡ Smart fill all items</button>
+        <div id="bulk-out" class="muted" style="margin-top:8px"></div>
+      </div>
+      <div class="card"><h3>Catalogue preview</h3><pre id="cat-preview" style="white-space:pre-wrap;font:inherit;font-size:14px;margin:0"></pre></div>
+    </section>
+
+    <!-- CRM -->
+    <section id="s-crm" hidden>
+      <div class="chips" id="crmChips"></div>
+      <div class="row" style="margin-bottom:10px">
+        <input id="crmQ" placeholder="Search name, phone or address" oninput="renderCrm()" style="margin:0;flex:1">
+      </div>
+      <button class="primary" onclick="openCustForm()">+ Add customer</button>
+      <div class="card" id="cust-form" hidden>
+        <h3 id="cust-title">New customer</h3>
+        <label>Name</label><input id="cName">
+        <div class="two">
+          <div><label>Phone</label><input id="cPhone" inputmode="tel"></div>
+          <div><label>Source</label>
+            <select id="cSource"><option>Walk-in</option><option>Instagram</option><option>Facebook</option><option>Google</option><option>WhatsApp</option><option>Referral</option><option>Other</option></select></div>
+        </div>
+        <label>Address</label><input id="cAddr">
+        <div class="two">
+          <div><label>Stage</label><select id="cStage"></select></div>
+          <div><label>Follow-up date</label><input id="cFollow" type="date"></div>
+        </div>
+        <div id="cNoteWrap"><label>First note</label><input id="cNote" placeholder="e.g. Wants a pair of budgies for Diwali"></div>
+        <div class="row">
+          <button class="btn" onclick="closeCustForm()">Cancel</button>
+          <button class="primary" style="width:auto;margin:0" onclick="saveCust()">Save customer</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:10px"><div id="crmStats" class="muted"></div></div>
+      <div id="crm-list"></div>
+    </section>
+
+    <!-- EXPENSES -->
+    <section id="s-exp" hidden>
+      <div class="card">
+        <h3>Add expense</h3>
+        <div class="two">
+          <div><label>Date</label><input id="eDate" type="date"></div>
+          <div><label>Category</label><select id="eCat"></select></div>
+        </div>
+        <div class="two">
+          <div><label>Amount (₹)</label><input id="eAmt" type="number" inputmode="numeric"></div>
+          <div><label>Note</label><input id="eNote"></div>
+        </div>
+        <button class="primary" onclick="saveExp()">Save expense</button>
+      </div>
+      <div class="card"><h3>This month by category</h3><div id="exp-cats"></div></div>
+      <div class="card"><h3>Recent expenses</h3><div id="exp-list" class="list"></div></div>
+    </section>
+
+    <!-- REPORTS -->
+    <section id="s-rep" hidden>
+      <div class="chips" id="repChips"></div>
+      <div class="grid" id="rep-kpis"></div>
+      <div class="card"><h3>Top items</h3><div id="rep-items"></div></div>
+      <div class="card"><h3>Top customers</h3><div id="rep-cust"></div></div>
+      <div class="card"><h3>Payment methods</h3><div id="rep-pay"></div></div>
+      <button class="btn" style="width:100%;padding:12px" onclick="printReport()">Print report</button>
+    </section>
+
+    <!-- WEBSITE: everything the public site shows, managed here -->
+    <section id="s-web" hidden>
+      <div class="card">
+        <h3>Shop details on the website</h3>
+        <p class="muted">Changes here go live on the website within seconds once you are signed in.</p>
+        <label>Shop name</label><input id="wName">
+        <label>Address</label><input id="wAddr">
+        <div class="two">
+          <div><label>Phone</label><input id="wPhone"></div>
+          <div><label>Email</label><input id="wEmail" placeholder="shop email"></div>
+        </div>
+        <label>Opening hours</label><input id="wHours" placeholder="e.g. Mon to Sat 10 am to 9 pm">
+        <label>Main headline</label><input id="wHead">
+        <label>Short tagline</label><input id="wTag">
+        <label>Offer banner (leave blank for none)</label><input id="wOffer" placeholder="e.g. 10% off fish food this week">
+        <label>UPI ID (for Pay by UPI, leave blank to hide)</label><input id="wUpi" placeholder="name@bank">
+        <label>Google review link (leave blank to hide)</label><input id="wReview" placeholder="https://g.page/...">
+      </div>
+      <div class="card">
+        <h3>Delivery and returns</h3>
+        <label>Delivery area</label><input id="wArea" placeholder="e.g. Dombivali and nearby">
+        <label>Delivery charge</label><input id="wCharge" placeholder="e.g. Free above ₹500">
+        <div class="two">
+          <div><label>Live animal return (hours)</label><input id="wLiveHrs" type="number" inputmode="numeric"></div>
+          <div><label>Food return (days)</label><input id="wFoodDays" type="number" inputmode="numeric"></div>
+        </div>
+        <label>Accessories return (days)</label><input id="wAccDays" type="number" inputmode="numeric">
+      </div>
+      <div class="card">
+        <h3>Grievance officer (complaints)</h3>
+        <div class="two">
+          <div><label>Name</label><input id="wGrvName"></div>
+          <div><label>Mobile</label><input id="wGrvPhone" inputmode="tel"></div>
+        </div>
+        <label>Email</label><input id="wGrvEmail">
+      </div>
+      <div class="card">
+        <h3>Home page highlights</h3>
+        <p class="muted">Four short boxes shown at the top of the home page. Clear a box to hide it.</p>
+        <div id="wPerks"></div>
+      </div>
+            <div class="card">
+        <h3>Licences and documents</h3>
+        <p class="muted">Upload each licence or registration. Tick "Show on website" only for documents you want customers to see. Do not upload papers that show Aadhaar or PAN numbers. Cover those parts first.</p>
+        <label>Type</label>
+        <select id="lType"><option>Trade licence</option><option>Shops and Establishments</option><option>GST certificate</option><option>Udyam registration</option><option>Wildlife or exotic species papers</option><option>Other</option></select>
+        <div class="two"><div><label>Number</label><input id="lNum"></div><div><label>Valid till</label><input id="lValid" type="date"></div></div>
+        <label>File (photo or PDF, up to 1 MB)</label>
+        <input id="lFile" type="file" accept="image/*,application/pdf" onchange="readLicFile(this)">
+        <label style="display:flex;gap:10px;align-items:center;color:var(--ink)"><input type="checkbox" id="lShow" style="width:20px;height:20px"> Show on website</label>
+        <button class="primary" onclick="saveLicence()">Save licence</button>
+        <div id="lic-list" class="list" style="margin-top:10px"></div>
+      </div>
+
+      <button class="primary" onclick="saveWeb()">Save website changes</button>
+      <div class="card" style="margin-top:12px">
+        <h3>Publish to the website</h3>
+        <p class="muted">Tap the button below. It downloads <b>website-data.js</b>. Upload that file to the website folder on GitHub (replace the old one). Do this after any change to stock, prices, highlights, licences or contact details.</p>
+        <button class="btn" style="width:100%" onclick="downloadWebsite()">Download website-data.js</button>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="s-set" hidden>
+      <div class="card">
+        <h3>Shop details</h3>
+        <label>Shop name</label><input id="sName">
+        <label>Address</label><input id="sAddr">
+        <div class="two">
+          <div><label>Phone</label><input id="sPhone"></div>
+          <div><label>UPI ID (shown on bills)</label><input id="sUpi" placeholder="name@upi"></div>
+        </div>
+        <div class="two">
+          <div><label>Invoice prefix</label><input id="sPrefix"></div>
+          <div><label>Next invoice number</label><input id="sSeq" type="number" inputmode="numeric"></div>
+        </div>
+        <label>Bill footer message</label><input id="sFooter">
+        <label>Owner PIN</label><input id="sPin" type="password" inputmode="numeric">
+        <button class="primary" onclick="saveSettings()">Save settings</button>
+      </div>
+      <div class="card" hidden>
+        <h3>Backup and restore</h3>
+        <p class="muted">Your data is saved on this device. Copy the backup text regularly and keep it safe. Paste it below to restore on another device.</p>
+        <textarea id="backup" rows="4" readonly onclick="this.select()"></textarea>
+        <textarea id="restore" rows="3" placeholder="Paste backup text here"></textarea>
+        <button class="btn" style="width:100%" onclick="restoreData()">Restore from backup</button>
+      </div>
+      <div class="card">
+        <h3>Danger zone</h3>
+        <button class="btn danger" style="width:100%" onclick="resetAll()">Erase all data and start fresh</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="legal" class="overlay" hidden>
+  <div class="sheet">
+    <h3>⚠️ Legal check before upload</h3>
+    <div id="legal-species" class="muted" style="margin-bottom:6px"></div>
+    <div id="legal-acts"></div>
+    <p class="muted" style="font-size:12px">This is a compliance checklist, not legal advice. Confirm the current rules with your state Forest Department or a lawyer.</p>
+    <div class="two">
+      <button class="btn" onclick="legalCancel()">Cancel</button>
+      <button class="primary" id="legal-ok" style="margin:0" disabled onclick="legalConfirm()">I confirm all</button>
+    </div>
+  </div>
+</div>
+<div id="print"></div>
+<div id="toast"></div>
+
+<script>
+/* ============ constants ============ */
+const KEY = 'ff_biz_v2';
+const CATS = ['Birds','Fish','Dogs & cats','Small animals','Reptiles & amphibians','Exotic on demand','Bird food','Fish food','Pet food','Cages','Tanks & setup','Accessories','Medicine & care','Other'];
+const EM = {'Birds':'🦜','Fish':'🐠','Dogs & cats':'🐕','Small animals':'🐹','Reptiles & amphibians':'🦎','Exotic on demand':'🦚','Bird food':'🌾','Fish food':'🥣','Pet food':'🍖','Cages':'🏠','Tanks & setup':'🫧','Accessories':'🧰','Medicine & care':'💊','Other':'🐾'};
+const EXP_CATS = ['Rent','Electricity','Salary','Transport','Stock purchase','Marketing','Phone & internet','Packaging','Repairs','Miscellaneous'];
+const STAGES = ['lead','contacted','customer','repeat','lost'];
+const SLBL = {lead:['Lead','#8e44ad'], contacted:['Contacted','#2980b9'], customer:['Customer','#2e8b57'], repeat:['Repeat','#1f6f5c'], lost:['Lost','#7f8c8d']};
+const LBL = {demand:['On request','#8e44ad'], out:['Sold out','#c0392b'], low:['Low stock','#d68910'], in:['In stock','#2e8b57']};
+const OSTAT = {new:['New','#2980b9'], confirmed:['Confirmed','#d68910'], delivered:['Delivered','#2e8b57']};
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 10);
+const inr = n => '₹' + Math.round(Number(n || 0)).toLocaleString('en-IN');
+const ymd = (d = new Date()) => new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const daysAgo = n => ymd(new Date(Date.now() - n * 86400000));
+const sum = (arr, k) => arr.reduce((s, x) => s + (+x[k] || 0), 0);
+const digits = p => String(p || '').replace(/\D/g, '');
+const waLink = (phone, text) => { const d = digits(phone); const n = d.length === 10 ? '91' + d : d; return 'https://wa.me/' + n + '?text=' + encodeURIComponent(text || ''); };
+const telLink = phone => { const d = digits(phone); return 'tel:+' + (d.length === 10 ? '91' + d : d); };
+function openLink(url) { const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove(); }
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2000); }
+
+/* ============ data ============ */
+function blank() {
+  return {
+    shop: {name:'Feather & Fin Pet Shop', address:'B205 Opal, Lodha Crown, Manpada, Dombivali East 421204', phone:'8828487615', upi:'', footer:'Thank you for shopping with us!', prefix:'FF', seq:1, pin:'1234'},
+    items: [], customers: [], bills: [], expenses: [], orders: []
+  };
+}
+function seedItems() {
+  const it = (name, cat, stock, note = '') => ({id: uid(), name, cat, price: 0, cost: 0, stock, lowAt: 2, note, photo: ''});
+  return [
+    it('Budgie','Birds',5,'Set price and stock'), it('Cockatiel','Birds',5,'Set price and stock'), it('Lovebird','Birds',5,'Set price and stock'),
+    it('Goldfish','Fish',10,'Set price and stock'), it('Guppy','Fish',10,'Set price and stock'), it('Molly','Fish',10,'Set price and stock'),
+    it('Exotic fish and birds','Exotic on demand',null,'Arranged on request'),
+    it('Bird food (seeds, pellets, treats)','Bird food',5,''), it('Fish food (flakes, pellets)','Fish food',5,''),
+    it('Cages and perches','Cages',3,''), it('Tank setup and installation','Tanks & setup',null,'Service')
+  ];
+}
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && d.shop) return d; } catch (e) {}
+  for (const k of ['ff_snap_0', 'ff_snap_1', 'ff_snap_2']) {
+    try { const s = JSON.parse(localStorage.getItem(k)); if (s && s.data && s.data.shop) return s.data; } catch (e) {}
+  }
+  const b = blank(); b.items = seedItems();
+  try { // carry over the earlier owner panel's items and orders
+    const o = JSON.parse(localStorage.getItem('feather_fin_owner_v1'));
+    if (o && Array.isArray(o.items) && o.items.length) b.items = o.items.map(x => ({cost:0, lowAt:2, ...x}));
+    if (o && Array.isArray(o.orders)) b.orders = o.orders;
+  } catch (e) {}
+  return b;
+}
+let db = load();
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) { toast('Storage full. Remove old photos.'); return; }
+  autoSnapshot();
+  if (window.FFSync) FFSync.onSave(db);
+}
+/* Automatic daily copy kept on this phone (last 3 days, without photos) */
+function autoSnapshot() {
+  const day = ymd();
+  if (localStorage.getItem('ff_snap_day') === day) return;
+  try {
+    const light = {...db, items: db.items.map(i => ({...i, photo: ''})), licences: (db.licences || []).map(l => ({...l, file: ''}))};
+    localStorage.setItem('ff_snap_2', localStorage.getItem('ff_snap_1') || '');
+    localStorage.setItem('ff_snap_1', localStorage.getItem('ff_snap_0') || '');
+    localStorage.setItem('ff_snap_0', JSON.stringify({day, data: light}));
+    localStorage.setItem('ff_snap_day', day);
+  } catch (e) {}
+}
+
+/* ============ login and navigation ============ */
+function login() {
+  if ($('#pin').value === (db.shop.pin || '1234')) {
+    $('#lock').hidden = true; $('#app').hidden = false;
+    fillSelects(); setTab('home');
+  } else { $('#pinerr').textContent = 'Wrong PIN'; $('#pin').value = ''; }
+}
+function lockNow() { $('#app').hidden = true; $('#lock').hidden = false; $('#pin').value = ''; $('#pinerr').textContent = ''; }
+function fillSelects() {
+  $('#iCat').innerHTML = CATS.map(c => `<option>${esc(c)}</option>`).join('');
+  $('#cStage').innerHTML = STAGES.map(s => `<option value="${s}">${SLBL[s][0]}</option>`).join('');
+  $('#eCat').innerHTML = EXP_CATS.map(c => `<option>${esc(c)}</option>`).join('');
+  $('#eDate').value = ymd();
+  $('#iSpecies').innerHTML = '<option value="">Choose an animal or bird…</option>' + SPECIES_CATS.map(g => `<optgroup label="${esc(g)}">${SPECIES.filter(s => s.c === g).map(s => `<option value="${esc(s.n)}">${s.e} ${esc(s.n)}</option>`).join('')}</optgroup>`).join('');
+}
+let tab = 'home';
+function setTab(t) {
+  tab = t;
+  document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  document.querySelectorAll('main section').forEach(s => s.hidden = s.id !== 's-' + t);
+  window.scrollTo(0, 0);
+  render();
+}
+function render() {
+  $('#hname').textContent = db.shop.name;
+  ({home:renderHome, bill:renderBill, inv:renderInv, cat:renderCat, web:renderWeb, crm:renderCrm, exp:renderExp, rep:renderRep, set:renderSet})[tab]();
+}
+
+/* ============ finance helpers ============ */
+const active = () => db.bills.filter(b => b.status !== 'void');
+function inPeriod(d, p) {
+  const t = ymd();
+  if (p === 'today') return d === t;
+  if (p === 'week') return d >= daysAgo(6);
+  if (p === 'month') return d.slice(0, 7) === t.slice(0, 7);
+  if (p === 'year') return d.slice(0, 4) === t.slice(0, 4);
+  return true;
+}
+function periodData(p) {
+  const bills = active().filter(b => inPeriod(b.date, p));
+  const exps = db.expenses.filter(e => inPeriod(e.date, p));
+  const sales = sum(bills, 'total'), paid = sum(bills, 'paid'), due = sum(bills, 'bal');
+  const cogs = bills.reduce((s, b) => s + b.lines.reduce((x, l) => x + l.qty * (l.cost || 0), 0), 0);
+  const exp = sum(exps, 'amount');
+  const gross = sales - cogs;
+  return {bills, exps, sales, paid, due, cogs, exp, gross, net: gross - exp};
+}
+function lastDate(c) {
+  const ds = active().filter(b => b.custId === c.id).map(b => b.date);
+  if (c.lastBuy) ds.push(c.lastBuy);
+  return ds.sort().pop() || '';
+}
+
+/* ============ home ============ */
+function renderHome() {
+  const t = periodData('today'), m = periodData('month'), all = periodData('all');
+  const newCust = db.customers.filter(c => (c.created || '').slice(0, 7) === ymd().slice(0, 7)).length;
+  const followDue = db.customers.filter(c => c.follow && c.follow <= ymd() && c.stage !== 'lost');
+  const kp = [
+    ['Today sales', inr(t.sales)], ['Money to collect', inr(all.due)],
+    ['Month profit', inr(m.net)], ['Follow-ups due', followDue.length]
+  ];
+  $('#kpis').innerHTML = kp.map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+
+  $('#h-follow').innerHTML = followDue.length ? followDue.map(c => `<div class="row" style="margin:0">
+    <span><b>${esc(c.name)}</b><br><span class="muted">${esc(c.phone)} · due ${c.follow}</span></span>
+    <span class="row" style="margin:0"><a class="btn small" href="${telLink(c.phone)}">Call</a>
+    <button class="btn small" onclick="setCust('${c.id}','follow','')">Done</button></span></div>`).join('')
+    : '<p class="muted">No follow-ups due. Nice work.</p>';
+
+  const cutoff = daysAgo(30);
+  const reorder = db.customers.filter(c => c.stage !== 'lost' && c.phone && lastDate(c) && lastDate(c) < cutoff);
+  $('#h-reorder').innerHTML = reorder.length ? reorder.slice(0, 10).map(c => `<div class="row" style="margin:0">
+    <span><b>${esc(c.name)}</b><br><span class="muted">Last bought ${lastDate(c)}</span></span>
+    <button class="btn small" onclick="remindCust('${c.id}')">WhatsApp reminder</button></div>`).join('')
+    : '<p class="muted">No reorders due.</p>';
+
+  const att = db.items.filter(i => ['low','out'].includes(stat(i)));
+  $('#h-stock').innerHTML = att.length ? att.map(i => `<div class="row" style="margin:0"><span>${esc(i.name)}</span>
+    <span class="badge" style="background:${LBL[stat(i)][1]}">${LBL[stat(i)][0]} (${i.stock})</span></div>`).join('')
+    : '<p class="muted">Stock is healthy.</p>';
+
+  const days = [...Array(7)].map((_, k) => daysAgo(6 - k));
+  const vals = days.map(d => sum(active().filter(b => b.date === d), 'total'));
+  const mx = Math.max(1, ...vals);
+  $('#h-chart').innerHTML = `<div class="chart">${days.map((d, k) => `<div><i style="height:${(vals[k] / mx) * 100}%" title="${inr(vals[k])}"></i>${d.slice(8)}</div>`).join('')}</div>
+    <p class="muted" style="text-align:center;margin:6px 0 0">Total ${inr(sum(vals.map(v => ({v})), 'v'))} in 7 days</p>`;
+
+  renderDashExtras();
+  const recent = db.bills.slice(0, 5);
+  $('#h-bills').innerHTML = recent.length ? recent.map(b => `<div class="row" style="margin:0">
+    <span><b>${esc(b.no)}</b> · ${esc(b.custName)}<br><span class="muted">${b.date} · ${b.status === 'void' ? 'Void' : inr(b.total)}</span></span>
+    <button class="btn small" onclick="printBillId('${b.id}')">Print</button></div>`).join('')
+    : '<p class="muted">No bills yet. Create your first in Billing.</p>';
+}
+function stat(i) {
+  if (i.stock === null || i.cat === 'Exotic on demand') return 'demand';
+  if (i.stock <= 0) return 'out';
+  if (i.stock <= (i.lowAt ?? 2)) return 'low';
+  return 'in';
+}
+
+/* ============ billing ============ */
+let draft = freshDraft();
+function freshDraft() { return {lines: [], cust: '', name: '', phone: '', addr: '', discount: 0, paid: null, method: 'Cash', note: ''}; }
+function resetDraft() { draft = freshDraft(); renderBill(); }
+function calc(lines, disc, paid, method) {
+  const sub = lines.reduce((s, l) => s + l.qty * l.price, 0);
+  const total = Math.max(0, sub - (disc || 0));
+  const p = paid == null ? (method.startsWith('Credit') ? 0 : total) : Math.min(Math.max(0, paid), total);
+  return {sub, total, paid: p, bal: total - p};
+}
+function renderBill() {
+  $('#b-cust').innerHTML = '<option value="">Walk-in / new customer</option>' +
+    db.customers.map(c => `<option value="${c.id}" ${draft.cust === c.id ? 'selected' : ''}>${esc(c.name)} · ${esc(c.phone)}</option>`).join('');
+  $('#b-item').innerHTML = db.items.length ? db.items.map(i => `<option value="${i.id}">${esc(i.name)} · ${i.price ? inr(i.price) : 'no price'}${i.stock !== null ? ' · stock ' + i.stock : ''}</option>`).join('')
+    : '<option value="">Add items in Inventory first</option>';
+  $('#b-name').value = draft.name; $('#b-phone').value = draft.phone; $('#b-addr').value = draft.addr;
+  $('#b-disc').value = draft.discount || ''; $('#b-method').value = draft.method;
+  $('#b-paid').value = draft.paid == null ? '' : draft.paid; $('#b-note').value = draft.note;
+  $('#b-orders').innerHTML = db.orders.filter(o => o.status !== 'delivered').length ? db.orders.filter(o => o.status !== 'delivered').map(o => `<div class="row" style="margin:0">
+    <span><b>${esc(o.name)}</b> · ${esc(o.phone)}<br><span class="muted">${esc(o.items) || 'No items written'}</span></span>
+    <button class="btn small" onclick="orderToBill('${o.id}')">Use in bill</button></div>`).join('')
+    : '<p class="muted">No open website orders.</p>';
+  renderLines(); renderBills();
+}
+function pickCust(id) {
+  draft.cust = id;
+  const c = db.customers.find(x => x.id === id);
+  if (c) { draft.name = c.name; draft.phone = c.phone; draft.addr = c.addr || ''; }
+  renderBill();
+}
+function orderToBill(id) {
+  const o = db.orders.find(x => x.id === id); if (!o) return;
+  draft.cust = ''; draft.name = o.name; draft.phone = o.phone; draft.note = o.items;
+  o.status = 'confirmed'; save(); setTab('bill'); toast('Add the items, then save');
+}
+function addLine() {
+  const it = db.items.find(x => x.id === $('#b-item').value);
+  if (!it) return toast('Add items in Inventory first');
+  const q = Math.max(1, parseInt($('#b-qty').value, 10) || 1);
+  const ex = draft.lines.find(l => l.itemId === it.id && l.price === it.price);
+  if (ex) ex.qty += q; else draft.lines.push({itemId: it.id, name: it.name, qty: q, price: it.price || 0, cost: it.cost || 0});
+  if (it.stock !== null && q > it.stock) toast('Only ' + it.stock + ' in stock');
+  $('#b-qty').value = 1; renderLines();
+}
+function setLine(i, k, v) { draft.lines[i][k] = Math.max(0, +v || 0); renderTotals(); }
+function rmLine(i) { draft.lines.splice(i, 1); renderLines(); }
+function renderLines() {
+  $('#b-lines').innerHTML = draft.lines.length ? `<table><tr><th>Item</th><th style="width:70px">Qty</th><th style="width:90px">Price</th><th></th></tr>
+    ${draft.lines.map((l, i) => `<tr><td>${esc(l.name)}</td>
+    <td><input type="number" min="1" value="${l.qty}" style="margin:0;padding:6px" onchange="setLine(${i},'qty',this.value)"></td>
+    <td><input type="number" value="${l.price}" style="margin:0;padding:6px" onchange="setLine(${i},'price',this.value)"></td>
+    <td class="r"><button class="btn small danger" onclick="rmLine(${i})">✕</button></td></tr>`).join('')}</table>`
+    : '<p class="muted">No items added yet.</p>';
+  renderTotals();
+}
+function renderTotals() {
+  const t = calc(draft.lines, draft.discount, draft.paid, draft.method);
+  $('#b-totals').innerHTML = `<div class="row" style="margin:2px 0"><span>Subtotal</span><span>${inr(t.sub)}</span></div>
+    <div class="row" style="margin:2px 0"><span>Discount</span><span>- ${inr(draft.discount)}</span></div>
+    <div class="row" style="margin:6px 0;font-size:17px"><b>Total</b><b>${inr(t.total)}</b></div>
+    <div class="row" style="margin:2px 0"><span>Paid now</span><span>${inr(t.paid)}</span></div>
+    <div class="row" style="margin:2px 0"><span>Balance due</span><b style="color:${t.bal > 0 ? 'var(--warn)' : 'var(--ok)'}">${inr(t.bal)}</b></div>`;
+}
+function saveBill(mode) {
+  if (!draft.lines.length) return toast('Add at least one item');
+  const phone = (draft.phone || '').trim(), name = (draft.name || '').trim();
+  let c = draft.cust ? db.customers.find(x => x.id === draft.cust) : null;
+  if (!c && phone) c = db.customers.find(x => digits(x.phone) && digits(x.phone) === digits(phone));
+  if (!c && (name || phone)) {
+    c = {id: uid(), name: name || 'Customer', phone, addr: draft.addr || '', source: 'Billing', stage: 'customer', follow: '', notes: [], created: ymd()};
+    db.customers.push(c);
+  }
+  const t = calc(draft.lines, draft.discount, draft.paid, draft.method);
+  const bill = {
+    id: uid(), no: db.shop.prefix + '-' + String(db.shop.seq).padStart(4, '0'), date: ymd(),
+    custId: c ? c.id : 'walk', custName: c ? c.name : 'Walk-in customer', custPhone: c ? c.phone : '', custAddr: c ? (c.addr || '') : '',
+    lines: draft.lines.map(l => ({...l})), discount: draft.discount || 0, sub: t.sub, total: t.total, paid: t.paid, bal: t.bal,
+    method: draft.method, note: draft.note || '', status: 'active'
+  };
+  db.shop.seq++;
+  draft.lines.forEach(l => { const it = db.items.find(x => x.id === l.itemId); if (it && it.stock !== null) it.stock = Math.max(0, it.stock - l.qty); });
+  db.bills.unshift(bill);
+  if (c) {
+    c.lastBuy = bill.date;
+    const n = active().filter(b => b.custId === c.id).length;
+    if (c.stage !== 'lost') c.stage = n >= 2 ? 'repeat' : 'customer';
+  }
+  save(); resetDraft(); toast('Bill ' + bill.no + ' saved');
+  if (mode === 'print') printBill(bill);
+  if (mode === 'wa') openLink(waLink(bill.custPhone, billMsg(bill)));
+}
+function billMsg(b) {
+  const items = b.lines.map(l => `${l.qty} x ${l.name}`).join(', ');
+  let m = `Hello ${b.custName}, thank you for shopping at ${db.shop.name}.\nBill ${b.no} (${b.date}): ${items}.\nTotal: ${inr(b.total)}`;
+  m += b.bal > 0 ? `\nBalance due: ${inr(b.bal)}` : '\nPaid in full. Thank you!';
+  if (db.shop.upi && b.bal > 0) m += `\nUPI: ${db.shop.upi}`;
+  return m;
+}
+function renderBills() {
+  const q = ($('#b-search')?.value || '').toLowerCase();
+  const list = db.bills.filter(b => (b.no + ' ' + b.custName + ' ' + b.custPhone).toLowerCase().includes(q)).slice(0, 60);
+  $('#b-list').innerHTML = list.length ? list.map(b => {
+    const v = b.status === 'void';
+    const badge = v ? '<span class="badge" style="background:#7f8c8d">Void</span>'
+      : b.bal > 0 ? `<span class="badge" style="background:var(--warn)">Due ${inr(b.bal)}</span>`
+      : '<span class="badge" style="background:var(--ok)">Paid</span>';
+    return `<div><div class="row" style="margin:0"><b>${esc(b.no)} · ${esc(b.custName)}</b>${badge}</div>
+      <div class="muted">${b.date} · ${esc(b.method)} · <b style="color:var(--ink)">${inr(b.total)}</b></div>
+      <div class="row" style="margin-top:6px">
+        <button class="btn small" onclick="printBillId('${b.id}')">Print</button>
+        <button class="btn small" onclick="waBill('${b.id}')">WhatsApp</button>
+        ${!v && b.bal > 0 ? `<button class="btn small" onclick="collect('${b.id}')">Collect ${inr(b.bal)}</button>` : ''}
+        ${!v ? `<button class="btn small danger" onclick="voidBill('${b.id}')">Void</button>` : ''}
+      </div></div>`;
+  }).join('') : '<p class="muted">No bills found.</p>';
+}
+const findBill = id => db.bills.find(b => b.id === id);
+function printBillId(id) { const b = findBill(id); if (b) printBill(b); }
+function waBill(id) { const b = findBill(id); if (b) openLink(waLink(b.custPhone, billMsg(b))); }
+function collect(id) { const b = findBill(id); if (!b) return; b.paid = b.total; b.bal = 0; save(); render(); toast('Payment recorded'); }
+function voidBill(id) {
+  if (!confirm('Void this bill? Stock will be returned to inventory.')) return;
+  const b = findBill(id); if (!b) return;
+  b.lines.forEach(l => { const it = db.items.find(x => x.id === l.itemId); if (it && it.stock !== null) it.stock += l.qty; });
+  b.status = 'void'; save(); render(); toast('Bill voided');
+}
+function printBill(b) {
+  const s = db.shop;
+  $('#print').innerHTML = `
+    <h2 style="margin:0">${esc(s.name)}</h2>
+    <div>${esc(s.address)}<br>Phone: ${esc(s.phone)}</div><hr>
+    <div style="display:flex;justify-content:space-between"><b>Invoice ${esc(b.no)}</b><span>Date: ${b.date}</span></div>
+    <div style="margin-top:8px">Bill to: <b>${esc(b.custName)}</b> ${esc(b.custPhone)}${b.custAddr ? '<br>' + esc(b.custAddr) : ''}</div>
+    <table style="margin-top:12px"><tr><th>Item</th><th class="r">Qty</th><th class="r">Price</th><th class="r">Amount</th></tr>
+      ${b.lines.map(l => `<tr><td>${esc(l.name)}</td><td class="r">${l.qty}</td><td class="r">${inr(l.price)}</td><td class="r">${inr(l.qty * l.price)}</td></tr>`).join('')}
+    </table>
+    <table style="margin-top:12px;width:55%;margin-left:auto">
+      <tr><td>Subtotal</td><td class="r">${inr(b.sub)}</td></tr>
+      ${b.discount ? `<tr><td>Discount</td><td class="r">- ${inr(b.discount)}</td></tr>` : ''}
+      <tr><th>Total</th><th class="r">${inr(b.total)}</th></tr>
+      <tr><td>Paid (${esc(b.method)})</td><td class="r">${inr(b.paid)}</td></tr>
+      <tr><td>Balance due</td><td class="r">${inr(b.bal)}</td></tr>
+    </table>
+    ${s.upi ? `<p>UPI: ${esc(s.upi)}</p>` : ''}
+    <p style="text-align:center;margin-top:28px">${esc(s.footer)}</p>`;
+  window.print();
+}
+function renderOrdersBadge() {}
+
+/* ============ inventory ============ */
+let invOpen = false, invEdit = null, invPhoto = null, invFilter = 'All';
+function openInv(id = null) {
+  invOpen = true; invEdit = id; invPhoto = null; invDesc = null; legalOK = false;
+  const i = id ? db.items.find(x => x.id === id) : null;
+  $('#inv-title').textContent = i ? 'Edit item' : 'New item';
+  $('#iName').value = i ? i.name : ''; $('#iCat').value = i ? i.cat : CATS[0];
+  $('#iPrice').value = i && i.price ? i.price : ''; $('#iCost').value = i && i.cost ? i.cost : '';
+  $('#iStock').value = i && i.stock !== null ? i.stock : ''; $('#iLow').value = i ? (i.lowAt ?? 2) : 2;
+  $('#iNote').value = i ? i.note || '' : ''; $('#iPhoto').value = '';
+  $('#iPreview').hidden = !(i && i.photo); $('#iPreview').src = i && i.photo ? i.photo : '';
+  $('#inv-form').hidden = false; renderInv();
+  $('#inv-form').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function closeInv() { invOpen = false; invEdit = null; invPhoto = null; $('#inv-form').hidden = true; }
+function readPhoto(input) {
+  const f = input.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => {
+    const s = Math.min(1, 700 / Math.max(im.width, im.height));
+    const c = document.createElement('canvas'); c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    invPhoto = c.toDataURL('image/jpeg', 0.75); $('#iPreview').src = invPhoto; $('#iPreview').hidden = false;
+    if (isFlagged($('#iName').value.trim(), $('#iCat').value) && !legalOK && $('#iName').value.trim()) openLegal($('#iName').value.trim(), () => {}, () => { invPhoto = null; $('#iPreview').hidden = true; $('#iPreview').src = ''; });
+  }; im.src = r.result; };
+  r.readAsDataURL(f);
+}
+function saveItem() {
+  const name = $('#iName').value.trim(); if (!name) return toast('Enter a name');
+  if (isFlagged(name, $('#iCat').value) && !legalOK) return openLegal(name, () => saveItem(), () => toast('Not uploaded. Legal check cancelled.'));
+  const cat = $('#iCat').value, ex = invEdit ? db.items.find(x => x.id === invEdit) : null;
+  const data = {
+    name, cat, price: +$('#iPrice').value || 0, cost: +$('#iCost').value || 0,
+    stock: cat === 'Exotic on demand' || cat === 'Tanks & setup' && $('#iStock').value === '' ? null : (parseInt($('#iStock').value, 10) || 0),
+    lowAt: parseInt($('#iLow').value, 10) || 0, note: $('#iNote').value.trim(),
+    photo: invPhoto !== null ? invPhoto : (ex ? ex.photo : ''),
+    desc: invDesc !== null ? invDesc : (ex ? (ex.desc || '') : '')
+  };
+  if (ex) Object.assign(ex, data); else db.items.unshift({id: uid(), ...data});
+  save(); closeInv(); render(); toast('Item saved');
+}
+function adjStock(id, d) { const i = db.items.find(x => x.id === id); if (!i || i.stock === null) return; i.stock = Math.max(0, i.stock + d); save(); render(); }
+function delItem(id) { if (!confirm('Delete this item? Past bills keep their record.')) return; db.items = db.items.filter(x => x.id !== id); save(); render(); }
+function setInvFilter(f) { invFilter = f; renderInv(); }
+function renderInv() {
+  $('#inv-form').hidden = !invOpen;
+  const groups = ['All', 'Low', ...CATS];
+  $('#invChips').innerHTML = ['All', 'Low'].concat(CATS).map(c => `<button class="${invFilter === c ? 'on' : ''}" onclick="setInvFilter('${esc(c)}')">${esc(c)}</button>`).join('');
+  const q = ($('#invQ').value || '').toLowerCase();
+  let list = db.items.filter(i => (i.name + ' ' + i.cat).toLowerCase().includes(q));
+  if (invFilter === 'Low') list = list.filter(i => ['low', 'out'].includes(stat(i)));
+  else if (invFilter !== 'All') list = list.filter(i => i.cat === invFilter);
+  $('#inv-list').innerHTML = list.length ? list.map(i => {
+    const s = stat(i), [l, c] = LBL[s];
+    const img = i.photo ? `<img src="${i.photo}" alt="" style="width:64px;height:64px;border-radius:12px;object-fit:cover">` : `<div style="width:64px;height:64px;border-radius:12px;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:28px">${tileOf(i)}</div>`;
+    const margin = i.price && i.cost ? ` · margin ${Math.round((i.price - i.cost) / i.price * 100)}%` : '';
+    const stockCtl = i.stock === null ? '<span class="muted">Not counted</span>'
+      : `<span class="row" style="margin:0;gap:6px"><button class="btn small" onclick="adjStock('${i.id}',-1)">−</button><b>${i.stock}</b><button class="btn small" onclick="adjStock('${i.id}',1)">+</button></span>`;
+    return `<div class="card" style="display:flex;gap:12px">${img}<div style="flex:1;min-width:0">
+      <div class="row" style="margin:0"><b>${esc(i.name)}</b><span class="badge" style="background:${c}">${l}</span></div>
+      <div class="muted">${esc(i.cat)}${i.note ? ' · ' + esc(i.note) : ''}${margin}</div>
+      <div class="row"><b>${i.price ? inr(i.price) : '<span class="muted">Set price</span>'}</b>${stockCtl}</div>
+      <div class="row" style="margin-top:4px"><button class="btn small" onclick="openInv('${i.id}')">Edit</button>
+      <button class="btn small danger" onclick="delItem('${i.id}')">Delete</button></div></div></div>`;
+  }).join('') : '<p class="muted" style="text-align:center">No items here.</p>';
+}
+
+/* ============ CRM ============ */
+let crmStage = 'all', custFormOpen = false, custEdit = null, openCust = null;
+function openCustForm(id = null) {
+  custFormOpen = true; custEdit = id;
+  const c = id ? db.customers.find(x => x.id === id) : null;
+  $('#cust-title').textContent = c ? 'Edit customer' : 'New customer';
+  $('#cName').value = c ? c.name : ''; $('#cPhone').value = c ? c.phone : ''; $('#cAddr').value = c ? (c.addr || '') : '';
+  $('#cSource').value = c ? (c.source || 'Other') : 'Walk-in'; $('#cStage').value = c ? c.stage : 'lead';
+  $('#cFollow').value = c ? (c.follow || '') : ''; $('#cNote').value = '';
+  $('#cNoteWrap').hidden = !!c;
+  $('#cust-form').hidden = false; renderCrm();
+  $('#cust-form').scrollIntoView({behavior: 'smooth', block: 'start'});
+}
+function closeCustForm() { custFormOpen = false; custEdit = null; $('#cust-form').hidden = true; }
+function saveCust() {
+  const name = $('#cName').value.trim(); if (!name) return toast('Enter a name');
+  const data = {name, phone: $('#cPhone').value.trim(), addr: $('#cAddr').value.trim(), source: $('#cSource').value, stage: $('#cStage').value, follow: $('#cFollow').value};
+  if (custEdit) Object.assign(db.customers.find(x => x.id === custEdit), data);
+  else {
+    const note = $('#cNote').value.trim();
+    db.customers.push({id: uid(), ...data, notes: note ? [{d: ymd(), t: note}] : [], created: ymd()});
+  }
+  closeCustForm(); save(); render(); toast('Customer saved');
+}
+function setCust(id, k, v) { const c = db.customers.find(x => x.id === id); if (!c) return; c[k] = v; save(); render(); }
+function addNote(id) {
+  const el = $('#n-' + id), t = (el.value || '').trim(); if (!t) return;
+  const c = db.customers.find(x => x.id === id); c.notes = c.notes || [];
+  c.notes.push({d: ymd(), t}); save(); render(); toast('Note added');
+}
+function toggleCust(id) { openCust = openCust === id ? null : id; renderCrm(); }
+function editCust(id) { openCustForm(id); }
+function delCust(id) { if (!confirm('Delete this customer? Their bills stay in records.')) return; db.customers = db.customers.filter(x => x.id !== id); save(); render(); }
+function waCust(id) { const c = db.customers.find(x => x.id === id); if (c) openLink(waLink(c.phone, `Hello ${c.name}, this is ${db.shop.name}. `)); }
+function remindCust(id) {
+  const c = db.customers.find(x => x.id === id); if (!c) return;
+  openLink(waLink(c.phone, `Hello ${c.name}, it's ${db.shop.name} here. It has been a while since your last visit. Food and supplies for your birds and fish may need a refill. Reply here and we will arrange delivery to your door. 🐾`));
+}
+function setCrmStage(s) { crmStage = s; renderCrm(); }
+function renderCrm() {
+  $('#crmChips').innerHTML = ['all', ...STAGES].map(s => {
+    const n = s === 'all' ? db.customers.length : db.customers.filter(c => c.stage === s).length;
+    return `<button class="${crmStage === s ? 'on' : ''}" onclick="setCrmStage('${s}')">${s === 'all' ? 'All' : SLBL[s][0]} (${n})</button>`;
+  }).join('');
+  const due = db.customers.filter(c => c.follow && c.follow <= ymd() && c.stage !== 'lost').length;
+  const withDue = db.customers.filter(c => active().some(b => b.custId === c.id && b.bal > 0)).length;
+  $('#crmStats').innerHTML = `Follow-ups due: <b>${due}</b> · Customers with balance due: <b>${withDue}</b> · Total customers: <b>${db.customers.length}</b>`;
+  const q = ($('#crmQ').value || '').toLowerCase();
+  const list = db.customers
+    .filter(c => crmStage === 'all' || c.stage === crmStage)
+    .filter(c => (c.name + ' ' + c.phone + ' ' + (c.addr || '')).toLowerCase().includes(q))
+    .sort((a, b) => (lastDate(b) || '').localeCompare(lastDate(a) || ''));
+  $('#crm-list').innerHTML = list.length ? list.map(custCard).join('') : '<div class="card"><p class="muted" style="text-align:center">No customers here. Add one, or they will appear when you create a bill.</p></div>';
+}
+function custCard(c) {
+  const bills = active().filter(b => b.custId === c.id);
+  const spend = sum(bills, 'total'), bal = sum(bills, 'bal');
+  const last = lastDate(c);
+  const [sl, sc] = SLBL[c.stage] || SLBL.lead;
+  const fu = c.follow ? (c.follow <= ymd() ? '<span class="badge" style="background:var(--danger)">Follow-up due</span>' : `<span class="muted">Follow-up ${c.follow}</span>`) : '';
+  return `<div class="card">
+    <div class="row" style="margin:0"><b>${esc(c.name)}</b><span class="badge" style="background:${sc}">${sl}</span></div>
+    <div class="muted">${esc(c.phone) || 'No phone'} · ${esc(c.source || '')} · ${bills.length} bills · ${inr(spend)} spent${bal > 0 ? ` · <span style="color:var(--warn)">due ${inr(bal)}</span>` : ''}</div>
+    <div class="muted">${last ? 'Last purchase ' + last : 'No purchase yet'} ${fu}</div>
+    <div class="row" style="margin-top:6px">
+      ${c.phone ? `<a class="btn small" href="${telLink(c.phone)}">Call</a><button class="btn small" onclick="waCust('${c.id}')">WhatsApp</button>` : ''}
+      <button class="btn small" onclick="toggleCust('${c.id}')">${openCust === c.id ? 'Close' : 'Open'}</button>
+      <button class="btn small" onclick="editCust('${c.id}')">Edit</button>
+      <button class="btn small danger" onclick="delCust('${c.id}')">Delete</button>
+    </div>
+    ${openCust === c.id ? custDetail(c, bills) : ''}
+  </div>`;
+}
+function custDetail(c, bills) {
+  const notes = (c.notes || []).slice().reverse();
+  return `<div class="card" style="margin:10px 0 0;background:var(--bg)">
+    <div class="two">
+      <div><label>Stage</label><select onchange="setCust('${c.id}','stage',this.value)">${STAGES.map(s => `<option value="${s}" ${c.stage === s ? 'selected' : ''}>${SLBL[s][0]}</option>`).join('')}</select></div>
+      <div><label>Follow-up date</label><input type="date" value="${c.follow || ''}" onchange="setCust('${c.id}','follow',this.value)"></div>
+    </div>
+    <label>Address</label><div>${esc(c.addr) || '<span class="muted">Not added</span>'}</div>
+    <h3 style="margin-top:12px">Notes and history</h3>
+    ${notes.length ? notes.map(n => `<div class="muted" style="margin:4px 0"><b style="color:var(--ink)">${n.d}</b> · ${esc(n.t)}</div>`).join('') : '<p class="muted">No notes yet.</p>'}
+    <div class="row" style="flex-wrap:nowrap;margin-top:6px"><input id="n-${c.id}" placeholder="Call summary, requirement, feedback" style="margin:0"><button class="btn" onclick="addNote('${c.id}')">Add</button></div>
+    <h3 style="margin-top:12px">Purchases</h3>
+    ${bills.length ? bills.slice(0, 8).map(b => `<div class="row" style="margin:4px 0"><span>${b.date} · ${esc(b.no)} · ${inr(b.total)}${b.bal > 0 ? ' · <span style="color:var(--warn)">due ' + inr(b.bal) + '</span>' : ''}</span>
+      <button class="btn small" onclick="printBillId('${b.id}')">Print</button></div>`).join('') : '<p class="muted">No purchases yet.</p>'}
+  </div>`;
+}
+
+/* ============ expenses ============ */
+function saveExp() {
+  const amt = +$('#eAmt').value; if (!amt) return toast('Enter an amount');
+  db.expenses.unshift({id: uid(), date: $('#eDate').value || ymd(), cat: $('#eCat').value, amount: amt, note: $('#eNote').value.trim()});
+  $('#eAmt').value = ''; $('#eNote').value = ''; save(); render(); toast('Expense saved');
+}
+function delExp(id) { if (!confirm('Delete this expense?')) return; db.expenses = db.expenses.filter(x => x.id !== id); save(); render(); }
+function renderExp() {
+  const m = periodData('month');
+  const byCat = {}; m.exps.forEach(e => byCat[e.cat] = (byCat[e.cat] || 0) + e.amount);
+  const cats = Object.entries(byCat).sort((a, b) => b[1] - a[1]);
+  $('#exp-cats').innerHTML = cats.length ? cats.map(([k, v]) => `<div class="row" style="margin:2px 0"><span>${esc(k)}</span><b>${inr(v)}</b></div>`).join('') + `<div class="row" style="margin-top:8px"><b>Total</b><b>${inr(m.exp)}</b></div>` : '<p class="muted">No expenses this month.</p>';
+  $('#exp-list').innerHTML = db.expenses.length ? db.expenses.slice(0, 60).map(e => `<div class="row" style="margin:0">
+    <span><b>${inr(e.amount)}</b> · ${esc(e.cat)}<br><span class="muted">${e.date}${e.note ? ' · ' + esc(e.note) : ''}</span></span>
+    <button class="btn small danger" onclick="delExp('${e.id}')">Delete</button></div>`).join('') : '<p class="muted">No expenses recorded.</p>';
+}
+
+/* ============ reports ============ */
+let rp = 'month';
+const PERIODS = [['today','Today'],['week','7 days'],['month','This month'],['year','This year'],['all','All time']];
+function setRp(p) { rp = p; renderRep(); }
+function renderRep() {
+  $('#repChips').innerHTML = PERIODS.map(([k, l]) => `<button class="${rp === k ? 'on' : ''}" onclick="setRp('${k}')">${l}</button>`).join('');
+  const d = periodData(rp);
+  const margin = d.sales ? Math.round(d.net / d.sales * 100) : 0;
+  $('#rep-kpis').innerHTML = [
+    ['Sales', inr(d.sales)], ['Bills', d.bills.length],
+    ['Collected', inr(d.paid)], ['Outstanding', inr(d.due)],
+    ['Cost of goods', inr(d.cogs)], ['Gross profit', inr(d.gross)],
+    ['Expenses', inr(d.exp)], ['Net profit', inr(d.net) + ' (' + margin + '%)']
+  ].map(([a, b]) => `<div class="kpi"><span>${a}</span><b>${b}</b></div>`).join('');
+
+  const im = {};
+  d.bills.forEach(b => b.lines.forEach(l => { im[l.name] = im[l.name] || {q: 0, r: 0}; im[l.name].q += l.qty; im[l.name].r += l.qty * l.price; }));
+  const topI = Object.entries(im).sort((a, b) => b[1].r - a[1].r).slice(0, 8);
+  $('#rep-items').innerHTML = topI.length ? `<table><tr><th>Item</th><th class="r">Qty</th><th class="r">Revenue</th></tr>${topI.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${v.q}</td><td class="r">${inr(v.r)}</td></tr>`).join('')}</table>` : '<p class="muted">No sales in this period.</p>';
+
+  const cm = {};
+  d.bills.forEach(b => { if (b.custId === 'walk') return; cm[b.custName] = cm[b.custName] || {n: 0, r: 0}; cm[b.custName].n++; cm[b.custName].r += b.total; });
+  const topC = Object.entries(cm).sort((a, b) => b[1].r - a[1].r).slice(0, 8);
+  $('#rep-cust').innerHTML = topC.length ? `<table><tr><th>Customer</th><th class="r">Bills</th><th class="r">Spent</th></tr>${topC.map(([k, v]) => `<tr><td>${esc(k)}</td><td class="r">${v.n}</td><td class="r">${inr(v.r)}</td></tr>`).join('')}</table>` : '<p class="muted">No named customers in this period.</p>';
+
+  const pm = {};
+  d.bills.forEach(b => pm[b.method] = (pm[b.method] || 0) + b.paid);
+  const pmE = Object.entries(pm).sort((a, b) => b[1] - a[1]);
+  $('#rep-pay').innerHTML = pmE.length ? pmE.map(([k, v]) => `<div class="row" style="margin:2px 0"><span>${esc(k)}</span><b>${inr(v)}</b></div>`).join('') : '<p class="muted">No payments yet.</p>';
+}
+function printReport() {
+  const d = periodData(rp);
+  const label = (PERIODS.find(p => p[0] === rp) || [])[1];
+  $('#print').innerHTML = `<h2 style="margin:0">${esc(db.shop.name)}</h2><div>Business report · ${esc(label)} · printed ${ymd()}</div><hr>
+    <table>
+      <tr><td>Sales</td><td class="r">${inr(d.sales)}</td></tr>
+      <tr><td>Collected</td><td class="r">${inr(d.paid)}</td></tr>
+      <tr><td>Outstanding</td><td class="r">${inr(d.due)}</td></tr>
+      <tr><td>Cost of goods</td><td class="r">${inr(d.cogs)}</td></tr>
+      <tr><th>Gross profit</th><th class="r">${inr(d.gross)}</th></tr>
+      <tr><td>Expenses</td><td class="r">${inr(d.exp)}</td></tr>
+      <tr><th>Net profit</th><th class="r">${inr(d.net)}</th></tr>
+    </table>`;
+  window.print();
+}
+
+/* ============ settings ============ */
+function renderSet() {
+  const s = db.shop;
+  $('#sName').value = s.name; $('#sAddr').value = s.address; $('#sPhone').value = s.phone;
+  $('#sUpi').value = s.upi || ''; $('#sPrefix').value = s.prefix; $('#sSeq').value = s.seq;
+  $('#sFooter').value = s.footer || ''; $('#sPin').value = s.pin || '';
+  $('#backup').value = JSON.stringify(db);
+  renderLic();
+}
+function saveSettings() {
+  const seq = parseInt($('#sSeq').value, 10);
+  Object.assign(db.shop, {
+    name: $('#sName').value.trim() || db.shop.name, address: $('#sAddr').value.trim(), phone: $('#sPhone').value.trim(),
+    upi: $('#sUpi').value.trim(), prefix: $('#sPrefix').value.trim() || 'FF', footer: $('#sFooter').value.trim(),
+    seq: seq > 0 ? seq : db.shop.seq, pin: $('#sPin').value.trim() || db.shop.pin
+  });
+  save(); render(); toast('Settings saved');
+}
+function restoreData() {
+  try {
+    const d = JSON.parse($('#restore').value);
+    if (!d || !d.shop || !Array.isArray(d.items)) throw new Error('bad');
+    if (!confirm('Replace all current data with this backup?')) return;
+    db = d; save(); $('#restore').value = ''; render(); toast('Backup restored');
+  } catch (e) { toast('That backup text is not valid'); }
+}
+function resetAll() {
+  if (!confirm('Erase ALL bills, customers, items and expenses?')) return;
+  if (!confirm('This cannot be undone. Are you sure?')) return;
+  db = blank(); db.items = seedItems(); save(); draft = freshDraft(); render(); toast('Data erased');
+}
+
+/* ============ AI assistant and catalogue ============ */
+let invDesc = null, invAi = null, bcIdx = 0, bulkBusy = false;
+const QUICK = {
+  'Birds': n => `${n}, healthy and active, ready for a new home. We can guide you on feeding and care when you collect.`,
+  'Fish': n => `${n}, healthy and well acclimatised. Ask us for water and feeding tips to help it settle in your tank.`,
+  'Exotic on demand': n => `${n}, arranged on request with proper papers where legal. Tell us what you are looking for and we will confirm.`,
+  'Bird food': n => `${n}, a balanced daily diet for your birds. Store in a cool, dry place and keep the bag sealed.`,
+  'Fish food': n => `${n}, a complete daily diet for your fish. Feed small amounts once or twice a day.`,
+  'Cages': n => `${n}, sturdy and easy to clean, with room for birds to move, perch and play.`,
+  'Tanks & setup': n => `${n}, supplied and installed by our team with a basic setup check.`,
+  'Accessories': n => `${n}, a useful addition to your bird or fish setup.`,
+  'Medicine & care': n => `${n}, for everyday pet care. Follow the label and ask us if you are unsure.`,
+  'Other': n => `${n}, available at ${db.shop.name}. Ask us for details.`
+};
+const MARKUP = {'Birds':1.35,'Fish':1.4,'Exotic on demand':1.3,'Bird food':1.25,'Fish food':1.25,'Cages':1.4,'Tanks & setup':1.5,'Accessories':1.5,'Medicine & care':1.3,'Other':1.4};
+function comparables(cat) { return db.items.filter(i => i.cat === cat && i.price).slice(0, 10).map(i => ({name: i.name, price: i.price})); }
+function setAiOut(t) { $('#aiOut').innerHTML = `<p class="muted">${esc(t)}</p>`; }
+function showAiResult(r) {
+  invAi = r;
+  const tags = Array.isArray(r.tags) ? r.tags.join(', ') : (r.tags || '');
+  $('#aiOut').innerHTML = `<div class="card" style="background:var(--bg);margin:0 0 10px">
+    <b>${r.source === 'quick' ? 'Smart suggestion' : 'Suggestion'}</b>
+    <div style="margin:6px 0">${esc(r.description || '')}</div>
+    ${tags ? `<div class="muted">Tags: ${esc(tags)}</div>` : ''}
+    ${r.suggested_price ? `<div>Suggested price: <b>${inr(r.suggested_price)}</b> <span class="muted">${esc(r.price_reason || '')}</span></div>` : ''}
+    <button class="primary" style="margin:8px 0 0" onclick="applyAi()">Apply to form</button></div>`;
+}
+function applyAi() {
+  const r = invAi; if (!r) return;
+  if (r.name) $('#iName').value = r.name;
+  if (r.category && CATS.includes(r.category)) $('#iCat').value = r.category;
+  if (r.suggested_price) $('#iPrice').value = r.suggested_price;
+  invDesc = r.description || '';
+  toast('Applied. Check it, then save.');
+}
+function quickAssist() {
+  const name = $('#iName').value.trim() || 'This item';
+  const cat = $('#iCat').value, cost = +$('#iCost').value || 0;
+  const peers = db.items.filter(i => i.cat === cat && i.price);
+  const avg = peers.length ? Math.round(sum(peers, 'price') / peers.length) : 0;
+  const m = MARKUP[cat] || 1.4;
+  const price = cost ? Math.ceil(cost * m / 10) * 10 : avg;
+  const reason = cost ? `Your cost ${inr(cost)} plus about ${Math.round((m - 1) * 100)}% margin` : avg ? `Average of ${peers.length} similar items` : 'Enter your cost for a better suggestion';
+  showAiResult({name, category: cat, description: (QUICK[cat] || QUICK.Other)(name), suggested_price: price, price_reason: reason, source: 'quick'});
+}
+async function aiCall(payload) {
+  const url = db.shop.aiUrl;
+  if (!url) throw new Error('AI service not connected yet (add its URL in Settings)');
+  const r = await fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(data.error || 'AI service error ' + r.status);
+  return data;
+}
+async function aiEnhance() {
+  const name = $('#iName').value.trim();
+  const img = invPhoto || (!$('#iPreview').hidden ? $('#iPreview').src : null);
+  if (!name && !img) return toast('Add a name or a photo first');
+  setAiOut('AI is writing the details…');
+  try {
+    const r = await aiCall({task: 'enhance-item', name, category: $('#iCat').value, price: +$('#iPrice').value || 0, cost: +$('#iCost').value || 0, note: $('#iNote').value, image: img, categories: CATS, shop: db.shop.name, comparables: comparables($('#iCat').value)});
+    showAiResult({...r, source: 'ai'});
+  } catch (e) { setAiOut(e.message + '. You can use Quick price and text meanwhile.'); }
+}
+async function bulkEnhance() {
+  if (bulkBusy) return;
+  if (!db.shop.aiUrl) return toast('Connect the AI service in Settings first');
+  const todo = db.items.filter(i => !i.desc);
+  if (!todo.length) return toast('All items already have descriptions');
+  bulkBusy = true; let done = 0;
+  for (const i of todo) {
+    $('#bulk-out').textContent = `Enhancing ${done + 1} of ${todo.length}: ${i.name}…`;
+    try {
+      const r = await aiCall({task: 'enhance-item', name: i.name, category: i.cat, price: i.price, cost: i.cost, note: i.note, image: i.photo || null, categories: CATS, shop: db.shop.name, comparables: comparables(i.cat)});
+      i.desc = r.description || '';
+      if (!i.price && r.suggested_price) i.price = r.suggested_price;
+      if (!i.note && r.short_description) i.note = r.short_description;
+      save(); done++;
+    } catch (e) { bulkBusy = false; render(); $('#bulk-out').textContent = 'Stopped: ' + e.message; return; }
+  }
+  bulkBusy = false; render();
+  $('#bulk-out').textContent = `Done. ${done} items enhanced. Check prices before sharing.`;
+}
+
+function catalogueText(greet = '') {
+  const s = db.shop, L = [];
+  if (greet) L.push(greet);
+  L.push(`🐾 *${s.name}*`, s.address, `📞 ${s.phone}`, '', '*OUR CATALOGUE*');
+  CATS.forEach(c => {
+    const items = db.items.filter(i => i.cat === c && i.stock !== 0);
+    if (!items.length) return;
+    L.push('', `*${EM[c]} ${c}*`);
+    items.forEach(i => {
+      const price = i.price ? inr(i.price) : 'Price on request';
+      const avail = i.stock === null ? 'on request' : `${i.stock} available`;
+      L.push(`• ${i.name} — ${price} (${avail})`);
+      if (i.desc) L.push(`   ${i.desc}`);
+    });
+  });
+  L.push('', 'Reply here to order or ask anything. Free home delivery in Dombivali. Exotic birds and fish arranged on request, where legal, with proper papers.');
+  if (s.upi) L.push(`UPI: ${s.upi}`);
+  if (s.footer) L.push(s.footer);
+  return L.join('\n');
+}
+function dataUrlToFile(item) {
+  const [h, d] = item.photo.split(',');
+  const bin = atob(d), a = new Uint8Array(bin.length);
+  for (let k = 0; k < bin.length; k++) a[k] = bin.charCodeAt(k);
+  return new File([a], item.name.replace(/[^a-z0-9]+/gi, '-') + '.jpg', {type: 'image/jpeg'});
+}
+async function shareCatalogue() {
+  const text = catalogueText();
+  const pics = db.items.filter(i => i.photo && i.stock !== 0).slice(0, 10);
+  try {
+    if (navigator.canShare && pics.length) {
+      const files = pics.map(dataUrlToFile);
+      if (navigator.canShare({files})) { await navigator.share({files, text, title: db.shop.name}); return; }
+    }
+    if (navigator.share) { await navigator.share({text, title: db.shop.name}); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  openLink('https://wa.me/?text=' + encodeURIComponent(text));
+}
+function copyCatalogue() {
+  const t = catalogueText();
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast('Catalogue copied'), () => toast('Copy not allowed here'));
+  else toast('Copy not supported here');
+}
+function printCatalogue() {
+  const s = db.shop;
+  const cards = CATS.map(c => {
+    const its = db.items.filter(i => i.cat === c && i.stock !== 0);
+    if (!its.length) return '';
+    return `<h3 style="margin:14px 0 6px">${EM[c]} ${esc(c)}</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${its.map(i => `<div style="border:1px solid #ddd;border-radius:8px;padding:8px">${i.photo ? `<img src="${i.photo}" style="width:100%;height:110px;object-fit:cover;border-radius:6px">` : `<div style="font-size:54px;text-align:center;line-height:110px;background:#f4f7f5;border-radius:6px">${tileOf(i)}</div>`}<b>${esc(i.name)}</b><div>${i.price ? inr(i.price) : 'Price on request'}</div>${i.desc ? `<div style="font-size:11px;color:#555">${esc(i.desc)}</div>` : ''}</div>`).join('')}</div>`;
+  }).join('');
+  $('#print').innerHTML = `<h2 style="margin:0">${esc(s.name)}</h2><div>${esc(s.address)} · ${esc(s.phone)}</div><hr>${cards}<p style="text-align:center;margin-top:16px">${esc(s.footer || '')}</p>`;
+  window.print();
+}
+function sendNextCustomer() {
+  const list = db.customers.filter(c => c.phone && c.stage !== 'lost');
+  if (!list.length) return toast('No customers with phone numbers');
+  if (bcIdx >= list.length) return toast('List finished. Start again to resend.');
+  const c = list[bcIdx++];
+  openLink(waLink(c.phone, catalogueText(`Hello ${c.name},`)));
+  renderCat();
+}
+function resetBroadcast() { bcIdx = 0; renderCat(); }
+function renderCat() {
+  $('#cat-preview').textContent = catalogueText();
+  const list = db.customers.filter(c => c.phone && c.stage !== 'lost');
+  $('#bc-info').textContent = !list.length ? 'Add customers with phone numbers in CRM first.'
+    : bcIdx < list.length ? `${list.length} customers. Next: ${list[bcIdx].name} (${bcIdx + 1} of ${list.length}).`
+    : `All ${list.length} customers done. Start the list again to resend.`;
+}
+
+/* ============ animal and bird library ============ */
+const RAW = `Budgie|Birds|🦜
+Cockatiel|Birds|🦜
+Lovebird|Birds|🦜
+Ringneck parakeet|Birds|🦜
+Conure|Birds|🦜
+Zebra finch|Birds|🐦
+Java sparrow|Birds|🐦
+Society finch|Birds|🐦
+Munia|Birds|🐦
+Canary|Birds|🐤
+Ringneck dove|Birds|🕊️
+Pigeon|Birds|🕊️
+Indian myna|Birds|🐦
+Indian ringneck parrot|Birds|🦜
+Quaker parrot|Birds|🦜
+African grey parrot|Exotic on demand|🦜
+Macaw|Exotic on demand|🦜
+Cockatoo|Exotic on demand|🦜
+Eclectus parrot|Exotic on demand|🦜
+Amazon parrot|Exotic on demand|🦜
+Chicken (hen)|Birds|🐔
+Duck|Birds|🦆
+Quail|Birds|🐦
+Goldfish|Fish|🐠
+Betta (Siamese fighter)|Fish|🐟
+Guppy|Fish|🐠
+Molly|Fish|🐠
+Platy|Fish|🐠
+Swordtail|Fish|🐟
+Neon tetra|Fish|🐟
+Cardinal tetra|Fish|🐟
+Angelfish|Fish|🐠
+Discus|Fish|🐠
+Oscar|Fish|🐟
+Flowerhorn|Fish|🐟
+Koi|Fish|🐟
+Pleco|Fish|🐟
+Corydoras|Fish|🐟
+Dwarf gourami|Fish|🐠
+Tiger barb|Fish|🐟
+Danio|Fish|🐟
+Clownfish|Fish|🐠
+Blue tang|Fish|🐠
+Damselfish|Fish|🐠
+Arowana|Exotic on demand|🐟
+Cherry shrimp|Fish|🦐
+Apple snail|Fish|🐌
+Dog (Labrador)|Dogs & cats|🐕
+Dog (German Shepherd)|Dogs & cats|🐕
+Dog (Pug)|Dogs & cats|🐶
+Dog (Beagle)|Dogs & cats|🐶
+Dog (Indian desi)|Dogs & cats|🐕
+Cat (Persian)|Dogs & cats|🐈
+Cat (Siamese)|Dogs & cats|🐈
+Cat (Maine Coon)|Dogs & cats|🐈
+Cat (Indian desi)|Dogs & cats|🐈
+Rabbit|Small animals|🐇
+Guinea pig|Small animals|🐹
+Hamster|Small animals|🐹
+Gerbil|Small animals|🐹
+Pet rat|Small animals|🐀
+Pet mouse|Small animals|🐁
+Ferret|Small animals|🦦
+Hedgehog|Small animals|🦔
+Chinchilla|Small animals|🐭
+Sugar glider|Exotic on demand|🐿️
+Bearded dragon|Reptiles & amphibians|🦎
+Leopard gecko|Reptiles & amphibians|🦎
+Corn snake|Reptiles & amphibians|🐍
+Ball python|Reptiles & amphibians|🐍
+Green iguana|Exotic on demand|🦎
+Veiled chameleon|Exotic on demand|🦎
+Tortoise|Reptiles & amphibians|🐢
+Red-eared slider|Reptiles & amphibians|🐢
+Hermit crab|Reptiles & amphibians|🦀
+Axolotl|Reptiles & amphibians|🦎
+White tree frog|Reptiles & amphibians|🐸`;
+const SPECIES = RAW.split('\n').map(l => { const [n, c, e] = l.split('|'); return {n, c, e}; });
+const SPECIES_CATS = [...new Set(SPECIES.map(s => s.c))];
+function tileOf(i) { const s = SPECIES.find(x => x.n === i.name); return (s && s.e) || EM[i.cat] || '🐾'; }
+function pickSpecies(n) {
+  const s = SPECIES.find(x => x.n === n); if (!s) return;
+  $('#iName').value = s.n; $('#iCat').value = s.c; $('#iTile').textContent = s.e;
+  legalOK = false;
+  if (isFlagged(s.n, s.c)) openLegal(s.n, () => toast('Confirmed. Add price and stock, then save.'), () => { $('#iName').value = ''; $('#iSpecies').value = ''; $('#iTile').textContent = '🐾'; });
+  else toast('Filled from library. Add price and stock.');
+}
+function useTile() { invPhoto = ''; $('#iPreview').hidden = true; $('#iPreview').src = ''; toast('Using the ready image'); }
+function enhancePhoto() {
+  const src = invPhoto || (!$('#iPreview').hidden ? $('#iPreview').src : '');
+  if (!src) return toast('Upload a photo first');
+  const im = new Image();
+  im.onload = () => {
+    const S = 640, c = document.createElement('canvas'); c.width = S; c.height = S;
+    const g = c.getContext('2d');
+    const side = Math.min(im.width, im.height);
+    g.drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, S, S);
+    const d = g.getImageData(0, 0, S, S), p = d.data;
+    let lo = 255, hi = 0;
+    for (let k = 0; k < p.length; k += 4) { const v = (p[k] + p[k + 1] + p[k + 2]) / 3; if (v < lo) lo = v; if (v > hi) hi = v; }
+    const span = Math.max(1, hi - lo);
+    for (let k = 0; k < p.length; k += 4) for (let j = 0; j < 3; j++) {
+      let v = (p[k + j] - lo) * 255 / span; v = v * 1.05 + 8; p[k + j] = v < 0 ? 0 : v > 255 ? 255 : v;
+    }
+    g.putImageData(d, 0, 0);
+    invPhoto = c.toDataURL('image/jpeg', 0.85);
+    $('#iPreview').src = invPhoto; $('#iPreview').hidden = false;
+    toast('Photo cropped and enhanced');
+  };
+  im.src = src;
+}
+function findPhoto(src) {
+  const n = ($('#iName').value || '').trim();
+  if (!n) return toast('Pick or type the animal first');
+  const url = src === 'pexels'
+    ? 'https://www.pexels.com/search/' + encodeURIComponent(n) + '/'
+    : 'https://commons.wikimedia.org/w/index.php?search=' + encodeURIComponent(n) + '&title=Special:MediaSearch&type=image';
+  openLink(url);
+  toast('Download a photo you may use, then upload it here');
+}
+
+/* ============ legal check before upload ============ */
+let legalOK = false, legalCb = null, legalNo = null;
+const FLAG_NAMES = ['Arowana', 'Sugar glider', 'Hedgehog', 'Chinchilla', 'Ferret'];
+const LEGAL_ACTS = [
+  ['Wildlife (Protection) Act, 1972', 'This species is not on a protected schedule for sale or possession, or I hold the permit that applies.'],
+  ['Prevention of Cruelty to Animals Act, 1960', 'The animal will be housed, fed, transported and handled humanely.'],
+  ['CITES and Foreign Trade (Development and Regulation) Act, 1992', 'If it is imported or internationally regulated, I hold the import permit and CITES documents.'],
+  ['Proof of origin', 'The animal is captive-bred, not wild-caught, and I have papers I can show a buyer.'],
+  ['State and shop rules', 'My pet shop licence is current and I have checked any state rule that covers this species.'],
+  ['Buyer disclosure', 'I will tell buyers this sale depends on legal papers, and I will not sell without them.']
+];
+function isFlagged(name, cat) {
+  const s = SPECIES.find(x => x.n === name);
+  const c = s ? s.c : cat;
+  return ['Birds', 'Exotic on demand', 'Reptiles & amphibians'].includes(c) || FLAG_NAMES.includes(name);
+}
+function openLegal(name, onOk, onNo) {
+  legalCb = onOk; legalNo = onNo;
+  $('#legal-species').innerHTML = `You are about to upload <b>${esc(name || 'this item')}</b>. Tick every item below to continue. Nothing is saved until all six are ticked.`;
+  $('#legal-acts').innerHTML = LEGAL_ACTS.map(a => `<label style="display:flex;gap:10px;align-items:flex-start;margin:10px 0;color:var(--ink);font-size:14px"><input type="checkbox" style="width:auto;margin:3px 0 0" onchange="legalTick()"><span><b>${esc(a[0])}</b><br><span class="muted">${esc(a[1])}</span></span></label>`).join('');
+  $('#legal-ok').disabled = true;
+  $('#legal').hidden = false;
+}
+function legalTick() {
+  const boxes = [...document.querySelectorAll('#legal-acts input')];
+  $('#legal-ok').disabled = !(boxes.length && boxes.every(b => b.checked));
+}
+function legalConfirm() {
+  $('#legal').hidden = true; legalOK = true;
+  const f = legalCb; legalCb = null; legalNo = null;
+  if (f) f();
+}
+function legalCancel() {
+  $('#legal').hidden = true;
+  const f = legalNo; legalCb = null; legalNo = null;
+  if (f) f();
+}
+
+/* ============ dashboard charts ============ */
+function renderDashExtras() {
+  const PCOL = ['#2d7a4f', '#f4a261', '#3a86c8', '#8e44ad', '#d1495b'];
+  const days = [...Array(30)].map((_, k) => daysAgo(29 - k));
+  const sales = days.map(d => sum(active().filter(b => b.date === d), 'total'));
+  const exps = days.map(d => sum(db.expenses.filter(e => e.date === d), 'amount'));
+  const W = 640, H = 180, P = 24;
+  const mx = Math.max(1, ...sales, ...exps);
+  const pts = arr => arr.map((v, k) => `${P + k * (W - 2 * P) / 29},${H - P - (v / mx) * (H - 2 * P)}`).join(' ');
+  $('#d-trend').innerHTML = `<svg viewBox='0 0 ${W} ${H}' style='width:100%;height:auto'>
+    <defs><linearGradient id='gSales' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#5fb06a' stop-opacity='.45'/><stop offset='1' stop-color='#5fb06a' stop-opacity='0'/></linearGradient></defs>
+    <polygon points='${P},${H - P} ${pts(sales)} ${W - P},${H - P}' fill='url(#gSales)'/>
+    <polyline points='${pts(sales)}' fill='none' stroke='#2d7a4f' stroke-width='3' stroke-linejoin='round'/>
+    <polyline points='${pts(exps)}' fill='none' stroke='#f4a261' stroke-width='2.5' stroke-dasharray='6 4'/>
+    <line x1='${P}' x2='${W - P}' y1='${H - P}' y2='${H - P}' stroke='#d9eadb'/>
+  </svg>
+  <div class='row muted' style='font-size:12px'><span>Green line: sales</span><span>Gold dashes: expenses</span><span>Peak ${inr(mx)}</span></div>`;
+
+  const m = periodData('month');
+  const pct = m.sales ? Math.round(m.net / m.sales * 100) : 0;
+  const ring = Math.max(0, Math.min(100, pct));
+  $('#d-ring').innerHTML = `<div style='width:130px;height:130px;margin:auto;border-radius:50%;background:conic-gradient(#2d7a4f ${ring * 3.6}deg,#e3f1e5 0);display:flex;align-items:center;justify-content:center'><div style='width:96px;height:96px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center'><b style='font-size:20px;color:var(--brand)'>${pct}%</b><span class='muted' style='font-size:11px'>net margin</span></div></div><p class='muted' style='text-align:center;margin:8px 0 0'>${inr(m.net)} net profit</p>`;
+
+  const c = {in: 0, low: 0, out: 0, demand: 0};
+  db.items.forEach(i => c[stat(i)]++);
+  const tot = Math.max(1, db.items.length);
+  const a = c.in / tot * 360, b = a + c.low / tot * 360, e = b + c.out / tot * 360;
+  const legend = [['In stock', '#2a9d6b', c.in], ['Low', '#e9a03b', c.low], ['Sold out', '#c0392b', c.out], ['On request', '#8e44ad', c.demand]];
+  $('#d-stock').innerHTML = `<div style='display:flex;gap:16px;align-items:center;flex-wrap:wrap'><div style='width:120px;height:120px;border-radius:50%;background:conic-gradient(#2a9d6b 0 ${a}deg,#e9a03b ${a}deg ${b}deg,#c0392b ${b}deg ${e}deg,#8e44ad ${e}deg 360deg);display:flex;align-items:center;justify-content:center'><div style='width:72px;height:72px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700'>${db.items.length}</div></div><div style='flex:1;min-width:140px'>${legend.map(([l, col, n]) => `<div class='row' style='margin:3px 0'><span><i style='display:inline-block;width:10px;height:10px;border-radius:3px;background:${col};margin-right:6px'></i>${l}</span><b>${n}</b></div>`).join('')}</div></div>`;
+
+  const cat = {};
+  m.bills.forEach(bl => bl.lines.forEach(l => { const k = (db.items.find(i => i.id === l.itemId) || {}).cat || 'Other'; cat[k] = (cat[k] || 0) + l.qty * l.price; }));
+  const cats = Object.entries(cat).sort((x, y) => y[1] - x[1]);
+  const cmx = Math.max(1, ...cats.map(x => x[1]));
+  $('#d-cats').innerHTML = cats.length ? cats.map(([k, v], i) => `<div class='row' style='margin:6px 0'><span>${EM[k] || '🐾'} ${esc(k)}</span><b>${inr(v)}</b></div><div class='bar'><i style='width:${v / cmx * 100}%;background:${PCOL[i % 5]}'></i></div>`).join('') : '<p class="muted">No sales this month yet.</p>';
+
+  const fn = STAGES.map(s => [s, db.customers.filter(x => x.stage === s).length]);
+  const fmx = Math.max(1, ...fn.map(x => x[1]));
+  $('#d-funnel').innerHTML = fn.map(([s, n]) => `<div class='row' style='margin:4px 0'><span>${SLBL[s][0]}</span><b>${n}</b></div><div class='bar'><i style='width:${n / fmx * 100}%;background:${SLBL[s][1]}'></i></div>`).join('');
+
+  const pm = {};
+  m.bills.forEach(bl => pm[bl.method] = (pm[bl.method] || 0) + bl.paid);
+  const pmE = Object.entries(pm).sort((x, y) => y[1] - x[1]);
+  const pmx = Math.max(1, ...pmE.map(x => x[1]));
+  $('#d-pay').innerHTML = pmE.length ? pmE.map(([k, v], i) => `<div class='row' style='margin:6px 0'><span>${esc(k)}</span><b>${inr(v)}</b></div><div class='bar'><i style='width:${v / pmx * 100}%;background:${PCOL[i % 5]}'></i></div>`).join('') : '<p class="muted">No payments this month.</p>';
+
+  const im = {};
+  m.bills.forEach(bl => bl.lines.forEach(l => { im[l.name] = (im[l.name] || 0) + l.qty * l.price; }));
+  const top = Object.entries(im).sort((x, y) => y[1] - x[1]).slice(0, 5);
+  $('#d-top').innerHTML = top.length ? top.map(([k, v], i) => `<div class='row' style='margin:6px 0'><span><span class='badge' style='background:${PCOL[i]}'>${i + 1}</span> ${esc(k)}</span><b>${inr(v)}</b></div>`).join('') : '<p class="muted">No sales this month yet.</p>';
+}
+
+/* ============ smart fill (rules only, no AI) ============ */
+function smartFillAll() {
+  let n = 0;
+  db.items.forEach(i => {
+    if (i.desc) return;
+    const peers = db.items.filter(x => x.cat === i.cat && x.price);
+    if (!i.price) {
+      const avg = peers.length ? Math.round(sum(peers, 'price') / peers.length) : 0;
+      const m = MARKUP[i.cat] || 1.4;
+      i.price = i.cost ? Math.ceil(i.cost * m / 10) * 10 : avg;
+    }
+    i.desc = (QUICK[i.cat] || QUICK.Other)(i.name);
+    n++;
+  });
+  save(); render();
+  toast(n ? `Filled ${n} items. Check prices before sharing.` : 'Every item already has details');
+}
+
+/* ============ licences and documents ============ */
+let licFile = null;
+function readLicFile(input) {
+  const f = input.files[0]; if (!f) return;
+  if (f.size > 1024 * 1024) { toast('File is over 1 MB. Use a smaller photo or PDF.'); input.value = ''; licFile = null; return; }
+  const r = new FileReader();
+  r.onload = () => { licFile = {data: r.result, type: f.type || 'application/octet-stream', name: f.name}; toast('File ready. Tap Save licence.'); };
+  r.readAsDataURL(f);
+}
+function saveLicence() {
+  const number = $('#lNum').value.trim();
+  if (!licFile && !number) return toast('Add a number or a file');
+  db.licences = db.licences || [];
+  db.licences.unshift({
+    id: uid(), title: $('#lType').value, number, validTill: $('#lValid').value,
+    show: $('#lShow').checked, file: licFile ? licFile.data : '', fileType: licFile ? licFile.type : '', fileName: licFile ? licFile.name : ''
+  });
+  licFile = null; $('#lNum').value = ''; $('#lValid').value = ''; $('#lShow').checked = false; $('#lFile').value = '';
+  save(); render(); toast('Licence saved');
+}
+function toggleLic(id) {
+  const l = (db.licences || []).find(x => x.id === id); if (!l) return;
+  l.show = !l.show; save(); render(); toast(l.show ? 'Now shown on website' : 'Hidden from website');
+}
+function delLic(id) {
+  if (!confirm('Remove this licence?')) return;
+  db.licences = (db.licences || []).filter(x => x.id !== id); save(); render();
+}
+function renderLic() {
+  const list = db.licences || [];
+  const today = ymd();
+  $('#lic-list').innerHTML = list.length ? list.map(l => {
+    const expired = l.validTill && l.validTill < today;
+    return `<div class="row" style="margin:0"><span><b>${esc(l.title)}</b>${l.number ? ' · ' + esc(l.number) : ''}<br><span class="muted">${l.validTill ? 'Valid till ' + esc(l.validTill) : 'No expiry date'}${expired ? ' · <span style="color:var(--danger)">EXPIRED</span>' : ''} · ${l.file ? esc(l.fileName || 'file attached') : 'no file'} · ${l.show ? '<span style="color:var(--ok)">on website</span>' : 'private'}</span></span><span class="row" style="margin:0;gap:6px"><button class="btn small" onclick="toggleLic('${l.id}')">${l.show ? 'Hide' : 'Show on website'}</button><button class="btn small danger" onclick="delLic('${l.id}')">Delete</button></span></div>`;
+  }).join('') : '<p class="muted">No licences added yet.</p>';
+}
+
+/* ============ website content (managed from the panel) ============ */
+const WEB_DEFAULTS = {
+  email: 'featherandfinpetshop@gmail.com', hours: '', offer: '', upi: '', review: '', head: 'Healthy birds, fish and complete aquarium setups', tag: 'Birds, fish, food, cages and aquarium gear for Dombivali.',
+  area: 'Dombivali and nearby', charge: 'Charges confirmed on WhatsApp', liveHrs: 2, foodDays: 7, accDays: 7,
+  grvName: 'Poonam', grvPhone: '8828487615', grvEmail: 'featherandfinpetshop@gmail.com',
+  perks: [
+    {t: 'Home delivery', d: 'Dombivali and nearby. Charges confirmed on WhatsApp.'},
+    {t: 'Tank setup', d: 'We supply and install. Price confirmed on request.'},
+    {t: 'Special orders', d: 'Exotic items on request only, with papers where the law requires them.'},
+    {t: 'WhatsApp orders', d: 'Ask anything before you buy.'}
+  ]
+};
+function webData() {
+  db.web = db.web || {};
+  const w = {...WEB_DEFAULTS, ...db.web};
+  if (!Array.isArray(db.web.perks)) w.perks = WEB_DEFAULTS.perks.map(p => ({...p}));
+  return w;
+}
+function renderWeb() {
+  const w = webData();
+  $('#wName').value = db.shop.name || ''; $('#wAddr').value = db.shop.address || ''; $('#wPhone').value = db.shop.phone || '';
+  $('#wEmail').value = w.email; $('#wHours').value = w.hours; $('#wOffer').value = w.offer; $('#wUpi').value = w.upi; $('#wReview').value = w.review; $('#wHead').value = w.head; $('#wTag').value = w.tag;
+  $('#wArea').value = w.area; $('#wCharge').value = w.charge; $('#wLiveHrs').value = w.liveHrs; $('#wFoodDays').value = w.foodDays; $('#wAccDays').value = w.accDays;
+  $('#wGrvName').value = w.grvName; $('#wGrvPhone').value = w.grvPhone; $('#wGrvEmail').value = w.grvEmail;
+  $('#wPerks').innerHTML = w.perks.map((p, i) => `<div class="two" style="margin-bottom:8px"><div><label>Box ${i + 1} title</label><input id="wPt${i}" value="${esc(p.t)}"></div><div><label>Text</label><input id="wPd${i}" value="${esc(p.d)}"></div></div>`).join('');
+  renderLic();
+}
+function saveWeb() {
+  const perks = [0, 1, 2, 3].map(i => ({t: $('#wPt' + i).value.trim(), d: $('#wPd' + i).value.trim()})).filter(p => p.t || p.d);
+  db.shop.name = $('#wName').value.trim() || db.shop.name;
+  db.shop.address = $('#wAddr').value.trim(); db.shop.phone = $('#wPhone').value.trim();
+  db.web = {
+    email: $('#wEmail').value.trim(), hours: $('#wHours').value.trim(), offer: $('#wOffer').value.trim(), upi: $('#wUpi').value.trim(), review: $('#wReview').value.trim(), head: $('#wHead').value.trim(), tag: $('#wTag').value.trim(),
+    area: $('#wArea').value.trim(), charge: $('#wCharge').value.trim(),
+    liveHrs: +$('#wLiveHrs').value || 0, foodDays: +$('#wFoodDays').value || 0, accDays: +$('#wAccDays').value || 0,
+    grvName: $('#wGrvName').value.trim(), grvPhone: $('#wGrvPhone').value.trim(), grvEmail: $('#wGrvEmail').value.trim(),
+    perks
+  };
+  save(); render(); toast('Website updated');
+}
+
+/* ============ key-free publish: downloads website-data.js for the website folder ============ */
+function downloadWebsite() {
+  const w = webData();
+  const data = {
+    updated: new Date().toISOString(),
+    shop: {name: db.shop.name, address: db.shop.address, phone: db.shop.phone},
+    web: w,
+    items: db.items.filter(i => i.stock !== 0).map(i => ({name: i.name, cat: i.cat, price: i.price || 0, stock: i.stock, desc: i.desc || i.note || '', tile: tileOf(i)})),
+    licences: (db.licences || []).filter(l => l.show).map(l => ({title: l.title, number: l.number || '', validTill: l.validTill || ''}))
+  };
+  const blob = new Blob(['window.FF_SITE = ' + JSON.stringify(data, null, 2) + ';\n'], {type: 'text/javascript'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob); a.download = 'website-data.js';
+  document.body.appendChild(a); a.click(); a.remove();
+  toast('Downloaded website-data.js. Upload it to the website folder.');
+}
+
+/* ============ start ============ */
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#app').hidden) render(); });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="sync.js"></script>
+</body>
+</html>

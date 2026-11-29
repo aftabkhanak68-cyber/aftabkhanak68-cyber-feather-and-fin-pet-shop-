@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2d7a4f">
+<title>Legal · Feather & Fin Pet Shop</title>
+<style>
+:root{--bg:#f3f8ef;--card:#fff;--ink:#23372b;--muted:#5f7a68;--brand:#2d7a4f;--line:#d9eadb}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+header{background:linear-gradient(135deg,#1f5e3c,#3c9d5d 55%,#8cc84b);color:#fff;padding:20px 16px;text-align:center}
+header h1{margin:0;font-size:20px}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0}
+nav a{color:var(--brand);font-weight:700;text-decoration:none;padding:6px 12px;border-radius:99px;background:#e8f5e9}
+main{max-width:800px;margin:0 auto;padding:16px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px;scroll-margin-top:70px}
+h2{color:#1f5e3c;margin-top:0}
+h3{margin:18px 0 6px;font-size:16px}
+.todo{background:#fff4e0;border-left:4px solid #e9a03b;padding:6px 10px;border-radius:8px;font-size:14px}
+.muted{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:#2d7a4f}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px 12px 110px}
+/* cookie banner */
+#cookie-banner{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:4px solid #5fb06a;box-shadow:0 -8px 24px rgba(0,0,0,.12);padding:14px 16px;z-index:50}
+#cookie-banner[hidden]{display:none}
+#cookie-banner h3{margin:0 0 4px}
+#cookie-banner p{margin:0 0 10px;font-size:14px}
+.cbtns{display:flex;flex-wrap:wrap;gap:8px}
+.cbtns button{flex:1 1 150px;padding:11px;border-radius:12px;font:inherit;font-weight:700;cursor:pointer;border:1.5px solid var(--brand);background:#fff;color:var(--brand)}
+.cbtns button.primary{background:linear-gradient(135deg,#2d7a4f,#5fb06a);color:#fff;border-color:transparent}
+#cookie-settings{margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
+#cookie-settings label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;margin:8px 0}
+#cookie-settings input[type=checkbox]{width:20px;height:20px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Feather &amp; Fin Pet Shop · Legal</h1>
+</header>
+
+<nav>
+  <a href="#privacy">Privacy</a>
+  <a href="#terms">Terms</a>
+  <a href="#cookies">Cookies</a>
+  <a href="#grievance">Complaints</a>
+  <a href="#cookie-settings-link" onclick="openCookieSettings();return false;">Cookie settings</a>
+</nav>
+
+<main>
+
+<section id="grievance">
+  <h2>Grievance Officer and contact</h2>
+  <p>Feather &amp; Fin Pet Shop, B205 Opal, Lodha Crown, Manpada, Dombivali East 421204</p>
+  <p>Phone: +91 88284 87615 · WhatsApp: +91 88284 87615 · Email: featherandfinpetshop@gmail.com</p>
+  <p>Grievance Officer: <b id="cms-grv-name">Poonam</b>, mobile <span id="cms-grv-phone">+91 88284 87615</span>, email <span id="cms-grv-email">featherandfinpetshop@gmail.com</span>. We acknowledge every complaint within 48 hours and aim to resolve it within one month.</p>
+  <p class="todo">To confirm: owners' legal names, GST status, trade licence number.</p>
+</section>
+
+<section id="privacy">
+  <h2>Privacy notice</h2>
+  <p class="muted">Last updated: [date]</p>
+  <h3>What we collect</h3>
+  <p>Your name, phone number, delivery address and what you order or ask us. If you agree to cookies, we also collect anonymous visit information.</p>
+  <h3>Why we use it</h3>
+  <p>To process and deliver your orders, send bills and order updates, answer your enquiries, and, only if you agree, send reminders about pet food.</p>
+  <h3>Who we share it with</h3>
+  <p>We do not sell your information. We share only what delivery and our service providers (database, hosting) need to work, under their protection agreements.</p>
+  <h3>How long we keep it</h3>
+  <p>Order and billing records for [period confirmed by the owners]. Enquiries for [12 months] after the last contact. Reminder preferences until you withdraw consent.</p>
+  <h3>Your rights</h3>
+  <p>You can ask to see, correct, or delete your information, or withdraw consent, by contacting the Grievance Officer above. We respond within [timeframe].</p>
+  <h3>Security</h3>
+  <p>Access is protected by login. Customer and billing records are not published on this website.</p>
+  <h3>Children</h3>
+  <p>Our services are for adults. If you are under 18, please ask a parent or guardian to contact us.</p>
+  <p class="todo">Before publishing: the privacy notice must be checked against the current Digital Personal Data Protection rules and the owners' final data practices.</p>
+</section>
+
+<section id="terms">
+  <h2>Terms and conditions</h2>
+  <p class="muted">Last updated: [date]</p>
+  <h3>1. Using this website</h3>
+  <p>You must be 18 or older to place an order. Give true details. Do not misuse the website.</p>
+  <h3>2. Products and photos</h3>
+  <p>We describe products honestly. Photos are for illustration. Live animals may vary slightly from photos. We do not claim any product cures or prevents an illness. Care information is general and does not replace a veterinarian's advice.</p>
+  <h3>3. Prices and stock</h3>
+  <p>Prices are in Indian rupees. Stock and prices can change. We confirm stock and price before completing your order. If we find an error, we contact you first and you may cancel for a full refund.</p>
+  <h3>4. Orders</h3>
+  <p>An order is accepted only when we confirm items, price, delivery and payment on WhatsApp or by phone. We may cancel an order if an item is unavailable or cannot legally be sold, and we refund any payment.</p>
+  <h3>5. Live animals and birds</h3>
+  <p>We sell only species the law allows. Exotic species are arranged on request, subject to papers and availability. Where the law requires papers, we give them with the animal. You confirm you can house and care for the animal legally and humanely. We recommend a vet check within [number] days.</p>
+  <p class="todo">To confirm: the live-animal health guarantee and its time limit.</p>
+  <h3>6. Delivery</h3>
+  <p>We deliver within [delivery area] at [charge]. Times are estimates. Live animals are delivered only where they can be received safely.</p>
+  <h3>7. Payment</h3>
+  <p>We accept cash, UPI, card and credit as offered at the shop. We do not store card numbers. Credit balances are due by the agreed date.</p>
+  <h3>8. Returns and refunds</h3>
+  <table>
+    <tr><th>Item</th><th>Return or exchange</th><th>Time limit</th></tr>
+    <tr><td>Live animals and birds</td><td>Only if dead or clearly sick on delivery, with a photo or video and a vet's note</td><td id="cms-live-hrs">[number] hours</td></tr>
+    <tr><td>Pet food</td><td>Only if unopened and in date</td><td id="cms-food-days">[number] days</td></tr>
+    <tr><td>Cages and accessories</td><td>Only if unused and in original packing</td><td id="cms-acc-days">[number] days</td></tr>
+  </table>
+  <p>Refunds are paid by the same method within [number] working days after we receive the item or confirm the claim.</p>
+  <h3>9. Our responsibility</h3>
+  <p>Nothing in these terms removes your rights under the Consumer Protection Act, 2019. Our total responsibility for a claim is limited to the amount you paid.</p>
+  <h3>10. Pet Care tools</h3>
+  <p>Pet Care Autopilot, Pet Match and Tank Helper give general guidance only.</p>
+  <h3>11. Law and disputes</h3>
+  <p>These terms are governed by Indian law. Complaints go first to the Grievance Officer. Courts in Thane, Maharashtra have jurisdiction, subject to consumer forum rights.</p>
+  <p class="todo">Before publishing: the terms must be checked against the current Consumer Protection (E-Commerce) Rules and the owners' confirmed refund policy.</p>
+</section>
+
+<section id="cookies">
+  <h2>Cookie policy</h2>
+  <p class="muted">Last updated: [date]</p>
+  <p>Cookies are small files that help a website work. We use:</p>
+  <table>
+    <tr><th>Type</th><th>What it does</th><th>Choice</th></tr>
+    <tr><td>Necessary</td><td>Keeps the site working, remembers your cart and your cookie choice</td><td>Always on</td></tr>
+    <tr><td>Preferences</td><td>Remembers settings such as the colour theme</td><td>Your choice</td></tr>
+    <tr><td>Analytics</td><td>Counts visits so we can improve the site</td><td>Your choice</td></tr>
+  </table>
+  <p>We do not use advertising cookies. You can change your choice at any time with the Cookie settings link at the top of this page, or in your browser settings.</p>
+  <p class="todo">Before publishing: replace the cookie names with the exact names from a scan of the live site.</p>
+</section>
+
+</main>
+
+<footer>
+  Feather &amp; Fin Pet Shop · Dombivali East · <a href="#privacy">Privacy</a> · <a href="#terms">Terms</a> · <a href="#cookies">Cookies</a>
+</footer>
+
+<div id="cookie-banner" hidden role="dialog" aria-label="Cookie choice">
+  <h3>We use cookies</h3>
+  <p>We use cookies to make our website work and, with your permission, to understand how it is used. Necessary cookies are always on. You choose the rest. <a href="#cookies">Read our Cookie Policy</a></p>
+  <div class="cbtns" id="cookie-main">
+    <button class="primary" onclick="acceptAll()">Accept all</button>
+    <button onclick="rejectOptional()">Reject optional</button>
+    <button onclick="showSettings()">Choose my settings</button>
+  </div>
+  <div id="cookie-settings" hidden>
+    <label>Necessary (always on) <input type="checkbox" checked disabled></label>
+    <label>Preferences <input type="checkbox" id="c-pref"></label>
+    <label>Analytics <input type="checkbox" id="c-anal"></label>
+    <div class="cbtns" style="margin-top:8px">
+      <button class="primary" onclick="saveChoice()">Save my choices</button>
+      <button onclick="acceptAll()">Accept all</button>
+      <button onclick="rejectOptional()">Reject optional</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const CONSENT_KEY = 'ff_cookie_consent';
+const YEAR_MS = 365 * 24 * 60 * 60 * 1000;
+
+function readConsent() {
+  try {
+    const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+    if (c && Date.now() - c.at < YEAR_MS) return c;
+  } catch (e) {}
+  return null;
+}
+function writeConsent(prefs) {
+  localStorage.setItem(CONSENT_KEY, JSON.stringify({...prefs, at: Date.now()}));
+  applyConsent(prefs);
+  document.getElementById('cookie-banner').hidden = true;
+}
+// Optional scripts (analytics, preferences) run only after consent.
+function applyConsent(prefs) {
+  if (prefs.analytics) {
+    // Add the analytics snippet here after the owners choose a provider.
+  }
+  if (!prefs.preferences) {
+    // Preference cookies are not set.
+  }
+}
+function acceptAll() { writeConsent({necessary: true, preferences: true, analytics: true}); }
+function rejectOptional() { writeConsent({necessary: true, preferences: false, analytics: false}); }
+function showSettings() {
+  document.getElementById('cookie-settings').hidden = false;
+  document.getElementById('cookie-main').hidden = true;
+}
+function saveChoice() {
+  writeConsent({
+    necessary: true,
+    preferences: document.getElementById('c-pref').checked,
+    analytics: document.getElementById('c-anal').checked
+  });
+}
+function openCookieSettings() {
+  const banner = document.getElementById('cookie-banner');
+  banner.hidden = false;
+  document.getElementById('cookie-main').hidden = false;
+  document.getElementById('cookie-settings').hidden = true;
+}
+
+const saved = readConsent();
+if (saved) applyConsent(saved);
+else document.getElementById('cookie-banner').hidden = false;
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+/* Grievance officer and return periods come from the owner panel (website-data.js). */
+const FF_LIVE = { url: 'https://ydnubdoertkovgyqssic.supabase.co', key: 'sb_publishable_7yfIIjClvgjH7fOJSQLCgg_h4aRvcmp' };
+async function loadLive() {
+  try {
+    const sb = window.supabase.createClient(FF_LIVE.url, FF_LIVE.key);
+    const ct = await sb.from('site_content').select('value').eq('key', 'web').maybeSingle();
+    window.FF_SITE = { web: (ct.data && ct.data.value) || {} };
+  } catch (e) { /* keep built-in wording */ }
+}
+(async function applyLegal() {
+  await loadLive();
+  const d = window.FF_SITE; if (!d) return;
+  const w = d.web || {};
+  const set = (id, t) => { const el = document.getElementById(id); if (el && t) el.textContent = t; };
+  set('cms-grv-name', w.grvName); set('cms-grv-email', w.grvEmail);
+  const gp = document.getElementById('cms-grv-phone');
+  if (gp && w.grvPhone) { const n = String(w.grvPhone).replace(/\D/g, '').slice(-10); gp.textContent = '+91 ' + n.slice(0, 5) + ' ' + n.slice(5); }
+  set('cms-live-hrs', w.liveHrs ? w.liveHrs + ' hours' : ''); set('cms-food-days', w.foodDays ? w.foodDays + ' days' : ''); set('cms-acc-days', w.accDays ? w.accDays + ' days' : '');
+})();
+</script>
+</body>

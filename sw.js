@@ -1,9 +1,8 @@
-const CACHE = 'ff-sunlit-v13';
+const CACHE = 'ff-sunlit-v14';
 const ASSETS = [
   './',
   './index.html',
   './legal.html',
-  './panel.html',
   './sync.js',
   './manifest.webmanifest',
   './assets/icon.svg',

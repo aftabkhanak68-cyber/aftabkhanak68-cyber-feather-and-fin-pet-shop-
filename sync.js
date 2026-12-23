@@ -1,4 +1,4 @@
-/* Feather & Fin · Live sync for Poonam & Tushar's owner panel. */
+/* Feather & Fin · Live sync for Tushar & Poonam's owner panel. */
 (function () {
   const CFG = {
     url: 'https://ydnubdoertkovgyqssic.supabase.co',

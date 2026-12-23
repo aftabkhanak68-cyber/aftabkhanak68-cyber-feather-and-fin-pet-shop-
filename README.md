@@ -1,6 +1,6 @@
 # Feather & Fin Pet Shop (`featherandfin.in`)
 
-Warm, sunlit aquatic & jungle storefront, legal compliance hub, and owner operations panel for **Feather & Fin Pet Shop** (by Poonam & Tushar — Manpada, Dombivali East 421204).
+Warm, sunlit aquatic & jungle storefront, legal compliance hub, and hidden owner operations panel for **Feather & Fin Pet Shop** (by Tushar & Poonam — Manpada, Dombivali East 421204).
 
 ## Files
 - `index.html` — Bright sunlit lagoon & jungle pet-shop storefront featuring:

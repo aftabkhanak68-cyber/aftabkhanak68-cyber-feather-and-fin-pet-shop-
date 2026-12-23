@@ -1,0 +1,26 @@
+{
+  "name": "Feather & Fin Pet Shop · Dombivali",
+  "short_name": "Feather & Fin",
+  "description": "Happy Pets, Happy Life! Birds, freshwater & marine fish, home starter bundles, pet food, cages, and aquarium setup by Poonam & Tushar in Dombivali East.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a8bb3",
+  "theme_color": "#1f5e3c",
+  "orientation": "portrait-primary",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "./assets/logo-luxury.jpg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

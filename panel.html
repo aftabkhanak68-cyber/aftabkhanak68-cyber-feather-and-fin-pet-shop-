@@ -440,7 +440,7 @@ th { color: var(--muted); font-weight: 700; font-size: 12px; }
         <label>Shop name</label><input id="wName">
         <label>Address</label><input id="wAddr">
         <div class="two">
-          <div><label>Primary Owner WhatsApp (Tushar)</label><input id="wPhone2" placeholder="9819076717"></div>
+          <div><label>Primary Owner WhatsApp (Tushar)</label><input id="wPhone2" placeholder="8779487615"></div>
           <div><label>Shop Partner WhatsApp (Poonam)</label><input id="wPhone" placeholder="8828487615"></div>
         </div>
         <label>Email</label><input id="wEmail">
@@ -567,7 +567,7 @@ th { color: var(--muted); font-weight: 700; font-size: 12px; }
         <label>Address</label><input id="sAddr">
         <div class="two">
           <div><label>Owner Phone (Poonam)</label><input id="sPhone"></div>
-          <div><label>Shop Partner Phone (Tushar)</label><input id="sPhone2" placeholder="9819076717"></div>
+          <div><label>Shop Partner Phone (Tushar)</label><input id="sPhone2" placeholder="8779487615"></div>
         </div>
         <div class="two">
           <div><label>Shop Alert Email</label><input id="sEmail" placeholder="featherandfinpetshop@gmail.com"></div>
@@ -666,7 +666,7 @@ function closeConfirm(ok) {
 
 function blank() {
   return {
-    shop: { name:'Feather & Fin Pet Shop', address:'B205 Opal, Lodha Crown, Manpada, Dombivali East 421204', phone:'8828487615', phone2:'9819076717', email:'featherandfinpetshop@gmail.com', upi:'', footer:'Thank you for shopping with Feather & Fin!', prefix:'FF', seq:1, pin:'1234', aiUrl:'' },
+    shop: { name:'Feather & Fin Pet Shop', address:'Shop No. 07, Mauli Angan Building, Manpada Umerli Road, Manpada, Dombivali East 421204', phone:'8828487615', phone2:'8779487615', email:'featherandfinpetshop@gmail.com', upi:'', footer:'Thank you for shopping with Feather & Fin!', prefix:'FF', seq:1, pin:'1234', aiUrl:'' },
     items: [], customers: [], bills: [], expenses: [], orders: [], licences: []
   };
 }
@@ -930,7 +930,7 @@ function renderAlertBox(elId) {
   if (!att.length) { box.hidden = true; return; }
   const foodAlerts = att.filter(i => /food/i.test(i.cat));
   const title = foodAlerts.length ? `🥣 Food Running Low / Out (${foodAlerts.length} food · ${att.length} total)` : `⚠️ Low / Out-of-Stock Alert (${att.length})`;
-  const p2 = db.shop.phone2 || (db.web && db.web.phone2) || '9819076717';
+  const p2 = db.shop.phone2 || (db.web && db.web.phone2) || '8779487615';
   const em = db.shop.email || (db.web && db.web.email) || 'featherandfinpetshop@gmail.com';
   const msg = alertSummaryText();
   box.hidden = false;
@@ -1403,7 +1403,7 @@ function printReport() {
 function renderSet() {
   const s = db.shop;
   $('#sName').value = s.name; $('#sAddr').value = s.address; $('#sPhone').value = s.phone;
-  $('#sPhone2').value = s.phone2 || (db.web && db.web.phone2) || '9819076717';
+  $('#sPhone2').value = s.phone2 || (db.web && db.web.phone2) || '8779487615';
   $('#sEmail').value = s.email || (db.web && db.web.email) || 'featherandfinpetshop@gmail.com';
   $('#sUpi').value = s.upi || ''; $('#sPrefix').value = s.prefix; $('#sSeq').value = s.seq;
   $('#sFooter').value = s.footer || ''; $('#sPin').value = s.pin || ''; $('#sAiUrl').value = s.aiUrl || '';
@@ -1413,7 +1413,7 @@ function saveSettings() {
   const seq = parseInt($('#sSeq').value, 10);
   Object.assign(db.shop, {
     name: $('#sName').value.trim() || db.shop.name, address: $('#sAddr').value.trim(), phone: $('#sPhone').value.trim(),
-    phone2: $('#sPhone2').value.trim() || '9819076717', email: $('#sEmail').value.trim() || 'featherandfinpetshop@gmail.com',
+    phone2: $('#sPhone2').value.trim() || '8779487615', email: $('#sEmail').value.trim() || 'featherandfinpetshop@gmail.com',
     upi: $('#sUpi').value.trim(), prefix: $('#sPrefix').value.trim() || 'FF', footer: $('#sFooter').value.trim(),
     seq: seq > 0 ? seq : db.shop.seq, pin: $('#sPin').value.trim() || db.shop.pin, aiUrl: $('#sAiUrl').value.trim()
   });
@@ -1793,12 +1793,12 @@ function renderLic() {
 }
 
 const WEB_DEFAULTS = {
-  email: 'featherandfinpetshop@gmail.com', phone2: '9819076717', hours: 'Mon–Sun, 10:00 AM – 9:00 PM', offer: '', upi: '', review: '',
+  email: 'featherandfinpetshop@gmail.com', phone2: '8779487615', hours: 'Mon–Sun, 10:00 AM – 9:00 PM', offer: '', upi: '', review: '',
   head: 'Healthy birds, peaceful aquariums & happy pets at home',
   tag: 'Welcome to Tushar & Poonam\'s online pet, bird, fish, dog & cat superstore in Dombivali East — stocked daily with starter kits, food & custom habitats.',
   freedCount: '', boardNote: 'Special Pricing · Custom Ecosystem', freePrices: { single: 0, pair: 0, flock: 0, animal: 0 }, strictCatalog: false,
   area: 'Dombivali East & nearby', charge: 'Free in Dombivali East (₹499+)', liveHrs: 48, foodDays: 7, accDays: 7,
-  grvName: 'Tushar & Poonam', grvPhone: '9819076717', grvEmail: 'featherandfinpetshop@gmail.com',
+  grvName: 'Tushar & Poonam', grvPhone: '8779487615', grvEmail: 'featherandfinpetshop@gmail.com',
   perks: [
     { t:'Free Home Delivery', d:'Dombivali East (₹499+) & nearby delivery confirmed on WhatsApp.' },
     { t:'Custom Tank Setup', d:'Measured, built and installed by Tushar & Poonam\'s team.' },
@@ -1816,7 +1816,7 @@ function webData() {
 function renderWeb() {
   const w = webData();
   $('#wName').value = db.shop.name || ''; $('#wAddr').value = db.shop.address || ''; $('#wPhone').value = db.shop.phone || '';
-  $('#wPhone2').value = w.phone2 || db.shop.phone2 || '9819076717';
+  $('#wPhone2').value = w.phone2 || db.shop.phone2 || '8779487615';
   $('#wEmail').value = w.email; $('#wHours').value = w.hours; $('#wOffer').value = w.offer; $('#wUpi').value = w.upi;
   $('#wReview').value = w.review; $('#wHead').value = w.head; $('#wTag').value = w.tag;
   $('#wFreedCount').value = w.freedCount || '';
@@ -1833,7 +1833,7 @@ function saveWeb() {
   const perks = [0, 1, 2, 3].map(i => ({ t: $('#wPt' + i).value.trim(), d: $('#wPd' + i).value.trim() })).filter(p => p.t || p.d);
   db.shop.name = $('#wName').value.trim() || db.shop.name;
   db.shop.address = $('#wAddr').value.trim(); db.shop.phone = $('#wPhone').value.trim();
-  db.shop.phone2 = $('#wPhone2').value.trim() || '9819076717';
+  db.shop.phone2 = $('#wPhone2').value.trim() || '8779487615';
   db.shop.email = $('#wEmail').value.trim();
   db.web = {
     email: $('#wEmail').value.trim(), phone2: db.shop.phone2, hours: $('#wHours').value.trim(), offer: $('#wOffer').value.trim(), upi: $('#wUpi').value.trim(),

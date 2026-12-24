@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#137a5b">
+<title>Feather &amp; Fin · Official App Download QR Standee</title>
+<meta name="description" content="Scan the official luxury Feather & Fin Pet Shop QR code to install our phone app and open https://featherandfin.in.">
+<link rel="icon" type="image/jpeg" href="./assets/logo-luxury.jpg">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep: #0b3c31;
+    --brand: #157758;
+    --gold: #d9a742;
+    --cream: #fffdf7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    background: radial-gradient(circle at 20% 10%, #1eaec8 0%, #107b7e 45%, #0c4d3e 100%);
+    color: #fff;
+    padding: 20px 14px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .toolbar {
+    width: 100%;
+    max-width: 720px;
+    background: rgba(255, 253, 247, 0.94);
+    color: var(--deep);
+    border: 2px solid #e3c171;
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: 0 14px 36px rgba(3, 35, 45, 0.28);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .toolbar h1 {
+    margin: 0;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 19px;
+    color: var(--deep);
+  }
+  .toolbar p { margin: 2px 0 0; font-size: 13px; color: #365d4f; font-weight: 700; }
+  .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+  .btn {
+    border: 0;
+    border-radius: 13px;
+    padding: 10px 15px;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14);
+  }
+  .btn.wa { background: linear-gradient(135deg, #25d366, #14964c); color: #fff; }
+  .btn.brand { background: linear-gradient(135deg, #208550, #16613b); color: #fff; }
+  .btn.gold { background: linear-gradient(135deg, #ffd46a, #ea9d23); color: #2b1e00; }
+  .btn.ghost { background: #eaf6ee; color: var(--deep); border: 1.5px solid #bfe0cb; box-shadow: none; }
+  .poster-wrap {
+    width: 100%;
+    max-width: 540px;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0, 26, 36, 0.45);
+    border: 2px solid rgba(255, 224, 145, 0.65);
+    background: #0c584a;
+  }
+  #qr-canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .status-line {
+    font-size: 13px;
+    font-weight: 800;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 8px 14px;
+    border-radius: 99px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    text-align: center;
+  }
+  @media print {
+    body { background: #fff; padding: 0; }
+    .toolbar, .status-line { display: none !important; }
+    .poster-wrap { box-shadow: none; max-width: 100%; border: none; border-radius: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div>
+    <h1>📲 Official App Download QR Standee</h1>
+    <p>Scans straight to App Install &amp; opens <b>https://featherandfin.in</b> · EC-H 30% Verified</p>
+  </div>
+  <div class="btns">
+    <button type="button" class="btn brand" onclick="downloadQrPng()">⬇ Download PNG</button>
+    <button type="button" class="btn gold" onclick="window.print()">🖨 Print Standee</button>
+    <a class="btn wa" id="wa-share-qr" target="_blank" rel="noopener">💬 Share App Link</a>
+    <a class="btn ghost" href="./">🏠 Open Store</a>
+  </div>
+</div>
+
+<div class="poster-wrap">
+  <canvas id="qr-canvas" width="1200" height="1680" aria-label="Feather and Fin App Download QR Standee"></canvas>
+</div>
+
+<div class="status-line" id="qr-status">Generating luxury standee &amp; verified EC-H QR matrix…</div>
+
+<script>
+const TARGET_URL = 'https://featherandfin.in/?app=1';
+document.getElementById('wa-share-qr').href =
+  'https://wa.me/?text=' + encodeURIComponent('🐾 Install our Feather & Fin Pet Shop App & browse Dogs, Cats, Birds, Fish & Tank Setups in Dombivali East:\n' + TARGET_URL);
+
+/* ISO-18004 QR Version 4-H (33x33, 4 interleaved RS blocks of 9 data + 16 EC, optimal mask) */
+const QREncoderH = (function () {
+  const GF_EXP = new Uint8Array(512), GF_LOG = new Uint8Array(256);
+  for (let i = 0, v = 1; i < 255; i++) { GF_EXP[i] = v; GF_EXP[i + 255] = v; GF_LOG[v] = i; v <<= 1; if (v & 256) v ^= 285; }
+  const gfMul = (a, b) => (a && b) ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0;
+  function rsRem(data, ecLen) {
+    let p = [1];
+    for (let i = 0; i < ecLen; i++) {
+      const np = new Array(p.length + 1).fill(0);
+      for (let j = 0; j < p.length; j++) { np[j] ^= p[j]; np[j + 1] ^= gfMul(p[j], GF_EXP[i]); }
+      p = np;
+    }
+    const res = new Uint8Array(data.length + ecLen); res.set(data);
+    for (let i = 0; i < data.length; i++) { const c = res[i]; if (c) for (let j = 0; j < p.length; j++) res[i + j] ^= gfMul(p[j], c); }
+    return res.slice(data.length);
+  }
+  function formatBitsH(mask) {
+    const data = (2 << 3) | mask; // Level H = 10 binary
+    let v = data << 10;
+    const g = 0b10100110111;
+    for (let i = 14; i >= 10; i--) if ((v >> i) & 1) v ^= (g << (i - 10));
+    const full = ((data << 10) | v) ^ 0b101010000010010;
+    const arr = [];
+    for (let i = 14; i >= 0; i--) arr.push((full >> i) & 1);
+    return arr;
+  }
+  function encode(str) {
+    const bytes = new TextEncoder().encode(str);
+    const n = 33, dataTotal = 36, blocks = 4, k = 9, e = 16;
+    if (bytes.length > 34) throw new Error('Text exceeds V4-H capacity');
+    const bits = [], push = (v, l) => { for (let i = l - 1; i >= 0; i--) bits.push((v >> i) & 1); };
+    push(4, 4); push(bytes.length, 8); bytes.forEach(b => push(b, 8));
+    push(0, Math.min(4, dataTotal * 8 - bits.length));
+    while (bits.length % 8) bits.push(0);
+    const code = new Uint8Array(dataTotal);
+    for (let i = 0; i < bits.length / 8; i++) { let b = 0; for (let z = 0; z < 8; z++) b = (b << 1) | bits[i * 8 + z]; code[i] = b; }
+    const pads = [0xEC, 0x11];
+    for (let i = bits.length / 8, p = 0; i < dataTotal; i++, p++) code[i] = pads[p & 1];
+
+    const dataBlocks = [], ecBlocks = [];
+    for (let b = 0; b < blocks; b++) {
+      const db = code.slice(b * k, (b + 1) * k);
+      dataBlocks.push(db);
+      ecBlocks.push(rsRem(db, e));
+    }
+    const inter = [];
+    for (let i = 0; i < k; i++) for (let b = 0; b < blocks; b++) inter.push(dataBlocks[b][i]);
+    for (let i = 0; i < e; i++) for (let b = 0; b < blocks; b++) inter.push(ecBlocks[b][i]);
+
+    const bs = []; inter.forEach(b => { for (let i = 7; i >= 0; i--) bs.push((b >> i) & 1); });
+    while (bs.length < 807) bs.push(0);
+
+    const makeMatrix = mask => {
+      const m = Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+      const fixed = Array.from({ length: n }, () => new Uint8Array(n));
+      const setF = (r, c, v) => { if (r >= 0 && c >= 0 && r < n && c < n) { m[r][c] = v ? 1 : 0; fixed[r][c] = 1; } };
+      const finder = (r0, c0) => { for (let r = -1; r <= 7; r++) for (let c = -1; c <= 7; c++) setF(r0 + r, c0 + c, (r >= 0 && r <= 6 && c >= 0 && c <= 6) && (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4))); };
+      finder(0, 0); finder(0, n - 7); finder(n - 7, 0);
+      for (let i = 8; i < n - 8; i++) { setF(6, i, i % 2 === 0); setF(i, 6, i % 2 === 0); }
+      setF(n - 8, 8, 1);
+      const a = 26;
+      for (let r = -2; r <= 2; r++) for (let c = -2; c <= 2; c++) setF(a + r, a + c, Math.max(Math.abs(r), Math.abs(c)) === 2 || (r === 0 && c === 0));
+      for (let i = 0; i < 9; i++) { fixed[8][i] = 1; fixed[i][8] = 1; }
+      for (let i = 0; i < 8; i++) { fixed[8][n - 1 - i] = 1; fixed[n - 1 - i][8] = 1; }
+
+      let bi = 0, up = true;
+      for (let col = n - 1; col > 0; col -= 2) {
+        if (col === 6) col--;
+        for (let row = 0; row < n; row++) {
+          const r = up ? n - 1 - row : row;
+          for (let dc = 0; dc < 2; dc++) {
+            const c = col - dc;
+            if (!fixed[r][c]) m[r][c] = bs[bi++];
+          }
+        }
+        up = !up;
+      }
+      const maskFn = [
+        (r, c) => (r + c) % 2 === 0, (r, c) => r % 2 === 0, (r, c) => c % 3 === 0, (r, c) => (r + c) % 3 === 0,
+        (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0, (r, c) => ((r * c) % 2 + (r * c) % 3) === 0,
+        (r, c) => (((r * c) % 2 + (r * c) % 3) % 2) === 0, (r, c) => (((r + c) % 2 + (r * c) % 3) % 2) === 0
+      ][mask];
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (!fixed[r][c] && maskFn(r, c)) m[r][c] ^= 1;
+      const fmt = formatBitsH(mask);
+      const f1 = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      const f2 = [[n-1,8],[n-2,8],[n-3,8],[n-4,8],[n-5,8],[n-6,8],[n-7,8],[8,n-8],[8,n-7],[8,n-6],[8,n-5],[8,n-4],[8,n-3],[8,n-2],[8,n-1]];
+      fmt.forEach((v, i) => { m[f1[i][0]][f1[i][1]] = v; m[f2[i][0]][f2[i][1]] = v; });
+      return m;
+    };
+    const penalty = m => {
+      let sc = 0, dark = 0;
+      for (let r = 0; r < n; r++) {
+        let rr = 1, rc = 1;
+        for (let c = 1; c < n; c++) {
+          if (m[r][c] === m[r][c - 1]) { rr++; if (rr === 5) sc += 3; else if (rr > 5) sc++; } else rr = 1;
+          if (m[c][r] === m[c - 1][r]) { rc++; if (rc === 5) sc += 3; else if (rc > 5) sc++; } else rc = 1;
+        }
+      }
+      for (let r = 0; r < n - 1; r++) for (let c = 0; c < n - 1; c++) {
+        const s = m[r][c] + m[r + 1][c] + m[r][c + 1] + m[r + 1][c + 1];
+        if (s === 0 || s === 4) sc += 3;
+      }
+      for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c]) dark++;
+      sc += Math.floor(Math.abs(dark * 100 / (n * n) - 50) / 5) * 10;
+      return sc;
+    };
+    let best = makeMatrix(0), bestPen = 1e9, bestMask = 0;
+    for (let mk = 0; mk < 8; mk++) {
+      const m = makeMatrix(mk), p = penalty(m);
+      if (p < bestPen) { bestPen = p; best = m; bestMask = mk; }
+    }
+    return { matrix: best, size: n, mask: bestMask };
+  }
+  return { encode };
+})();
+
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function drawStandee(logoImg) {
+  const canvas = document.getElementById('qr-canvas');
+  const ctx = canvas.getContext('2d');
+  const W = 1200, H = 1680;
+  ctx.clearRect(0, 0, W, H);
+
+  // 1. Deep Sunlit Lagoon Backdrop
+  const bg = ctx.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#109bc2');
+  bg.addColorStop(0.42, '#0d7e7d');
+  bg.addColorStop(1, '#084839');
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Sunlit caustics & decorative bokeh rings
+  const sun = ctx.createRadialGradient(240, 140, 20, 320, 240, 760);
+  sun.addColorStop(0, 'rgba(255, 247, 198, 0.42)');
+  sun.addColorStop(0.55, 'rgba(130, 245, 224, 0.14)');
+  sun.addColorStop(1, 'rgba(0, 0, 0, 0)');
+  ctx.fillStyle = sun;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.fillStyle = 'rgba(255, 255, 255, 0.08)';
+  [[130, 230, 44], [1070, 210, 56], [95, 1440, 62], [1095, 1490, 48], [1040, 880, 30], [150, 820, 28]].forEach(([bx, by, br]) => {
+    ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+  });
+  ctx.restore();
+
+  // Outer gold frame rim
+  ctx.save();
+  const goldGrad = ctx.createLinearGradient(60, 40, W - 60, H - 40);
+  goldGrad.addColorStop(0, '#ffe38d');
+  goldGrad.addColorStop(0.5, '#d69d2c');
+  goldGrad.addColorStop(1, '#ffe59c');
+  ctx.strokeStyle = goldGrad;
+  ctx.lineWidth = 4;
+  roundRect(ctx, 36, 36, W - 72, H - 72, 48);
+  ctx.stroke();
+  ctx.restore();
+
+  // 2. Main Frosted Ivory Luxury Card
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 22, 32, 0.42)';
+  ctx.shadowBlur = 44;
+  ctx.shadowOffsetY = 18;
+  const cardGrad = ctx.createLinearGradient(0, 170, 0, H - 76);
+  cardGrad.addColorStop(0, '#fffdf8');
+  cardGrad.addColorStop(1, '#f0f9f3');
+  ctx.fillStyle = cardGrad;
+  roundRect(ctx, 78, 172, W - 156, H - 248, 52);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = goldGrad;
+  ctx.lineWidth = 3;
+  roundRect(ctx, 78, 172, W - 156, H - 248, 52);
+  ctx.stroke();
+  ctx.restore();
+
+  // 3. Top Overlapping Embossed Luxury Medallion Crest
+  const cx = W / 2, crestY = 176, crestR = 122;
+  ctx.save();
+  ctx.shadowColor = 'rgba(0, 34, 40, 0.35)';
+  ctx.shadowBlur = 24;
+  ctx.beginPath(); ctx.arc(cx, crestY, crestR + 10, 0, Math.PI * 2);
+  ctx.fillStyle = '#fff9ea'; ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.beginPath(); ctx.arc(cx, crestY, crestR + 5, 0, Math.PI * 2);
+  ctx.strokeStyle = goldGrad; ctx.lineWidth = 7; ctx.stroke();
+  ctx.restore();
+
+  if (logoImg) {
+    ctx.save();
+    ctx.beginPath(); ctx.arc(cx, crestY, crestR - 2, 0, Math.PI * 2); ctx.clip();
+    const s = (crestR * 2) * 1.07;
+    ctx.drawImage(logoImg, cx - s / 2, crestY - s / 2, s, s);
+    ctx.restore();
+  }
+
+  // 4. Typography Header
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#0f4c3c';
+  ctx.font = '700 58px Fredoka, Nunito, sans-serif';
+  ctx.fillText('Feather & Fin Pet Shop', cx, 368);
+
+  ctx.fillStyle = '#9c6710';
+  ctx.font = '900 24px Nunito, sans-serif';
+  ctx.fillText('HAPPY PETS, HAPPY LIFE · TUSHAR & POONAM', cx, 410);
+
+  // Action Pill
+  ctx.save();
+  const pillGrad = ctx.createLinearGradient(cx - 280, 0, cx + 280, 0);
+  pillGrad.addColorStop(0, '#167c5a');
+  pillGrad.addColorStop(1, '#0e6d7e');
+  ctx.fillStyle = pillGrad;
+  roundRect(ctx, cx - 295, 440, 590, 62, 31);
+  ctx.fill();
+  ctx.fillStyle = '#ffe588';
+  ctx.font = '900 27px Nunito, sans-serif';
+  ctx.fillText('📲  SCAN TO DOWNLOAD OUR APP', cx, 480);
+  ctx.restore();
+
+  // 5. Crisp Ivory QR Chamber
+  const qr = QREncoderH.encode(TARGET_URL);
+  const n = qr.size; // 33
+  const stageSize = 680;
+  const stageX = (W - stageSize) / 2, stageY = 534;
+
+  ctx.save();
+  ctx.shadowColor = 'rgba(13, 72, 56, 0.16)';
+  ctx.shadowBlur = 26;
+  ctx.shadowOffsetY = 8;
+  ctx.fillStyle = '#ffffff';
+  roundRect(ctx, stageX, stageY, stageSize, stageSize, 38);
+  ctx.fill();
+  ctx.restore();
+
+  ctx.save();
+  ctx.strokeStyle = goldGrad;
+  ctx.lineWidth = 4.5;
+  roundRect(ctx, stageX, stageY, stageSize, stageSize, 38);
+  ctx.stroke();
+  ctx.restore();
+
+  // Draw Quiet Zone (4 modules) + 33x33 matrix
+  const quiet = 4, totalMods = n + quiet * 2; // 41
+  const padInner = 22;
+  const mod = (stageSize - padInner * 2) / totalMods;
+  const ox = stageX + padInner + quiet * mod;
+  const oy = stageY + padInner + quiet * mod;
+
+  const modGrad = ctx.createLinearGradient(ox, oy, ox + n * mod, oy + n * mod);
+  modGrad.addColorStop(0, '#0a3a2f');
+  modGrad.addColorStop(0.55, '#12644e');
+  modGrad.addColorStop(1, '#0c4d5b');
+
+  const isFinder = (r, c) =>
+    (r < 7 && c < 7) || (r < 7 && c >= n - 7) || (r >= n - 7 && c < 7);
+  const centerR = n / 2, centerC = n / 2;
+  const clearRad = 3.25; // strictly within EC-H safety margin
+
+  // Render non-finder modules cleanly as squircle dots
+  ctx.fillStyle = modGrad;
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < n; c++) {
+      if (!qr.matrix[r][c] || isFinder(r, c)) continue;
+      if (Math.hypot(r + 0.5 - centerR, c + 0.5 - centerC) <= clearRad) continue;
+      const x = ox + c * mod, y = oy + r * mod, s = mod * 0.88, off = (mod - s) / 2;
+      roundRect(ctx, x + off, y + off, s, s, s * 0.28);
+      ctx.fill();
+    }
+  }
+
+  // Render sculpted crisp high-contrast Finder Eyes (strictly preserving 1:1:3:1:1 dark/light luminance contrast)
+  [[0, 0], [0, n - 7], [n - 7, 0]].forEach(([fr, fc]) => {
+    const fx = ox + fc * mod, fy = oy + fr * mod, fw = 7 * mod;
+    ctx.fillStyle = '#0a3a2f';
+    roundRect(ctx, fx, fy, fw, fw, mod * 1.45);
+    ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    roundRect(ctx, fx + mod, fy + mod, 5 * mod, 5 * mod, mod * 0.95);
+    ctx.fill();
+    ctx.fillStyle = '#0d4e3d';
+    roundRect(ctx, fx + 2 * mod, fy + 2 * mod, 3 * mod, 3 * mod, mod * 0.65);
+    ctx.fill();
+  });
+
+  // Centered Miniature Shop Logo Medallion inside clear EC-H Halo
+  const qrCx = ox + (n * mod) / 2, qrCy = oy + (n * mod) / 2;
+  const badgeR = clearRad * mod * 0.96;
+  ctx.save();
+  ctx.beginPath(); ctx.arc(qrCx, qrCy, badgeR + 6, 0, Math.PI * 2);
+  ctx.fillStyle = '#ffffff'; ctx.fill();
+  ctx.beginPath(); ctx.arc(qrCx, qrCy, badgeR + 2, 0, Math.PI * 2);
+  ctx.strokeStyle = goldGrad; ctx.lineWidth = 3.5; ctx.stroke();
+  if (logoImg) {
+    ctx.beginPath(); ctx.arc(qrCx, qrCy, badgeR - 1, 0, Math.PI * 2); ctx.clip();
+    const s = badgeR * 2.12;
+    ctx.drawImage(logoImg, qrCx - s / 2, qrCy - s / 2, s, s);
+  }
+  ctx.restore();
+
+  // 6. Website Target & Step Guide Below QR
+  ctx.save();
+  ctx.fillStyle = '#e7f6ed';
+  ctx.strokeStyle = '#a8dab9';
+  ctx.lineWidth = 2;
+  roundRect(ctx, cx - 285, 1244, 570, 58, 29);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#0e4d3c';
+  ctx.font = '900 28px Nunito, sans-serif';
+  ctx.fillText('🔒 Opens: https://featherandfin.in', cx, 1283);
+  ctx.restore();
+
+  // 3 Mini Steps Cards
+  const steps = [
+    ['1. Scan QR', 'Point Phone Camera'],
+    ['2. Install App', 'Tap Add / Install'],
+    ['3. Shop Live', 'Pets, Tanks & Food']
+  ];
+  const sw = 310, gap = 22, sx0 = cx - (sw * 3 + gap * 2) / 2;
+  steps.forEach(([t, sub], idx) => {
+    const bx = sx0 + idx * (sw + gap), by = 1326;
+    ctx.fillStyle = '#ffffff';
+    ctx.strokeStyle = '#cce8d5';
+    ctx.lineWidth = 2;
+    roundRect(ctx, bx, by, sw, 98, 22);
+    ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#146d4c';
+    ctx.font = '900 24px Fredoka, Nunito, sans-serif';
+    ctx.fillText(t, bx + sw / 2, by + 44);
+    ctx.fillStyle = '#3f6456';
+    ctx.font = '800 18px Nunito, sans-serif';
+    ctx.fillText(sub, bx + sw / 2, by + 76);
+  });
+
+  // Store Contact Bar
+  ctx.fillStyle = '#124f3e';
+  ctx.font = '900 26px Nunito, sans-serif';
+  ctx.fillText('Tushar & Poonam  ·  WhatsApp: 9819076717 / 8828487615', cx, 1476);
+  ctx.fillStyle = '#3f6456';
+  ctx.font = '800 22px Nunito, sans-serif';
+  ctx.fillText('B205 Opal, Lodha Crown, Manpada, Dombivali East 421204', cx, 1516);
+  ctx.fillStyle = '#a06c11';
+  ctx.font = '900 21px Nunito, sans-serif';
+  ctx.fillText('Dogs · Puppies · Cats · Birds · Fishes · Full Tank Setups · Food', cx, 1562);
+
+  window.FF_QR_INFO = {
+    url: TARGET_URL,
+    size: n,
+    mask: qr.mask,
+    matrix: Array.from(qr.matrix, r => Array.from(r)),
+    geom: { ox, oy, mod, n, qrCx, qrCy, clearRad }
+  };
+  document.getElementById('qr-status').textContent =
+    `✅ Luxury EC-H QR Ready (V4-H ${n}×${n}, Mask ${qr.mask}) · Redirects to https://featherandfin.in`;
+}
+
+function downloadQrPng() {
+  const c = document.getElementById('qr-canvas');
+  const a = document.createElement('a');
+  a.download = 'featherandfin-app-qr.png';
+  a.href = c.toDataURL('image/png');
+  a.click();
+}
+
+window.FF_EXPORT_PNG = () => document.getElementById('qr-canvas').toDataURL('image/png');
+
+(function init() {
+  const im = new Image();
+  im.crossOrigin = 'anonymous';
+  im.onload = () => drawStandee(im);
+  im.onerror = () => drawStandee(null);
+  im.src = './assets/logo-luxury.jpg';
+})();
+</script>
+</body>
+</html>

@@ -1395,9 +1395,390 @@ footer a { color: #fff; font-weight: 800; }
 @media (prefers-reduced-motion: reduce) {
   #ff-preloader, .tile-media::after, .txt-shimmer, .m-pulse-ring::after, .m-indet-bar i, .m-bouncing-ball i, .m-spinner-arc, .m-bouncing-dots i, .m-typing-dots i, .m-skel, .m-orbit, .m-grad-ring, .m-eq i, .m-sq-morph, .m-flip-sq, .m-liquid::before, .m-dot-wave i, .m-inf-trail i, .m-spoke, .m-pct-bar i, .m-battery i, .m-chasing i { animation: none !important; }
 }
+
+/* =========================================================
+   OPEN UI LIBRARY MOVING UPGRADE (Apache-2.0 / MIT Mechanics)
+   - WebGL2 Water/God-Rays Shader (paper-design/shaders)
+   - ScrollProgress, ScrollBasedVelocity, MagicCard, BorderBeam, Dock (Magic UI)
+   - Tilt, TextScramble, InView (Motion Primitives)
+   - ThreeDCarousel (Cult UI)
+   ========================================================= */
+h1, h2.sec, .hero-title { text-wrap: balance; }
+p.lead, .hero-sub { text-wrap: pretty; }
+.tile-price, [data-count-to] { font-variant-numeric: tabular-nums; }
+#shop-live-pill { max-width: 72vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+
+#shader-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.72;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+#ff-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 45;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #25d366, #46e2ff 45%, #ffd166 85%, #ff8c42);
+  box-shadow: 0 0 12px rgba(70, 226, 255, 0.75);
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ScrollBasedVelocity Kinetic Marquee */
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding: 4px 0;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-rail {
+  display: flex;
+  width: max-content;
+  gap: 10px;
+  will-change: transform;
+}
+.marquee-track {
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+.marquee-track span {
+  white-space: nowrap;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Hero BorderBeam (SVG pathLength stroke-dashoffset — zero mask leak), Shimmer Buttons & 3D Medallion Tilt */
+.hero-box, .carousel3d-section {
+  position: relative;
+  overflow: hidden;
+}
+.ff-border-beam-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+  overflow: visible;
+}
+.ff-border-beam-svg rect {
+  fill: none;
+  stroke: url(#ff-beam-grad);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 16 84;
+  stroke-dashoffset: 0;
+  vector-effect: non-scaling-stroke;
+  animation: ffSvgBeam 7s linear infinite;
+}
+@keyframes ffSvgBeam {
+  to { stroke-dashoffset: -100; }
+}
+.hero-box > :not(.ff-border-beam-svg),
+.carousel3d-section > :not(.ff-border-beam-svg) { position: relative; z-index: 2; }
+.logo-medallion {
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  will-change: transform;
+}
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn.brand::after, .btn.wa::after, .btn.sunny::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 45%;
+  left: -60%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.36), transparent);
+  transform: skewX(-22deg);
+  animation: ffBtnShimmer 5.2s ease-in-out infinite;
+  pointer-events: none;
+}
+.btn.wa::after { animation-delay: 1.7s; }
+.btn.sunny::after { animation-delay: 3.1s; }
+@keyframes ffBtnShimmer {
+  0%, 62% { left: -60%; }
+  88%, 100% { left: 135%; }
+}
+.btn:active { transform: scale(0.96); }
+
+/* Scroll-Scrubbed TextReveal Manifesto */
+.reveal-manifesto {
+  margin-top: 18px;
+  padding: clamp(18px, 3vw, 28px);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.reveal-manifesto-text {
+  margin: 6px auto 0;
+  max-width: 44ch;
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.8vw, 31px);
+  line-height: 1.3;
+  font-weight: 700;
+  color: #fffdf6;
+  text-shadow: 0 2px 14px rgba(2, 34, 48, 0.35);
+}
+.tr-word {
+  display: inline-block;
+  margin-right: 0.22em;
+  opacity: 0.24;
+  transform: translateY(3px);
+  transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease;
+}
+.tr-word.lit {
+  opacity: 1;
+  transform: translateY(0);
+}
+.tr-word.lit.accent {
+  color: #ffd166;
+}
+
+/* Interactive 3D Carousel Stage (Cult UI ThreeDCarousel) */
+.carousel3d-section {
+  margin-top: 22px;
+  padding: clamp(18px, 3vw, 26px);
+  position: relative;
+  overflow: hidden;
+}
+.carousel3d-viewport {
+  position: relative;
+  height: 290px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1150px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 45%, rgba(124, 245, 255, 0.22), rgba(4, 52, 74, 0.36));
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.carousel3d-viewport.dragging { cursor: grabbing; }
+.carousel3d-ring {
+  position: relative;
+  width: 200px;
+  height: 226px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+@media (max-width: 600px) {
+  .carousel3d-viewport { height: 256px; }
+  .carousel3d-ring { width: 172px; height: 200px; }
+}
+.c3d-card {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  overflow: hidden;
+  background: rgba(255, 253, 247, 0.96);
+  border: 2px solid rgba(255, 255, 255, 0.88);
+  box-shadow: 0 16px 34px rgba(2, 30, 44, 0.36);
+  display: flex;
+  flex-direction: column;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.c3d-card:hover {
+  border-color: #ffd166;
+  box-shadow: 0 20px 42px rgba(2, 30, 44, 0.48), 0 0 20px rgba(255, 209, 102, 0.36);
+}
+.c3d-card img {
+  width: 100%;
+  height: 68%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.c3d-meta {
+  padding: 8px 10px;
+  color: var(--ink-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+  flex: 1;
+  justify-content: center;
+}
+.c3d-meta small {
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+}
+.c3d-meta b {
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--brand-deep);
+}
+.carousel3d-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+/* Pointer Spotlight (MagicCard) + 3D Tilt + InView Reveals */
+.ff-spot-card {
+  position: relative;
+  transform: perspective(950px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+.ff-spot-card:hover {
+  --ty: -4px;
+}
+.ff-spot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--spot-o, 0);
+  background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 240, 175, 0.34), rgba(102, 232, 255, 0.14) 45%, transparent 72%);
+  transition: opacity 0.24s ease;
+}
+.cream-card.ff-spot-card::after {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(45, 138, 78, 0.13), rgba(255, 209, 102, 0.14) 48%, transparent 74%);
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Magnifying Desktop Dock (Magic UI / Motion Primitives Dock) */
+.ff-dock {
+  display: none;
+}
+@media (min-width: 940px) {
+  body { padding-bottom: 108px; }
+  #cart-bar { bottom: 88px; right: 18px; }
+  .ff-dock {
+    position: fixed;
+    left: 50%;
+    bottom: 16px;
+    transform: translateX(-50%);
+    z-index: 42;
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 22px;
+    background: rgba(255, 253, 246, 0.84);
+    backdrop-filter: blur(20px) saturate(165%);
+    -webkit-backdrop-filter: blur(20px) saturate(165%);
+    border: 1.5px solid rgba(255, 255, 255, 0.82);
+    box-shadow: 0 14px 36px rgba(3, 38, 54, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .dock-item {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    border: 1px solid #cfe6d6;
+    background: #ffffff;
+    color: var(--brand-deep);
+    display: grid;
+    place-items: center;
+    font-size: 19px;
+    text-decoration: none;
+    cursor: pointer;
+    transform-origin: bottom center;
+    transform: scale(var(--dock-s, 1)) translateY(calc((var(--dock-s, 1) - 1) * -14px));
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    box-shadow: 0 4px 12px rgba(0, 35, 50, 0.12);
+  }
+  .dock-item:hover, .dock-item:focus-visible {
+    background: #e9f8ef;
+    border-color: var(--brand);
+    box-shadow: 0 8px 20px rgba(31, 94, 60, 0.24);
+  }
+  .dock-item .dock-tip {
+    position: absolute;
+    bottom: calc(100% + 9px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    background: #173f2d;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    white-space: nowrap;
+    padding: 4px 9px;
+    border-radius: 8px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+  .dock-item:hover .dock-tip, .dock-item:focus-visible .dock-tip {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+  .dock-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 99px;
+    background: #25d366;
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 900;
+    display: grid;
+    place-items: center;
+    border: 1.5px solid #fff;
+  }
+}
+
+html[data-fx="calm"] #shader-bg-canvas { display: none !important; }
+html[data-fx="calm"] .ff-border-beam-svg rect,
+html[data-fx="calm"] .btn::after { animation: none !important; display: none; }
+html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  #shader-bg-canvas, #ff-scroll-progress { display: none !important; }
+  .ff-border-beam-svg rect, .btn::after { animation: none !important; display: none; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .tr-word { opacity: 1 !important; transform: none !important; }
+  .marquee-rail { transform: none !important; }
+}
 </style>
 </head>
 <body>
+
+<div id="ff-scroll-progress" aria-hidden="true"></div>
 
 <div id="ff-preloader" role="status" aria-label="Preparing Feather and Fin Pet Store" onclick="dismissPreloader()">
   <div class="pre-orbit-box">
@@ -1416,6 +1797,7 @@ footer a { color: #fff; font-weight: 800; }
 </div>
 
 <div class="scene" aria-hidden="true">
+  <canvas id="shader-bg-canvas"></canvas>
   <div class="caustic"></div><div class="caustic c-b"></div>
   <div class="lagoon-orb o1"></div><div class="lagoon-orb o2"></div><div class="lagoon-orb o3"></div><div class="lagoon-orb o4"></div>
   <div class="ray r1"></div><div class="ray r2"></div><div class="ray r3"></div>
@@ -1461,6 +1843,7 @@ footer a { color: #fff; font-weight: 800; }
     </nav>
     <div class="top-actions">
       <button id="install-btn" class="top-pill" hidden onclick="installPwa()">⬇ App</button>
+      <button id="fx-btn" class="top-pill" onclick="toggleMotionMode()" title="Toggle WebGL Water Shader &amp; 3D Motion" aria-label="Toggle motion effects">✨ FX</button>
       <button id="sound-btn" class="top-pill" onclick="toggleNatureSound()" title="Toggle soothing birds &amp; water sound" aria-label="Toggle nature audio">🔇</button>
       <button class="top-pill" onclick="openCartDrawer()" aria-label="Open order bag">
         🛒 <span class="count-badge" id="top-cart-count">0</span>
@@ -1474,18 +1857,38 @@ footer a { color: #fff; font-weight: 800; }
   <div class="offer-banner" id="cms-offer" hidden></div>
 
   <div class="marquee" aria-label="Shop highlights">
-    <div class="marquee-track">
-      <span>🐶🐱 Dogs, Puppies &amp; Kittens Desk Ready</span>
-      <span>🚚 Free Dombivali East delivery (₹499+)</span>
-      <span>🦜 Happy Pets, Happy Life · Tushar &amp; Poonam</span>
-      <span>🫧 Turnkey Aquarium Setups With Live Fishes</span>
-      <span>🏡 Away-From-Home Pet Care (Tushar Approval)</span>
-      <span>🕊️ Free a Bird Initiative At Bottom of Page</span>
+    <div class="marquee-rail" id="ff-marquee-rail">
+      <div class="marquee-track">
+        <span>🐶🐱 Dogs, Puppies &amp; Kittens Desk Ready</span>
+        <span>🚚 Free Dombivali East delivery (₹499+)</span>
+        <span>🦜 Happy Pets, Happy Life · Tushar &amp; Poonam</span>
+        <span>🫧 Turnkey Aquarium Setups With Live Fishes</span>
+        <span>🏡 Away-From-Home Pet Care (Tushar Approval)</span>
+        <span>🕊️ Free a Bird Initiative At Bottom of Page</span>
+      </div>
+      <div class="marquee-track" aria-hidden="true">
+        <span>🐶🐱 Dogs, Puppies &amp; Kittens Desk Ready</span>
+        <span>🚚 Free Dombivali East delivery (₹499+)</span>
+        <span>🦜 Happy Pets, Happy Life · Tushar &amp; Poonam</span>
+        <span>🫧 Turnkey Aquarium Setups With Live Fishes</span>
+        <span>🏡 Away-From-Home Pet Care (Tushar Approval)</span>
+        <span>🕊️ Free a Bird Initiative At Bottom of Page</span>
+      </div>
     </div>
   </div>
 
   <!-- HERO WELCOME -->
   <section class="glass hero-box">
+    <svg class="ff-border-beam-svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="ff-beam-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#66e8ff" stop-opacity="0"/>
+          <stop offset="50%" stop-color="#ffd166" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#25d366" stop-opacity="0.9"/>
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="99.6%" height="99.4%" rx="23" ry="23" pathLength="100"/>
+    </svg>
     <div class="logo-crest">
       <div class="logo-medallion">
         <img src="./assets/logo-luxury.jpg" alt="Feather and Fin Pet Shop Luxury Embossed Medallion">
@@ -1493,7 +1896,7 @@ footer a { color: #fff; font-weight: 800; }
       <div class="owners-ribbon">✨ Official Crest · Tushar &amp; Poonam</div>
     </div>
     <div>
-      <span class="kicker warm" style="display:inline-flex;align-items:center;gap:8px"><span class="m-pulse-ring" aria-hidden="true"></span><span id="shop-live-pill">Manpada · Dombivali East 421204 · Live Pet Store</span></span>
+      <span class="kicker warm" style="display:inline-flex;align-items:center;gap:8px"><span class="m-pulse-ring" aria-hidden="true"></span><span id="shop-live-pill" data-scramble-phrases="Manpada · Dombivali East 421204 · Live Pet Store|Healthy Puppies, Kittens, Birds &amp; Aquariums|Live WebGL Water Shaders &amp; Same-Day Delivery">Manpada · Dombivali East 421204 · Live Pet Store</span></span>
       <h1 class="hero-title" id="cms-head">Healthy dogs, cats, birds &amp; peaceful aquariums <span class="txt-shimmer">delivered to your home</span></h1>
       <p class="hero-sub" id="cms-tag">Welcome to Tushar &amp; Poonam's flagship online pet superstore in Dombivali East! Browse sorted departments of healthy puppies, Persian/Indie kittens, tame birds, aquarium fishes, full turnkey tank setups, food, beds &amp; harnesses — with step-by-step guidance.</p>
       <div class="cta-row">
@@ -1503,9 +1906,9 @@ footer a { color: #fff; font-weight: 800; }
         <button class="btn ghost" type="button" onclick="dropFoodCluster()">🫧 Feed Fish</button>
       </div>
       <div class="hero-meta">
-        <div class="meta-pill"><small>Store Timings</small><b id="cms-hours-pill">Mon–Sun · 10 AM – 9 PM</b></div>
-        <div class="meta-pill"><small>Local Delivery</small><b id="stat-area">Dombivali East &amp; Nearby</b></div>
-        <div class="meta-pill"><small>Personal Guidance</small><b>Tushar &amp; Poonam</b></div>
+        <div class="meta-pill"><small>Curated Breeds &amp; Gear</small><b><span id="hero-catalog-count" data-count-to="70">70</span> Live &amp; Store Items</b></div>
+        <div class="meta-pill"><small>Store Timings (<span data-count-to="7">7</span> Days)</small><b id="cms-hours-pill">Mon–Sun · 10 AM – 9 PM</b></div>
+        <div class="meta-pill"><small>Free Local Delivery (₹<span data-count-to="499">499</span>+)</small><b id="stat-area">Dombivali East &amp; Nearby</b></div>
       </div>
       <div class="m-indet-bar" aria-hidden="true"><i></i></div>
     </div>
@@ -1567,6 +1970,36 @@ footer a { color: #fff; font-weight: 800; }
         <b>4. Instant WhatsApp</b>
         <small>Live stock check with Tushar &amp; Poonam</small>
       </button>
+    </div>
+  </section>
+
+  <!-- SCROLL-SCRUBBED MANIFESTO & INTERACTIVE 3D PET SHOWCASE -->
+  <section class="glass reveal-manifesto" id="text-reveal-band" aria-label="Feather and Fin story manifesto">
+    <span class="kicker warm">Scroll-Driven Living Pet Store</span>
+    <p class="reveal-manifesto-text" id="tr-manifesto">Happy Pets, Happy Life — healthy puppies, purring kittens, whistling birds, glowing planted tanks &amp; honest care in Dombivali East.</p>
+  </section>
+
+  <section class="glass carousel3d-section" id="showcase-3d" aria-label="Interactive 3D Department Carousel">
+    <svg class="ff-border-beam-svg" aria-hidden="true">
+      <rect x="1" y="1" width="99.6%" height="99.4%" rx="23" ry="23" pathLength="100"/>
+    </svg>
+    <div class="sec-head" style="margin-bottom:4px">
+      <div>
+        <span class="kicker warm">Interactive 3D Stage · Drag or Tap</span>
+        <h2 class="sec">🎡 Spin &amp; Explore Feather &amp; Fin in 3D</h2>
+        <p class="lead">Drag left or right to spin our 3D showcase carousel — tap any card to jump straight to that department.</p>
+      </div>
+    </div>
+    <div class="carousel3d-viewport" id="c3d-viewport" role="region" aria-label="Draggable 3D Pet Department Carousel">
+      <div class="carousel3d-ring" id="c3d-ring"></div>
+    </div>
+    <div class="carousel3d-controls">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn small ghost" id="c3d-prev" aria-label="Spin carousel left">◀ Prev</button>
+        <button type="button" class="btn small ghost" id="c3d-next" aria-label="Spin carousel right">Next ▶</button>
+        <button type="button" class="btn small sunny" id="c3d-auto" aria-pressed="true">⏸ Pause Orbit</button>
+      </div>
+      <small style="opacity:0.92;font-weight:700">Drag horizontally · Tap any floating card to filter catalog</small>
     </div>
   </section>
 
@@ -2384,6 +2817,18 @@ footer a { color: #fff; font-weight: 800; }
   <a href="#boarding"><span>🏡</span>Care</a>
   <a href="#visit"><span>📍</span>Visit</a>
   <a href="#freedom"><span>🕊️</span>Free</a>
+</nav>
+
+<nav id="ff-dock" class="ff-dock" aria-label="Desktop Quick Dock">
+  <a class="dock-item" href="#top" aria-label="Back to top">🏠<span class="dock-tip">Home</span></a>
+  <a class="dock-item" href="#showcase-3d" aria-label="3D Stage">🎡<span class="dock-tip">3D Stage</span></a>
+  <a class="dock-item" href="#shop" aria-label="Live Store">🛒<span class="dock-tip">Live Store</span></a>
+  <a class="dock-item" href="#dogs-cats" aria-label="Dogs and Cats">🐶<span class="dock-tip">Dogs &amp; Cats</span></a>
+  <a class="dock-item" href="#bundles" aria-label="Tank Setups">🫧<span class="dock-tip">Tank Setups</span></a>
+  <a class="dock-item" href="#passport" aria-label="Pet Passport">🪪<span class="dock-tip">Passport</span></a>
+  <a class="dock-item" href="#freedom" aria-label="Free a Pet">🕊️<span class="dock-tip">Free a Pet</span></a>
+  <button type="button" class="dock-item" onclick="openCartDrawer()" aria-label="Open Order Bag">🛍️<span class="dock-badge" id="dock-cart-count">0</span><span class="dock-tip">Order Bag</span></button>
+  <button type="button" class="dock-item" onclick="dropFoodCluster()" aria-label="Feed lagoon fish">🐠<span class="dock-tip">Feed Fish</span></button>
 </nav>
 
 <a class="fab" id="fab-wa" href="https://wa.me/918779487615" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
@@ -4039,6 +4484,8 @@ function renderCart() {
   const note = document.getElementById('cart-ask-note');
   if (hasUnpriced && cart.length) { note.textContent = 'Live pets & custom tanks are quoted by Tushar & Poonam on WhatsApp.'; note.hidden = false; } else note.hidden = true;
   document.getElementById('top-cart-count').textContent = count;
+  const dcc = document.getElementById('dock-cart-count');
+  if (dcc) dcc.textContent = count;
   document.getElementById('cart-count').textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
   document.getElementById('cart-bar-sub').textContent = subTxt;
   document.getElementById('cart-bar').style.display = count > 0 ? 'flex' : 'none';
@@ -4708,6 +5155,672 @@ window.addEventListener('DOMContentLoaded', async function loadLive() {
     applySiteData();
   } catch (e) {}
 });
+</script>
+<script>
+/* =========================================================
+   OPEN UI LIBRARY MOVING WEBSITE ENGINE
+   Ported from MIT / Apache-2.0 open-source mechanics:
+   - Paper Shaders (Apache-2.0): WebGL2 Water Caustics + God Rays
+   - Magic UI (MIT): ScrollProgress, ScrollBasedVelocity, MagicCard, Dock, NumberTicker
+   - Motion Primitives (MIT): Tilt, TextScramble, InView
+   - Cult UI (MIT): ThreeDCarousel
+   ========================================================= */
+(function initMovingWebsiteEngine() {
+  const reducedMotion = () =>
+    (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
+    document.documentElement.dataset.fx === 'calm';
+
+  // Restore FX preference
+  try {
+    const savedFx = localStorage.getItem('ff_fx_mode');
+    if (savedFx === 'calm') document.documentElement.dataset.fx = 'calm';
+  } catch (e) {}
+
+  function syncFxButton() {
+    const btn = document.getElementById('fx-btn');
+    if (!btn) return;
+    const isCalm = document.documentElement.dataset.fx === 'calm';
+    btn.textContent = isCalm ? '🌊 Calm' : '✨ FX';
+    btn.setAttribute('aria-pressed', isCalm ? 'false' : 'true');
+  }
+  window.toggleMotionMode = function () {
+    const isCalm = document.documentElement.dataset.fx === 'calm';
+    const next = isCalm ? 'full' : 'calm';
+    if (next === 'calm') document.documentElement.dataset.fx = 'calm';
+    else delete document.documentElement.dataset.fx;
+    try { localStorage.setItem('ff_fx_mode', next); } catch (e) {}
+    syncFxButton();
+    if (typeof toast === 'function') {
+      toast(next === 'calm' ? 'Calm mode enabled (reduced shaders & motion)' : 'Full WebGL Water Shader & 3D Motion enabled!');
+    }
+    if (next === 'full') window.dispatchEvent(new Event('ff:fx-resume'));
+  };
+  syncFxButton();
+
+  /* 1. WebGL2 Sunlit Water Caustics + God Rays Shader */
+  (function initWebGLWaterShader() {
+    const canvas = document.getElementById('shader-bg-canvas');
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' });
+    if (!gl) return;
+
+    const vsSrc = `#version 300 es
+      in vec2 a_pos;
+      out vec2 v_uv;
+      void main() {
+        v_uv = a_pos * 0.5 + 0.5;
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }`;
+
+    const fsSrc = `#version 300 es
+      precision mediump float;
+      uniform float u_time;
+      uniform vec2 u_res;
+      uniform vec2 u_pointer;
+      in vec2 v_uv;
+      out vec4 fragColor;
+
+      mat2 rot2(float a) {
+        float c = cos(a), s = sin(a);
+        return mat2(c, s, -s, c);
+      }
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      float valueNoise(vec2 st) {
+        vec2 i = floor(st);
+        vec2 f = fract(st);
+        float a = hash21(i);
+        float b = hash21(i + vec2(1.0, 0.0));
+        float c = hash21(i + vec2(0.0, 1.0));
+        float d = hash21(i + vec2(1.0, 1.0));
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+      }
+
+      // Adapted from @paper-design/shaders water.ts caustic pattern
+      float causticPattern(vec2 uv, float t, float scale) {
+        vec2 n = vec2(0.1);
+        vec2 N = vec2(0.1);
+        mat2 m = rot2(0.5);
+        for (int j = 0; j < 5; j++) {
+          uv *= m;
+          n *= m;
+          vec2 q = uv * scale + float(j) + n + (0.5 + 0.5 * float(j)) * (mod(float(j), 2.0) - 1.0) * t;
+          n += sin(q);
+          N += cos(q) / scale;
+          scale *= 1.12;
+        }
+        return clamp((N.x + N.y + 1.0) * 0.55, 0.0, 2.0);
+      }
+
+      void main() {
+        float aspect = u_res.x / max(u_res.y, 1.0);
+        vec2 p = (v_uv - 0.5) * vec2(aspect, 1.0);
+        float t = u_time * 0.22;
+
+        // Subtle pointer-reactive refraction offset
+        vec2 ptr = (u_pointer - 0.5) * vec2(aspect, 1.0);
+        float ptrDist = length(p - ptr);
+        vec2 flow = p * 1.45 + vec2(0.08 * sin(t), 0.06 * cos(t * 0.8)) + (p - ptr) * exp(-ptrDist * 3.0) * 0.08;
+
+        float c1 = causticPattern(flow, t, 1.55);
+        float c2 = causticPattern(flow * 1.2 + vec2(0.4, -0.3), t * 0.78, 1.9);
+        float caustics = pow(clamp((c1 + c2 * 0.65) * 0.42, 0.0, 1.0), 2.2);
+
+        // Sunlit diagonal god rays radiating from top-left surface
+        vec2 rayOrigin = vec2(-0.42 * aspect, 0.68);
+        vec2 rayVec = p - rayOrigin;
+        float angle = atan(rayVec.y, rayVec.x);
+        float rayNoise = valueNoise(vec2(angle * 7.5 + t * 0.45, length(rayVec) * 2.2 - t * 0.9));
+        float rayNoise2 = valueNoise(vec2(angle * 13.0 - t * 0.3, length(rayVec) * 3.0 - t * 0.6));
+        float rays = pow(rayNoise * rayNoise2, 1.45) * smoothstep(1.9, 0.1, length(rayVec)) * smoothstep(0.0, 0.85, v_uv.y);
+
+        vec3 aquaGlow = vec3(0.32, 0.92, 1.0) * caustics * 0.72;
+        vec3 sunGold = vec3(1.0, 0.93, 0.65) * rays * 0.95;
+        vec3 col = aquaGlow + sunGold;
+        float alpha = clamp(caustics * 0.48 + rays * 0.58, 0.0, 0.82);
+
+        fragColor = vec4(col, alpha);
+      }`;
+
+    function compile(type, src) {
+      const sh = gl.createShader(type);
+      gl.shaderSource(sh, src);
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+        gl.deleteShader(sh);
+        return null;
+      }
+      return sh;
+    }
+
+    const vs = compile(gl.VERTEX_SHADER, vsSrc);
+    const fs = compile(gl.FRAGMENT_SHADER, fsSrc);
+    if (!vs || !fs) return;
+    const prog = gl.createProgram();
+    gl.attachShader(prog, vs);
+    gl.attachShader(prog, fs);
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const locPos = gl.getAttribLocation(prog, 'a_pos');
+    const uTime = gl.getUniformLocation(prog, 'u_time');
+    const uRes = gl.getUniformLocation(prog, 'u_res');
+    const uPtr = gl.getUniformLocation(prog, 'u_pointer');
+
+    let w = 0, h = 0, raf = 0, lastFrame = 0;
+    let ptrX = 0.35, ptrY = 0.75, tPtrX = 0.35, tPtrY = 0.75;
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      w = Math.max(1, Math.floor(window.innerWidth * dpr));
+      h = Math.max(1, Math.floor(window.innerHeight * dpr));
+      canvas.width = w;
+      canvas.height = h;
+      gl.viewport(0, 0, w, h);
+    }
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    document.addEventListener('pointermove', e => {
+      tPtrX = e.clientX / Math.max(1, window.innerWidth);
+      tPtrY = 1.0 - (e.clientY / Math.max(1, window.innerHeight));
+    }, { passive: true });
+
+    const start = performance.now();
+    function draw(now) {
+      if (reducedMotion() || document.hidden) { raf = 0; return; }
+      if (now - lastFrame < 30) { raf = requestAnimationFrame(draw); return; } // ~33fps cap saves mobile battery
+      lastFrame = now;
+      ptrX += (tPtrX - ptrX) * 0.08;
+      ptrY += (tPtrY - ptrY) * 0.08;
+
+      gl.useProgram(prog);
+      gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 2, gl.FLOAT, false, 0, 0);
+      gl.uniform1f(uTime, (now - start) * 0.001);
+      gl.uniform2f(uRes, w, h);
+      gl.uniform2f(uPtr, ptrX, ptrY);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+      raf = requestAnimationFrame(draw);
+    }
+    if (!reducedMotion()) raf = requestAnimationFrame(draw);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && !reducedMotion() && !raf) raf = requestAnimationFrame(draw);
+    });
+    window.addEventListener('ff:fx-resume', () => {
+      if (!reducedMotion() && !raf) raf = requestAnimationFrame(draw);
+    });
+  })();
+
+  /* 2. ScrollProgress + Scroll-Scrubbed TextReveal + ScrollBasedVelocity Marquee */
+  (function initScrollSystems() {
+    const progressEl = document.getElementById('ff-scroll-progress');
+    const manifestoEl = document.getElementById('tr-manifesto');
+    const manifestoBand = document.getElementById('text-reveal-band');
+    const railEl = document.getElementById('ff-marquee-rail');
+
+    // Split manifesto into word spans for scroll-scrubbed reveal
+    let wordSpans = [];
+    if (manifestoEl) {
+      const accents = new Set(['Happy', 'Pets,', 'Life', 'puppies,', 'kittens,', 'birds,', 'planted', 'tanks', 'Dombivali', 'East.']);
+      const words = manifestoEl.textContent.trim().split(/\s+/);
+      manifestoEl.innerHTML = words.map(w => {
+        const cls = accents.has(w) ? 'tr-word accent' : 'tr-word';
+        return `<span class="${cls}">${w.replace(/[&<>]/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;' }[ch]))}</span>`;
+      }).join(' ');
+      wordSpans = [...manifestoEl.querySelectorAll('.tr-word')];
+    }
+
+    let lastY = window.scrollY;
+    let velocity = 0;
+    let marqueeX = 0;
+    let marqueeHovered = false;
+    let marqueeVisible = true;
+    let halfWidth = 0;
+    let scrollDirty = true;
+
+    function measureRail() {
+      if (!railEl) return;
+      halfWidth = railEl.scrollWidth / 2;
+    }
+    if (railEl) {
+      measureRail();
+      window.addEventListener('resize', measureRail, { passive: true });
+      railEl.addEventListener('mouseenter', () => { marqueeHovered = true; });
+      railEl.addEventListener('mouseleave', () => { marqueeHovered = false; });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(entries => {
+          marqueeVisible = entries[0].isIntersecting;
+        }).observe(railEl);
+      }
+    }
+
+    window.addEventListener('scroll', () => {
+      const curY = window.scrollY;
+      const dy = curY - lastY;
+      lastY = curY;
+      velocity = Math.max(-28, Math.min(28, velocity + dy * 0.22));
+      scrollDirty = true;
+    }, { passive: true });
+
+    let prevNow = performance.now();
+    function tick(now) {
+      const dt = Math.min(0.05, (now - prevNow) * 0.001);
+      prevNow = now;
+
+      if (scrollDirty) {
+        scrollDirty = false;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+        if (progressEl) progressEl.style.transform = `scaleX(${pct.toFixed(4)})`;
+
+        if (wordSpans.length && manifestoBand) {
+          const rect = manifestoBand.getBoundingClientRect();
+          const vh = window.innerHeight || 700;
+          const progress = Math.max(0, Math.min(1, (vh * 0.85 - rect.top) / (vh * 0.55 + rect.height * 0.4)));
+          const litCount = Math.round(progress * wordSpans.length);
+          for (let i = 0; i < wordSpans.length; i++) {
+            if (i < litCount) wordSpans[i].classList.add('lit');
+            else wordSpans[i].classList.remove('lit');
+          }
+        }
+      }
+
+      if (railEl && halfWidth > 0 && !reducedMotion() && !document.hidden && marqueeVisible && !marqueeHovered) {
+        const speed = 38 + Math.abs(velocity) * 6.5;
+        const dir = velocity < -1.5 ? -1 : 1;
+        marqueeX = (marqueeX + dir * speed * dt) % halfWidth;
+        if (marqueeX < 0) marqueeX += halfWidth;
+        railEl.style.transform = `translate3d(${-marqueeX.toFixed(2)}px, 0, 0)`;
+      }
+      velocity *= 0.9;
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+
+  /* 3. Interactive 3D Department Carousel (Cult UI ThreeDCarousel) */
+  (function initThreeDCarousel() {
+    const viewport = document.getElementById('c3d-viewport');
+    const ring = document.getElementById('c3d-ring');
+    if (!viewport || !ring) return;
+
+    const slides = [
+      { img: './assets/catalog/golden-retriever.jpg', cat: 'Dogs & Puppies', title: 'Golden Retriever & Family Pups' },
+      { img: './assets/catalog/persian-cat.jpg', cat: 'Cats & Kittens', title: 'Persian & Ragdoll Kittens' },
+      { img: './assets/catalog/betta.jpg', cat: 'Freshwater Fish', title: 'Halfmoon Betta & Community' },
+      { img: './assets/catalog/budgie.jpg', cat: 'Birds', title: 'Hand-Tamed Budgies & Cockatiels' },
+      { img: './assets/catalog/aquascape.jpg', cat: 'Full Tank Setups', title: 'Turnkey Planted Aquascapes' },
+      { img: './assets/catalog/japanese-koi.jpg', cat: 'Koi & Cichlids', title: 'Japanese Koi & Flowerhorn' },
+      { img: './assets/catalog/sun-conure.jpg', cat: 'Birds', title: 'Vibrant Conures & Parrots' },
+      { img: './assets/catalog/dog-collar-leash.jpg', cat: 'Dog & Cat Supplies', title: 'Beds, Harnesses & Nutrition' },
+      { img: './assets/catalog/discus.jpg', cat: 'Freshwater Fish', title: 'Showcase Discus & Tetras' },
+      { img: './assets/catalog/freedom-flight.jpg', cat: 'Birds', title: 'Wings of Freedom Initiative' }
+    ];
+
+    const count = slides.length;
+    const stepDeg = 360 / count;
+    let radius = window.innerWidth <= 600 ? 310 : 370;
+
+    ring.innerHTML = slides.map((s, idx) => `
+      <div class="c3d-card" data-c3d-idx="${idx}" data-c3d-cat="${s.cat}" role="button" tabindex="0" aria-label="${s.title} — tap to browse ${s.cat}">
+        <img src="${s.img}" alt="${s.title}" loading="lazy" decoding="async">
+        <div class="c3d-meta">
+          <small>${s.cat}</small>
+          <b>${s.title}</b>
+        </div>
+      </div>`).join('');
+
+    const cards = [...ring.querySelectorAll('.c3d-card')];
+    function layoutRing() {
+      radius = window.innerWidth <= 600 ? 305 : 375;
+      cards.forEach((c, idx) => {
+        c.style.transform = `rotateY(${idx * stepDeg}deg) translateZ(${radius}px)`;
+      });
+    }
+    layoutRing();
+    window.addEventListener('resize', layoutRing, { passive: true });
+
+    let angle = 0;
+    let targetVel = 0;
+    let autoSpin = !reducedMotion();
+    let dragging = false;
+    let dragStartX = 0;
+    let dragLastX = 0;
+    let dragMoved = 0;
+    let inView = true;
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries => {
+        inView = entries[0].isIntersecting;
+      }).observe(viewport);
+    }
+
+    const autoBtn = document.getElementById('c3d-auto');
+    function updateAutoBtn() {
+      if (!autoBtn) return;
+      autoBtn.textContent = autoSpin ? '⏸ Pause Orbit' : '▶ Auto Orbit';
+      autoBtn.setAttribute('aria-pressed', autoSpin ? 'true' : 'false');
+    }
+    updateAutoBtn();
+
+    if (autoBtn) {
+      autoBtn.addEventListener('click', () => {
+        autoSpin = !autoSpin;
+        updateAutoBtn();
+      });
+    }
+    const prevBtn = document.getElementById('c3d-prev');
+    const nextBtn = document.getElementById('c3d-next');
+    if (prevBtn) prevBtn.addEventListener('click', () => { angle += stepDeg; targetVel = 0; });
+    if (nextBtn) nextBtn.addEventListener('click', () => { angle -= stepDeg; targetVel = 0; });
+
+    viewport.addEventListener('pointerdown', e => {
+      dragging = true;
+      dragStartX = e.clientX;
+      dragLastX = e.clientX;
+      dragMoved = 0;
+      targetVel = 0;
+      viewport.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', e => {
+      if (!dragging) return;
+      const dx = e.clientX - dragLastX;
+      dragLastX = e.clientX;
+      dragMoved += Math.abs(dx);
+      angle += dx * 0.28;
+      targetVel = dx * 0.22;
+    }, { passive: true });
+    window.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false;
+      viewport.classList.remove('dragging');
+    }, { passive: true });
+
+    cards.forEach(c => {
+      const activate = () => {
+        if (dragMoved > 8) return;
+        const cat = c.dataset.c3dCat;
+        if (typeof jumpToDepartment === 'function') jumpToDepartment(cat);
+      };
+      c.addEventListener('click', activate);
+      c.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); activate(); }
+      });
+    });
+
+    function animateRing() {
+      if (!document.hidden && inView) {
+        if (!dragging) {
+          if (Math.abs(targetVel) > 0.02) {
+            angle += targetVel;
+            targetVel *= 0.93;
+          } else if (autoSpin && !reducedMotion()) {
+            angle -= 0.16;
+          }
+        }
+        ring.style.transform = `translateZ(${-radius * 0.18}px) rotateY(${angle.toFixed(2)}deg)`;
+      }
+      requestAnimationFrame(animateRing);
+    }
+    requestAnimationFrame(animateRing);
+  })();
+
+  /* 4. MagicCard Spotlight + 3D Tilt + InView Scroll Reveals */
+  const revealObserver = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-reveal', 'visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.01, rootMargin: '80px 0px 80px 0px' })
+    : null;
+
+  function revealVisibleNow() {
+    const vh = window.innerHeight || 800;
+    document.querySelectorAll('[data-reveal]:not([data-reveal="visible"])').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < vh + 90) {
+        el.setAttribute('data-reveal', 'visible');
+        if (revealObserver) revealObserver.unobserve(el);
+      }
+    });
+  }
+  window.addEventListener('scroll', revealVisibleNow, { passive: true });
+
+  function wireSpotlightAndTilt(el, maxTilt) {
+    if (!el || el.dataset.ffMotionWired) return;
+    el.dataset.ffMotionWired = '1';
+    el.classList.add('ff-spot-card');
+
+    let rect = null;
+    let rafId = 0;
+    let lastX = 0, lastY = 0;
+
+    el.addEventListener('pointerenter', () => {
+      if (reducedMotion()) return;
+      rect = el.getBoundingClientRect();
+      el.style.setProperty('--spot-o', '1');
+    }, { passive: true });
+
+    el.addEventListener('pointermove', e => {
+      if (reducedMotion()) return;
+      if (!rect) rect = el.getBoundingClientRect();
+      lastX = e.clientX - rect.left;
+      lastY = e.clientY - rect.top;
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const w = rect.width || 1, h = rect.height || 1;
+        const px = lastX / w - 0.5;
+        const py = lastY / h - 0.5;
+        el.style.setProperty('--mx', `${lastX.toFixed(1)}px`);
+        el.style.setProperty('--my', `${lastY.toFixed(1)}px`);
+        if (maxTilt > 0) {
+          el.style.setProperty('--rx', `${(-py * maxTilt).toFixed(2)}deg`);
+          el.style.setProperty('--ry', `${(px * maxTilt).toFixed(2)}deg`);
+        }
+      });
+    }, { passive: true });
+
+    el.addEventListener('pointerleave', () => {
+      rect = null;
+      el.style.setProperty('--spot-o', '0');
+      el.style.setProperty('--rx', '0deg');
+      el.style.setProperty('--ry', '0deg');
+    }, { passive: true });
+  }
+
+  function enhanceDynamicElements() {
+    document.querySelectorAll('.tile').forEach((card, idx) => {
+      wireSpotlightAndTilt(card, 5.5);
+      if (!card.hasAttribute('data-reveal')) {
+        card.setAttribute('data-reveal', '');
+        card.style.transitionDelay = `${Math.min(idx % 4, 3) * 45}ms`;
+        if (revealObserver) revealObserver.observe(card);
+        else card.setAttribute('data-reveal', 'visible');
+      }
+    });
+    document.querySelectorAll('.dc-card, .bundle-card, .mood-card').forEach((card, idx) => {
+      wireSpotlightAndTilt(card, 4.5);
+      if (!card.hasAttribute('data-reveal')) {
+        card.setAttribute('data-reveal', '');
+        card.style.transitionDelay = `${Math.min(idx % 4, 3) * 55}ms`;
+        if (revealObserver) revealObserver.observe(card);
+        else card.setAttribute('data-reveal', 'visible');
+      }
+    });
+    document.querySelectorAll('.sec-head, .cream-card.panel, .store-plaque').forEach(el => {
+      if (!el.hasAttribute('data-reveal')) {
+        el.setAttribute('data-reveal', '');
+        if (revealObserver) revealObserver.observe(el);
+        else el.setAttribute('data-reveal', 'visible');
+      }
+    });
+    const hCount = document.getElementById('hero-catalog-count');
+    if (hCount && typeof CATALOG_ITEMS !== 'undefined') {
+      hCount.textContent = String(CATALOG_ITEMS.length);
+      hCount.setAttribute('data-count-to', String(CATALOG_ITEMS.length));
+    }
+    revealVisibleNow();
+  }
+  enhanceDynamicElements();
+
+  // Wire hero medallion 3D tilt
+  const medallion = document.querySelector('.logo-medallion');
+  if (medallion) {
+    let mRect = null;
+    medallion.addEventListener('pointerenter', () => { mRect = medallion.getBoundingClientRect(); }, { passive: true });
+    medallion.addEventListener('pointermove', e => {
+      if (reducedMotion() || !mRect) return;
+      const px = (e.clientX - mRect.left) / (mRect.width || 1) - 0.5;
+      const py = (e.clientY - mRect.top) / (mRect.height || 1) - 0.5;
+      medallion.style.setProperty('--rx', `${(-py * 12).toFixed(2)}deg`);
+      medallion.style.setProperty('--ry', `${(px * 12).toFixed(2)}deg`);
+    }, { passive: true });
+    medallion.addEventListener('pointerleave', () => {
+      mRect = null;
+      medallion.style.setProperty('--rx', '0deg');
+      medallion.style.setProperty('--ry', '0deg');
+    }, { passive: true });
+  }
+
+  // Re-wire cards cleanly whenever catalog/bundles/perks re-render (e.g. Supabase live sync or filter)
+  ['catalog', 'bundles-grid', 'perks-grid'].forEach(id => {
+    const node = document.getElementById(id);
+    if (node && 'MutationObserver' in window) {
+      new MutationObserver(() => enhanceDynamicElements()).observe(node, { childList: true });
+    }
+  });
+
+  /* 5. Magnifying Desktop Dock (Magic UI / Motion Primitives Dock) */
+  (function initDockMagnifier() {
+    const dock = document.getElementById('ff-dock');
+    if (!dock) return;
+    const cookieBanner = document.getElementById('cookie-banner');
+    function syncDockVisibility() {
+      if (!cookieBanner) return;
+      dock.style.opacity = cookieBanner.hidden ? '' : '0';
+      dock.style.pointerEvents = cookieBanner.hidden ? '' : 'none';
+    }
+    syncDockVisibility();
+    if (cookieBanner && 'MutationObserver' in window) {
+      new MutationObserver(syncDockVisibility).observe(cookieBanner, { attributes: true, attributeFilter: ['hidden'] });
+    }
+    const items = [...dock.querySelectorAll('.dock-item')];
+    const maxDist = 135;
+    let centers = [];
+
+    function measure() {
+      centers = items.map(el => {
+        const r = el.getBoundingClientRect();
+        return r.left + r.width / 2;
+      });
+    }
+    dock.addEventListener('pointerenter', measure, { passive: true });
+    dock.addEventListener('pointermove', e => {
+      if (reducedMotion()) return;
+      if (!centers.length) measure();
+      const mx = e.clientX;
+      items.forEach((el, idx) => {
+        const dist = Math.abs(mx - centers[idx]);
+        const ratio = Math.max(0, 1 - dist / maxDist);
+        const scale = 1 + ratio * ratio * 0.42;
+        el.style.setProperty('--dock-s', scale.toFixed(3));
+      });
+    }, { passive: true });
+    dock.addEventListener('pointerleave', () => {
+      centers = [];
+      items.forEach(el => el.style.setProperty('--dock-s', '1'));
+    }, { passive: true });
+  })();
+
+  /* 6. TextScramble on Hero Live Pill */
+  (function initTextScramble() {
+    const el = document.getElementById('shop-live-pill');
+    if (!el) return;
+    const raw = el.getAttribute('data-scramble-phrases') || '';
+    const phrases = raw.split('|').map(s => s.trim()).filter(Boolean);
+    if (phrases.length < 2) return;
+    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·&';
+    let idx = 0;
+
+    function scrambleTo(target) {
+      if (reducedMotion() || document.hidden) { el.textContent = target; return; }
+      const steps = 16;
+      let step = 0;
+      const timer = setInterval(() => {
+        step++;
+        const p = step / steps;
+        let out = '';
+        for (let i = 0; i < target.length; i++) {
+          if (target[i] === ' ') out += ' ';
+          else if (p * target.length > i) out += target[i];
+          else out += chars[Math.floor(Math.random() * chars.length)];
+        }
+        el.textContent = out;
+        if (step >= steps) {
+          clearInterval(timer);
+          el.textContent = target;
+        }
+      }, 36);
+    }
+
+    setInterval(() => {
+      if (document.hidden || reducedMotion()) return;
+      idx = (idx + 1) % phrases.length;
+      scrambleTo(phrases[idx]);
+    }, 6000);
+  })();
+
+  /* 7. NumberTicker Animated Hero Counters */
+  (function initNumberTickers() {
+    const els = [...document.querySelectorAll('[data-count-to]')];
+    if (!els.length) return;
+    function runCounter(el) {
+      const target = Number(el.getAttribute('data-count-to')) || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      if (reducedMotion()) { el.textContent = target + suffix; return; }
+      const dur = 950;
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(en => {
+          if (en.isIntersecting) { runCounter(en.target); obs.unobserve(en.target); }
+        });
+      }, { threshold: 0.2 });
+      els.forEach(el => io.observe(el));
+    } else {
+      els.forEach(runCounter);
+    }
+  })();
+
+  // Sync dock badge on initial load
+  const topCnt = document.getElementById('top-cart-count');
+  const dockCnt = document.getElementById('dock-cart-count');
+  if (topCnt && dockCnt) dockCnt.textContent = topCnt.textContent || '0';
+})();
 </script>
 </body>
 </html>

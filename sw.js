@@ -1,4 +1,4 @@
-const CACHE = 'ff-sunlit-v17';
+const CACHE = 'ff-sunlit-v18';
 const ASSETS = [
   './',
   './index.html',

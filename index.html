@@ -461,16 +461,17 @@ p.lead { margin: 4px 0 0; font-size: 14.5px; opacity: 0.95; max-width: 66ch; }
 }
 .logo-medallion {
   position: relative;
-  width: min(246px, 60vw);
-  height: min(246px, 60vw);
+  z-index: 2;
+  width: min(206px, 52vw);
+  height: min(206px, 52vw);
   border-radius: 50%;
   overflow: hidden;
   background: #fffaf0;
   border: 3px solid #e7c675;
   box-shadow:
-    0 0 0 7px rgba(255, 250, 232, 0.36),
-    0 0 38px rgba(255, 224, 138, 0.42),
-    0 18px 38px rgba(0, 35, 50, 0.35);
+    0 0 0 4px rgba(255, 250, 232, 0.42),
+    0 0 32px rgba(255, 224, 138, 0.42),
+    0 14px 32px rgba(0, 35, 50, 0.32);
 }
 .logo-medallion img {
   width: 100%;
@@ -1076,6 +1077,11 @@ details.faq p { margin: 8px 0 0; font-size: 14px; color: var(--muted-dark); }
 #cookie-banner h3 { margin: 0 0 4px; color: var(--brand-deep); }
 #cookie-banner p { margin: 0 0 10px; font-size: 13.5px; color: var(--muted-dark); }
 #cookie-banner a { color: var(--brand); font-weight: 800; }
+#cookie-banner .btn.ghost {
+  color: var(--brand-deep);
+  background: rgba(31, 94, 60, 0.08);
+  border: 1.5px solid rgba(31, 94, 60, 0.28);
+}
 .cbtns { display: flex; flex-wrap: wrap; gap: 8px; }
 .cbtns button { flex: 1 1 130px; }
 #cookie-settings { margin-top: 10px; border-top: 1px solid var(--line-soft); padding-top: 10px; }
@@ -1462,7 +1468,6 @@ p.lead, .hero-sub { text-wrap: pretty; }
   height: 100%;
   display: block;
   opacity: 0.72;
-  mix-blend-mode: screen;
   pointer-events: none;
 }
 
@@ -1535,7 +1540,22 @@ p.lead, .hero-sub { text-wrap: pretty; }
   to { stroke-dashoffset: -100; }
 }
 .hero-box > :not(.ff-border-beam-svg),
-.carousel3d-section > :not(.ff-border-beam-svg) { position: relative; z-index: 2; }
+.carousel3d-section > :not(.ff-border-beam-svg),
+.boarding-hero > :not(.ff-border-beam-svg),
+.freedom-hero > :not(.ff-border-beam-svg) { position: relative; z-index: 2; }
+.boarding-hero, .freedom-hero { position: relative; overflow: hidden; }
+.cat-card { position: relative; overflow: hidden; }
+.cat-card .cc-ico { transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1); display: inline-block; }
+.cat-card:hover .cc-ico { transform: scale(1.18) rotate(-7deg); }
+.cat-card.on::after {
+  content: "";
+  position: absolute;
+  top: 0; bottom: 0; width: 42%; left: -55%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.32), transparent);
+  transform: skewX(-20deg);
+  animation: ffBtnShimmer 4.8s ease-in-out infinite;
+  pointer-events: none;
+}
 .logo-medallion {
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(0);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
@@ -1586,7 +1606,7 @@ p.lead, .hero-sub { text-wrap: pretty; }
 .tr-word {
   display: inline-block;
   margin-right: 0.22em;
-  opacity: 0.24;
+  opacity: 0.48;
   transform: translateY(3px);
   transition: opacity 0.22s ease, transform 0.22s ease, color 0.22s ease;
 }
@@ -1813,14 +1833,227 @@ p.lead, .hero-sub { text-wrap: pretty; }
   }
 }
 
-html[data-fx="calm"] #shader-bg-canvas { display: none !important; }
+html[data-fx="calm"] #shader-bg-canvas,
+html[data-fx="calm"] .ff-orbit-halo,
+html[data-fx="calm"] .ff-sparkle-star,
+html[data-fx="calm"] .ff-wave-band,
+html[data-fx="calm"] .ff-freedom-doves,
+html[data-fx="calm"] .vine,
+html[data-fx="calm"] .sea-star { display: none !important; }
 html[data-fx="calm"] .ff-border-beam-svg rect,
-html[data-fx="calm"] .btn::after { animation: none !important; display: none; }
+html[data-fx="calm"] .btn::after,
+html[data-fx="calm"] .cat-card.on::after,
+html[data-fx="calm"] .ff-sec-badge { animation: none !important; }
+html[data-fx="calm"] .ff-border-beam-svg rect,
+html[data-fx="calm"] .btn::after,
+html[data-fx="calm"] .cat-card.on::after { display: none; }
 html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !important; }
 
+/* =========================================================
+   RICH LAGOON GRAPHICS, ORBITING PET HALO, SPARKLES & BURSTS
+   ========================================================= */
+.ff-crest-stage {
+  position: relative;
+  width: min(314px, 82vw);
+  height: min(314px, 82vw);
+  display: grid;
+  place-items: center;
+}
+.ff-orbit-halo {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(255, 240, 175, 0.56);
+  pointer-events: none;
+  animation: ffOrbitSpin 24s linear infinite;
+}
+.ff-orbit-halo::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: 50%;
+  border: 1px solid rgba(124, 245, 255, 0.36);
+}
+.ff-orbit-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+  border-radius: 50%;
+  background: rgba(255, 253, 245, 0.96);
+  border: 2px solid #ffd166;
+  box-shadow: 0 5px 12px rgba(2, 34, 48, 0.28), 0 0 10px rgba(255, 224, 130, 0.45);
+  display: grid;
+  place-items: center;
+  font-size: 16px;
+  transform: rotate(calc(var(--i, 0) * 72deg)) translateY(-136px) rotate(calc(var(--i, 0) * -72deg));
+}
+@media (max-width: 440px) {
+  .ff-orbit-badge {
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    font-size: 15px;
+    transform: rotate(calc(var(--i, 0) * 72deg)) translateY(-124px) rotate(calc(var(--i, 0) * -72deg));
+  }
+}
+.ff-orbit-badge > span {
+  display: inline-block;
+  animation: ffOrbitCounter 24s linear infinite;
+}
+@keyframes ffOrbitSpin { to { transform: rotate(360deg); } }
+@keyframes ffOrbitCounter { to { transform: rotate(-360deg); } }
+
+/* SparklesText SVG stars */
+.ff-sparkle-wrap {
+  position: relative;
+  display: inline-block;
+}
+.ff-sparkle-star {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+  z-index: 3;
+  animation: ffSparklePulse 2.4s ease-in-out infinite;
+}
+@keyframes ffSparklePulse {
+  0%, 100% { opacity: 0.15; transform: scale(0.45) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(90deg); }
+}
+
+/* Lagoon Coral, Vines, Sea Stars & Layered Wave Dividers */
+.ff-wave-band {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  bottom: 50px;
+  height: 68px;
+  pointer-events: none;
+  opacity: 0.56;
+  animation: ffWaveBob 5.8s ease-in-out infinite alternate;
+}
+@keyframes ffWaveBob {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(0, -5px, 0); }
+}
+.ff-wave-divider {
+  width: 100%;
+  height: 28px;
+  margin-top: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.86;
+}
+.ff-wave-divider svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vine {
+  position: absolute;
+  top: 0;
+  width: clamp(68px, 10vw, 128px);
+  transform-origin: top center;
+  animation: canopySway 8.5s ease-in-out infinite;
+  opacity: 0.72;
+}
+.vine.v1 { left: 16%; }
+.vine.v2 { right: 16%; transform: scaleX(-1); animation-delay: -3.8s; }
+
+.coral {
+  position: absolute;
+  bottom: 54px;
+  width: 68px;
+  transform-origin: bottom center;
+  animation: plantSway 6.2s ease-in-out infinite;
+  opacity: 0.9;
+}
+.coral.c1 { left: 9%; animation-delay: -1.3s; }
+.coral.c2 { right: 10%; width: 58px; animation-delay: -3.2s; }
+.coral.c3 { left: 48%; width: 52px; animation-delay: -2.1s; opacity: 0.78; }
+
+.sea-star {
+  position: absolute;
+  bottom: 24px;
+  width: 34px;
+  opacity: 0.88;
+  animation: ffStarGlow 4.6s ease-in-out infinite;
+}
+.sea-star.s1 { left: 26%; }
+.sea-star.s2 { right: 24%; width: 28px; animation-delay: -2.1s; }
+@keyframes ffStarGlow {
+  0%, 100% { transform: scale(0.95) rotate(-4deg); opacity: 0.82; }
+  50% { transform: scale(1.08) rotate(5deg); opacity: 1; }
+}
+
+/* Custom Illustrated Section Emblems & Soaring Doves */
+.ff-sec-head-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.ff-sec-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, rgba(255, 253, 246, 0.96), rgba(226, 249, 240, 0.94));
+  border: 1.5px solid rgba(255, 214, 102, 0.88);
+  box-shadow: 0 8px 20px rgba(2, 34, 48, 0.22);
+  animation: ffIconFloat 4.2s ease-in-out infinite;
+}
+.ff-sec-badge svg { width: 30px; height: 30px; display: block; }
+.ff-freedom-doves {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  width: 118px;
+  height: 54px;
+  pointer-events: none;
+  opacity: 0.88;
+  animation: ffDovesGlide 5.2s ease-in-out infinite;
+}
+@keyframes ffDovesGlide {
+  0%, 100% { transform: translate3d(0, 2px, 0) rotate(-1deg); }
+  50% { transform: translate3d(-6px, -6px, 0) rotate(2deg); }
+}
+
+/* Buoyant Icon Float + Water Ripple Click */
+.mood-ico, .plaque-ico {
+  animation: ffIconFloat 4.2s ease-in-out infinite;
+}
+.mood-card:nth-child(2n) .mood-ico { animation-delay: -1.4s; }
+.mood-card:nth-child(3n) .mood-ico { animation-delay: -2.6s; }
+@keyframes ffIconFloat {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
+}
+.ff-ripple-dot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  margin: -11px 0 0 -11px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  pointer-events: none;
+  transform: scale(0);
+  animation: ffRipplePop 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes ffRipplePop {
+  to { transform: scale(6.5); opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  #shader-bg-canvas, #ff-scroll-progress { display: none !important; }
-  .ff-border-beam-svg rect, .btn::after { animation: none !important; display: none; }
+  #shader-bg-canvas, #ff-scroll-progress, .ff-orbit-halo, .ff-sparkle-star, .ff-wave-band, .vine, .sea-star { display: none !important; }
+  .ff-border-beam-svg rect, .btn::after, .cat-card.on::after, .mood-ico, .plaque-ico, .coral, .ff-sec-badge, .ff-freedom-doves { animation: none !important; }
+  .ff-border-beam-svg rect, .btn::after, .cat-card.on::after { display: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; transition: none !important; }
   .tr-word { opacity: 1 !important; transform: none !important; }
   .marquee-rail { transform: none !important; }
@@ -1863,7 +2096,43 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
     <path d="M0 0 C22 52 24 108 12 168 C48 134 72 90 66 30Z" fill="#4cb866"/>
     <path d="M18 0 C74 8 134 22 170 52 C122 56 68 48 26 22Z" fill="#1e6b3b"/>
   </svg>
+  <svg class="vine v1" viewBox="0 0 110 120" fill="none">
+    <path d="M12 0 C18 32 34 62 32 104" stroke="#2c8a4b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20 26 C4 24 0 38 14 44Z" fill="#52c46b"/>
+    <path d="M27 52 C46 46 50 64 30 68Z" fill="#3da658"/>
+    <path d="M31 80 C12 78 10 96 28 98Z" fill="#7be074"/>
+    <circle cx="32" cy="108" r="5" fill="#ffd166"/>
+  </svg>
+  <svg class="vine v2" viewBox="0 0 110 120" fill="none">
+    <path d="M12 0 C18 32 34 62 32 104" stroke="#2c8a4b" stroke-width="4" stroke-linecap="round"/>
+    <path d="M20 26 C4 24 0 38 14 44Z" fill="#52c46b"/>
+    <path d="M27 52 C46 46 50 64 30 68Z" fill="#3da658"/>
+    <path d="M31 80 C12 78 10 96 28 98Z" fill="#7be074"/>
+    <circle cx="32" cy="108" r="5" fill="#ff9ebb"/>
+  </svg>
   <div class="floor"></div>
+  <svg class="ff-wave-band" viewBox="0 0 1200 72" preserveAspectRatio="none">
+    <path d="M0,36 C180,8 360,64 560,34 C760,6 980,58 1200,30 L1200,72 L0,72 Z" fill="rgba(112, 236, 255, 0.34)"/>
+    <path d="M0,48 C240,24 460,66 720,42 C940,20 1080,60 1200,44 L1200,72 L0,72 Z" fill="rgba(68, 210, 168, 0.36)"/>
+  </svg>
+  <svg class="coral c1" viewBox="0 0 80 100" fill="none">
+    <path d="M40 98 C38 70 20 55 16 30 M40 98 C42 66 44 40 42 14 M40 98 C48 72 64 56 68 32 M26 52 C14 48 10 38 12 26 M52 56 C62 46 66 36 62 22" stroke="#ff7a7a" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="16" cy="28" r="4" fill="#ffd166"/><circle cx="42" cy="14" r="4" fill="#ffd166"/><circle cx="68" cy="30" r="4" fill="#ffd166"/>
+  </svg>
+  <svg class="coral c2" viewBox="0 0 80 100" fill="none">
+    <path d="M40 98 C36 68 18 54 18 28 M40 98 C42 64 48 38 46 16 M40 98 C50 74 66 60 66 36" stroke="#ff9f5a" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="18" cy="26" r="4" fill="#fff3b0"/><circle cx="46" cy="15" r="4" fill="#fff3b0"/><circle cx="66" cy="34" r="4" fill="#fff3b0"/>
+  </svg>
+  <svg class="coral c3" viewBox="0 0 80 100" fill="none">
+    <path d="M40 98 C36 74 22 60 22 36 M40 98 C44 68 56 54 58 30 M40 98 C40 62 40 42 40 20" stroke="#c77dff" stroke-width="5.5" stroke-linecap="round"/>
+    <circle cx="22" cy="34" r="4" fill="#80ffdb"/><circle cx="40" cy="19" r="4" fill="#80ffdb"/><circle cx="58" cy="28" r="4" fill="#80ffdb"/>
+  </svg>
+  <svg class="sea-star s1" viewBox="0 0 40 40" fill="none">
+    <path d="M20 3 L24.5 14 L36 15.2 L27.2 23.2 L29.6 35 L20 29 L10.4 35 L12.8 23.2 L4 15.2 L15.5 14 Z" fill="#ff9f43" stroke="#fff3b0" stroke-width="1.6"/>
+  </svg>
+  <svg class="sea-star s2" viewBox="0 0 40 40" fill="none">
+    <path d="M20 3 L24.5 14 L36 15.2 L27.2 23.2 L29.6 35 L20 29 L10.4 35 L12.8 23.2 L4 15.2 L15.5 14 Z" fill="#ff6b9d" stroke="#ffe5ec" stroke-width="1.6"/>
+  </svg>
   <svg class="plant p1" viewBox="0 0 60 110" fill="none"><path d="M28 110 C12 72 8 36 22 6 C32 34 36 72 34 110Z" fill="#3da658"/><path d="M32 110 C42 78 52 48 48 18 C36 44 30 78 28 110Z" fill="#6ac965"/></svg>
   <svg class="plant p2" viewBox="0 0 60 110" fill="none"><path d="M28 110 C18 72 16 40 30 10 C38 40 36 74 34 110Z" fill="#2e8e54"/></svg>
   <svg class="plant p3" viewBox="0 0 60 110" fill="none"><path d="M28 110 C14 76 12 44 26 14 C36 46 38 78 34 110Z" fill="#4db967"/></svg>
@@ -1941,14 +2210,23 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
       <rect x="1" y="1" width="99.6%" height="99.4%" rx="23" ry="23" pathLength="100"/>
     </svg>
     <div class="logo-crest">
-      <div class="logo-medallion">
-        <img src="./assets/logo-luxury.jpg" alt="Feather and Fin Pet Shop Luxury Embossed Medallion">
+      <div class="ff-crest-stage">
+        <div class="ff-orbit-halo" aria-hidden="true">
+          <div class="ff-orbit-badge" style="--i:0"><span>🐶</span></div>
+          <div class="ff-orbit-badge" style="--i:1"><span>🐱</span></div>
+          <div class="ff-orbit-badge" style="--i:2"><span>🦜</span></div>
+          <div class="ff-orbit-badge" style="--i:3"><span>🐠</span></div>
+          <div class="ff-orbit-badge" style="--i:4"><span>🌿</span></div>
+        </div>
+        <div class="logo-medallion">
+          <img src="./assets/logo-luxury.jpg" alt="Feather and Fin Pet Shop Luxury Embossed Medallion">
+        </div>
       </div>
       <div class="owners-ribbon">✨ Official Crest · Tushar &amp; Poonam</div>
     </div>
     <div>
       <span class="kicker warm" style="display:inline-flex;align-items:center;gap:8px"><span class="m-pulse-ring" aria-hidden="true"></span><span id="shop-live-pill" data-scramble-phrases="Manpada · Dombivali East 421204 · Live Pet Store|Healthy Puppies, Kittens, Birds &amp; Aquariums|Live WebGL Water Shaders &amp; Same-Day Delivery">Manpada · Dombivali East 421204 · Live Pet Store</span></span>
-      <h1 class="hero-title" id="cms-head">Healthy dogs, cats, birds &amp; peaceful aquariums <span class="txt-shimmer">delivered to your home</span></h1>
+      <h1 class="hero-title" id="cms-head">Healthy dogs, cats, birds &amp; peaceful aquariums <span class="ff-sparkle-wrap"><span class="txt-shimmer">delivered to your home</span><svg class="ff-sparkle-star" style="top:-8px;left:4%;animation-delay:0s" viewBox="0 0 21 21"><path d="M10.5 0L13 8L21 10.5L13 13L10.5 21L8 13L0 10.5L8 8Z" fill="#ffd166"/></svg><svg class="ff-sparkle-star" style="bottom:-4px;left:36%;animation-delay:0.8s;width:13px;height:13px" viewBox="0 0 21 21"><path d="M10.5 0L13 8L21 10.5L13 13L10.5 21L8 13L0 10.5L8 8Z" fill="#66e8ff"/></svg><svg class="ff-sparkle-star" style="top:-6px;right:6%;animation-delay:1.5s;width:14px;height:14px" viewBox="0 0 21 21"><path d="M10.5 0L13 8L21 10.5L13 13L10.5 21L8 13L0 10.5L8 8Z" fill="#9ef7c8"/></svg></span></h1>
       <p class="hero-sub" id="cms-tag">Welcome to Tushar &amp; Poonam's flagship online pet superstore in Dombivali East! Browse sorted departments of healthy puppies, Persian/Indie kittens, tame birds, aquarium fishes, full turnkey tank setups, food, beds &amp; harnesses — with step-by-step guidance.</p>
       <div class="cta-row">
         <a class="btn brand" href="#shop">🛒 Browse Live Pet Store</a>
@@ -2026,8 +2304,8 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
 
   <!-- SCROLL-SCRUBBED MANIFESTO & INTERACTIVE 3D PET SHOWCASE -->
   <section class="glass reveal-manifesto" id="text-reveal-band" aria-label="Feather and Fin story manifesto">
-    <span class="kicker warm">Scroll-Driven Living Pet Store</span>
-    <p class="reveal-manifesto-text" id="tr-manifesto">Happy Pets, Happy Life — healthy puppies, purring kittens, whistling birds, glowing planted tanks &amp; honest care in Dombivali East.</p>
+    <span class="kicker warm" style="position:relative;z-index:2">Scroll-Driven Living Pet Store</span>
+    <p class="reveal-manifesto-text" id="tr-manifesto" style="position:relative;z-index:2">Happy Pets, Happy Life — healthy puppies, purring kittens, whistling birds, glowing planted tanks &amp; honest care in Dombivali East.</p>
   </section>
 
   <section class="glass carousel3d-section" id="showcase-3d" aria-label="Interactive 3D Department Carousel">
@@ -2054,13 +2332,25 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
     </div>
   </section>
 
+  <div class="ff-wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 32" preserveAspectRatio="none">
+      <path d="M0,16 C180,3 340,28 520,16 C700,4 880,28 1060,15 C1140,9 1175,18 1200,14 L1200,32 L0,32 Z" fill="rgba(124,245,255,0.28)"/>
+      <path d="M0,22 C200,10 380,30 600,18 C820,6 980,28 1200,20 L1200,32 L0,32 Z" fill="rgba(255,250,232,0.34)"/>
+    </svg>
+  </div>
+
   <!-- 1. LIVE STOREFRONT MARKET CATALOG (SORTED DEPARTMENTS) -->
   <section id="shop">
     <div class="sec-head">
-      <div>
-        <span class="kicker">Sorted Live Pet Store · All Departments</span>
-        <h2 class="sec">🛒 Available Pets, Tank Setups, Food &amp; Essentials</h2>
-        <p class="lead">Select a department or tap any product tile for highlighted key benefits, habitat specs &amp; instant WhatsApp ordering.</p>
+      <div class="ff-sec-head-row">
+        <div class="ff-sec-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="14" fill="#e6fbf5"/><path d="M8 17c3-5 10-7 14-3-2 4-7 7-14 3Z" fill="#0ea5e9"/><path d="M22 14l4-3v6l-4-3Z" fill="#ffd166"/><circle cx="12.5" cy="15.2" r="1.4" fill="#062f42"/><circle cx="24" cy="9" r="1.6" fill="#38bdf8"/><circle cx="26.5" cy="6" r="1.1" fill="#7dd3fc"/></svg>
+        </div>
+        <div>
+          <span class="kicker">Sorted Live Pet Store · All Departments</span>
+          <h2 class="sec">🛒 Available Pets, Tank Setups, Food &amp; Essentials</h2>
+          <p class="lead">Select a department or tap any product tile for highlighted key benefits, habitat specs &amp; instant WhatsApp ordering.</p>
+        </div>
       </div>
       <div id="catalog-count" style="font-weight:800;font-size:13.5px"></div>
     </div>
@@ -2104,10 +2394,15 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
   <!-- 2. DEDICATED DOGS, PUPPIES, CATS & ESSENTIALS BOUTIQUE -->
   <section id="dogs-cats">
     <div class="sec-head">
-      <div>
-        <span class="kicker warm">New Storefront Department</span>
-        <h2 class="sec">🐶🐱 Dogs, Puppies, Cats &amp; Daily Care Boutique</h2>
-        <p class="lead">Looking for a playful family puppy, serene apartment kitten, or everyday nutrition, collars &amp; beds in Dombivali East? Everything is sorted cleanly below.</p>
+      <div class="ff-sec-head-row">
+        <div class="ff-sec-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><circle cx="10" cy="11" r="2.7" fill="#f59e0b"/><circle cx="16" cy="8.5" r="2.7" fill="#f59e0b"/><circle cx="22" cy="11" r="2.7" fill="#f59e0b"/><path d="M16 14c-4.5 0-7.5 3.6-7.5 7 0 2.5 2 4 4.2 3.5 1.2-.3 2.1-.6 3.3-.6s2.1.3 3.3.6c2.2.5 4.2-1 4.2-3.5 0-3.4-3-7-7.5-7Z" fill="#d97706"/></svg>
+        </div>
+        <div>
+          <span class="kicker warm">New Storefront Department</span>
+          <h2 class="sec">🐶🐱 Dogs, Puppies, Cats &amp; Daily Care Boutique</h2>
+          <p class="lead">Looking for a playful family puppy, serene apartment kitten, or everyday nutrition, collars &amp; beds in Dombivali East? Everything is sorted cleanly below.</p>
+        </div>
       </div>
       <a class="btn wa small" href="https://wa.me/918779487615?text=Hello%20Tushar%20%26%20Poonam%2C%20I%20want%20to%20enquire%20about%20a%20puppy%2C%20kitten%20or%20dog%2Fcat%20supplies." target="_blank" rel="noopener">💬 Puppy &amp; Kitten Help</a>
     </div>
@@ -2171,14 +2466,25 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
   <!-- 3. COMPLETE HOME STARTER BUNDLES & FULL TANK SETUPS WITH FISHES -->
   <section id="bundles">
     <div class="sec-head">
-      <div>
-        <span class="kicker warm">Full Tank Setups With Live Fishes &amp; Complete Kits</span>
-        <h2 class="sec">🫧 Turnkey Tank Setups With Fishes &amp; Starter Bundles</h2>
-        <p class="lead">Yes — we provide complete ready-to-enjoy glass aquariums stocked with healthy acclimatized fishes, bird starter cages, dog/cat welcome kits &amp; Tushar and Poonam's setup checklist.</p>
+      <div class="ff-sec-head-row">
+        <div class="ff-sec-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><rect x="4" y="9" width="24" height="16" rx="4" fill="#cffafe" stroke="#0891b2" stroke-width="2"/><path d="M6 15c4-2 8 2 12 0 4-2 7 1 8 0v8H6v-8Z" fill="#38bdf8" opacity="0.65"/><path d="M11 22c-1-3 0-6 2-7M19 22c1-2 3-4 2-6" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/><circle cx="15" cy="18" r="2.2" fill="#fb923c"/></svg>
+        </div>
+        <div>
+          <span class="kicker warm">Full Tank Setups With Live Fishes &amp; Complete Kits</span>
+          <h2 class="sec">🫧 Turnkey Tank Setups With Fishes &amp; Starter Bundles</h2>
+          <p class="lead">Yes — we provide complete ready-to-enjoy glass aquariums stocked with healthy acclimatized fishes, bird starter cages, dog/cat welcome kits &amp; Tushar and Poonam's setup checklist.</p>
+        </div>
       </div>
     </div>
     <div class="bundles-grid" id="bundles-grid"></div>
   </section>
+
+  <div class="ff-wave-divider" aria-hidden="true">
+    <svg viewBox="0 0 1200 32" preserveAspectRatio="none">
+      <path d="M0,18 C220,4 420,28 660,14 C880,2 1040,26 1200,16 L1200,32 L0,32 Z" fill="rgba(167, 243, 208, 0.28)"/>
+    </svg>
+  </div>
 
   <!-- 4. WHY KEEP PETS AT HOME (MOTIVATIONS) -->
   <section id="why-pets">
@@ -2605,11 +2911,19 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
 
   <!-- 8B. AWAY FROM HOME? PET CARE & ECOSYSTEM SANCTUARY (ONLY AFTER TUSHAR APPROVAL ON WHATSAPP) -->
   <section class="cream-card panel boarding-hero" id="boarding" style="margin-top:22px">
+    <svg class="ff-border-beam-svg" aria-hidden="true">
+      <rect x="1" y="1" width="99.6%" height="99.4%" rx="23" ry="23" pathLength="100"/>
+    </svg>
     <div class="sec-head">
-      <div>
-        <span class="kicker warm" id="cms-board-pill">🔒 Tushar Approval Required · Custom Ecosystem Care</span>
-        <h2 class="sec">🏡 Away From Home? We Care for Your Pets Safely</h2>
-        <p class="lead">Traveling for work, family weddings or holidays? Leave your birds, fishes, small pets or pups under calm supervised care with the exact temperature, filtration, perches &amp; diet your pet relies on.</p>
+      <div class="ff-sec-head-row">
+        <div class="ff-sec-badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 4l10 5v7c0 6.5-4.3 10.7-10 12.5C10.3 26.7 6 22.5 6 16V9l10-5Z" fill="#dcfce7" stroke="#15803d" stroke-width="2"/><path d="M16 21s-4.5-2.8-4.5-6a2.6 2.6 0 0 1 4.5-1.7A2.6 2.6 0 0 1 20.5 15c0 3.2-4.5 6-4.5 6Z" fill="#ef4444"/></svg>
+        </div>
+        <div>
+          <span class="kicker warm" id="cms-board-pill">🔒 Tushar Approval Required · Custom Ecosystem Care</span>
+          <h2 class="sec">🏡 Away From Home? We Care for Your Pets Safely</h2>
+          <p class="lead">Traveling for work, family weddings or holidays? Leave your birds, fishes, small pets or pups under calm supervised care with the exact temperature, filtration, perches &amp; diet your pet relies on.</p>
+        </div>
       </div>
       <a class="btn small wa" href="https://wa.me/918779487615?text=Hello%20Tushar%2C%20I%20am%20going%20out%20of%20station%20and%20want%20to%20enquire%20about%20Away-From-Home%20Pet%20Care%20approval%20%26%20special%20pricing." target="_blank" rel="noopener">💬 Direct Tushar Approval</a>
     </div>
@@ -2783,6 +3097,14 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
 
   <!-- LAST SECTION: WINGS OF FREEDOM (FREE A BIRD / ANIMAL WITH YOUR RUBBER NAME TAG) -->
   <section class="cream-card panel freedom-hero" id="freedom" style="margin-top:22px">
+    <svg class="ff-border-beam-svg" aria-hidden="true">
+      <rect x="1" y="1" width="99.6%" height="99.4%" rx="23" ry="23" pathLength="100"/>
+    </svg>
+    <svg class="ff-freedom-doves" viewBox="0 0 140 64" fill="none" aria-hidden="true">
+      <path d="M12 42 C26 24 38 26 48 34 C58 20 72 22 80 34" stroke="#d97706" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M74 24 C84 10 96 12 104 20 C112 8 124 10 132 20" stroke="#0f766e" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="96" cy="40" r="3" fill="#ffd166"/><circle cx="34" cy="14" r="2.2" fill="#38bdf8"/>
+    </svg>
     <div class="sec-head">
       <div style="display:flex;gap:12px;align-items:center">
         <div class="seal-lg" style="width:58px;height:58px"><img src="./assets/logo-luxury.jpg" alt="Feather &amp; Fin Freedom Initiative"></div>
@@ -2979,7 +3301,8 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
 /* =========================================================
    1. LIVING ANIMATED SUNLIT LAGOON, SKY BIRDS, TAP-TO-FEED & AUDIO
    ========================================================= */
-let dropFoodAt = () => {}, dropFoodCluster = () => {};
+window.dropFoodAt = () => {};
+window.dropFoodCluster = () => {};
 (function initSunlitScene() {
   const canvas = document.getElementById('scene-canvas');
   if (!canvas) return;
@@ -2989,7 +3312,7 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
 
   function resize() {
     w = window.innerWidth; h = window.innerHeight;
-    dpr = (w * h > 850000) ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+    dpr = 1;
     canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
@@ -3002,14 +3325,15 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
     { body:'#1ec8f3', fin:'#ff3f5e', stripe:'#ffffff', kind:'tetra' },
     { body:'#ffae2b', fin:'#fff1c1', stripe:'#ff6a2b', kind:'goldfish' },
     { body:'#65dc8c', fin:'#b6ffb0', stripe:'#1c6b4e', kind:'guppy' },
+    { body:'#ff621f', fin:'#ffe8c2', stripe:'#ffffff', kind:'clown' },
     { body:'#ff5d9e', fin:'#ffe066', stripe:'#ffffff', kind:'cichlid' }
   ];
-  const swimmers = Array.from({ length: 18 }, (_, i) => {
+  const swimmers = Array.from({ length: 13 }, (_, i) => {
     const sp = species[i % species.length];
     return {
       x: Math.random() * (w || 1000),
-      y: (h || 700) * (0.16 + (i % 7) * 0.105),
-      vx: (i % 2 === 0 ? 1 : -1) * (0.45 + Math.random() * 0.62),
+      y: (h || 700) * (0.16 + (i % 6) * 0.12),
+      vx: (i % 2 === 0 ? 1 : -1) * (0.45 + Math.random() * 0.65),
       vy: 0,
       size: sp.kind === 'tetra' ? 10.5 : sp.kind === 'koi' ? 20 : 14 + (i % 3) * 3,
       sp,
@@ -3017,16 +3341,62 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
     };
   });
 
-  const birds = Array.from({ length: 9 }, (_, i) => ({
+  const turtles = Array.from({ length: 2 }, (_, i) => ({
+    x: i === 0 ? (w || 1000) * 0.25 : (w || 1000) * 0.78,
+    y: (h || 700) * (0.76 + i * 0.08),
+    vx: (i % 2 === 0 ? 1 : -1) * 0.34,
+    phase: i * 2.1,
+    size: 16 + i * 4
+  }));
+
+  const birds = Array.from({ length: 8 }, (_, i) => ({
     x: Math.random() * (w || 1000),
-    y: 34 + i * 20,
-    vx: (i % 3 === 0 ? 0.78 : 0.5) + i * 0.08,
+    y: 30 + (i % 6) * 24,
+    vx: (i % 3 === 0 ? 0.78 : 0.5) + i * 0.07,
     phase: i * 1.15,
-    col: i % 2 === 0 ? 'rgba(255, 252, 232, 0.88)' : 'rgba(255, 225, 130, 0.88)',
+    col: i % 3 === 0 ? 'rgba(255, 252, 232, 0.92)' : i % 3 === 1 ? 'rgba(255, 220, 110, 0.92)' : 'rgba(134, 247, 200, 0.9)',
     s: 0.9 + (i % 3) * 0.22
   }));
 
-  const bubbles = Array.from({ length: 34 }, () => ({
+  const butterflies = Array.from({ length: 5 }, (_, i) => ({
+    x: Math.random() * (w || 1000),
+    y: 52 + Math.random() * 150,
+    vx: (i % 2 === 0 ? 1 : -1) * (0.42 + Math.random() * 0.38),
+    phase: Math.random() * Math.PI * 2,
+    col: ['#ffd166', '#80ffdb', '#ff9ebb', '#9bf6ff', '#caffbf'][i % 5]
+  }));
+
+  const fireflies = Array.from({ length: 10 }, (_, i) => ({
+    x: Math.random() * (w || 1000),
+    y: (h || 700) * (0.74 + Math.random() * 0.2),
+    r: 1.8 + Math.random() * 2.2,
+    phase: Math.random() * Math.PI * 2,
+    vx: (Math.random() - 0.5) * 0.24,
+    vy: -0.08 + Math.random() * 0.16,
+    col: i % 2 === 0 ? '#ffe680' : '#8affd4'
+  }));
+
+  const motes = Array.from({ length: 12 }, () => ({
+    x: Math.random() * (w || 1000),
+    y: (h || 700) * (0.14 + Math.random() * 0.78),
+    r: 1.4 + Math.random() * 2.4,
+    vx: (Math.random() - 0.5) * 0.22,
+    vy: -0.15 - Math.random() * 0.28,
+    phase: Math.random() * Math.PI * 2,
+    col: Math.random() > 0.4 ? '#fff6bd' : '#7ef9ff'
+  }));
+  let ptrX = -999, ptrY = -999, lastWake = 0;
+  document.addEventListener('pointermove', e => {
+    ptrX = e.clientX; ptrY = e.clientY;
+    const now = performance.now();
+    if (!reduced && now - lastWake > 450) {
+      lastWake = now;
+      ripples.push({ x: ptrX, y: ptrY, r: 2, a: 0.32 });
+      if (ripples.length > 10) ripples.shift();
+    }
+  }, { passive: true });
+
+  const bubbles = Array.from({ length: 20 }, () => ({
     x: Math.random() * (w || 1000),
     y: Math.random() * (h || 700),
     r: 2.5 + Math.random() * 6.5,
@@ -3036,8 +3406,8 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
   const pellets = [];
   const ripples = [];
 
-  dropFoodAt = function (cx, cy) {
-    ripples.push({ x: cx, y: cy, r: 4, a: 0.8 });
+  window.dropFoodAt = function (cx, cy) {
+    ripples.push({ x: cx, y: cy, r: 4, a: 0.85 });
     for (let k = 0; k < 5; k++) {
       pellets.push({
         x: cx + (Math.random() - 0.5) * 34,
@@ -3048,16 +3418,22 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
     }
     if (pellets.length > 40) pellets.splice(0, pellets.length - 40);
   };
-  dropFoodCluster = function () {
+  window.dropFoodCluster = function () {
     const cx = w * (0.25 + Math.random() * 0.5), cy = h * (0.25 + Math.random() * 0.35);
-    dropFoodAt(cx, cy);
+    window.dropFoodAt(cx, cy);
     if (typeof toast === 'function') toast('Dropped lagoon pellets — watch the fish swim up!');
   };
 
   document.addEventListener('pointerdown', e => {
     if (e.target.closest('a,button,input,select,textarea,label,.modal-card,.tile,.mood-card,.freedom-tier,.swatch')) return;
-    dropFoodAt(e.clientX, e.clientY);
+    window.dropFoodAt(e.clientX, e.clientY);
   }, { passive: true });
+
+  const sparks = [];
+  window._ffPushSparks = function (arr) {
+    for (let i = 0; i < arr.length; i++) sparks.push(arr[i]);
+    if (sparks.length > 90) sparks.splice(0, sparks.length - 90);
+  };
 
   function drawFish(f, t) {
     const dir = f.vx >= 0 ? 1 : -1;
@@ -3084,14 +3460,26 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
     ctx.closePath();
     ctx.fill();
 
-    // Lightweight body + subtle highlight stripe (zero per-frame gradient allocations)
+    // Lightweight body + clownfish bands or highlight stripe (zero per-frame gradient allocations)
     ctx.fillStyle = f.sp.body;
     ctx.beginPath();
     ctx.ellipse(0, 0, f.size, f.size * 0.48, 0, 0, Math.PI * 2);
     ctx.fill();
-    ctx.fillStyle = f.sp.stripe;
+    if (f.sp.kind === 'clown') {
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(-f.size * 0.28, -f.size * 0.42, f.size * 0.16, f.size * 0.84);
+      ctx.fillRect(f.size * 0.16, -f.size * 0.4, f.size * 0.15, f.size * 0.8);
+    } else {
+      ctx.fillStyle = f.sp.stripe;
+      ctx.beginPath();
+      ctx.ellipse(0, -f.size * 0.14, f.size * 0.65, f.size * 0.14, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Pectoral fluttering fin + tail wag
+    ctx.fillStyle = f.sp.fin;
     ctx.beginPath();
-    ctx.ellipse(0, -f.size * 0.14, f.size * 0.65, f.size * 0.14, 0, 0, Math.PI * 2);
+    ctx.ellipse(-f.size * 0.05, f.size * 0.22, f.size * 0.32, f.size * 0.14, 0.4 + Math.sin(t * 0.012 + f.phase) * 0.28, 0, Math.PI * 2);
     ctx.fill();
 
     // Bright eye
@@ -3122,9 +3510,49 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
     ctx.restore();
   }
 
+  function drawButterfly(bf, t) {
+    const wing = 0.35 + Math.abs(Math.sin(t * 0.014 + bf.phase)) * 0.65;
+    ctx.save();
+    ctx.translate(bf.x, bf.y);
+    ctx.globalAlpha = 0.85;
+    ctx.fillStyle = bf.col;
+    ctx.beginPath();
+    ctx.ellipse(-4 * wing, -3, 5.5 * wing, 4, -0.35, 0, Math.PI * 2);
+    ctx.ellipse(4 * wing, -3, 5.5 * wing, 4, 0.35, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-3 * wing, 3, 3.8 * wing, 3, 0.3, 0, Math.PI * 2);
+    ctx.ellipse(3 * wing, 3, 3.8 * wing, 3, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawTurtle(tr, t) {
+    const dir = tr.vx >= 0 ? 1 : -1;
+    const stroke = Math.sin(t * 0.004 + tr.phase) * 0.45;
+    ctx.save();
+    ctx.translate(tr.x, tr.y + Math.sin(t * 0.002 + tr.phase) * 4);
+    ctx.scale(dir, 1);
+    ctx.globalAlpha = 0.72;
+    ctx.fillStyle = '#8ce8ff';
+    ctx.beginPath();
+    ctx.ellipse(tr.size * 0.2, -tr.size * 0.55, tr.size * 0.45, tr.size * 0.18, -0.5 + stroke, 0, Math.PI * 2);
+    ctx.ellipse(tr.size * 0.2, tr.size * 0.55, tr.size * 0.45, tr.size * 0.18, 0.5 - stroke, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#2d9d78';
+    ctx.beginPath();
+    ctx.ellipse(0, 0, tr.size * 0.72, tr.size * 0.48, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = '#ffd166';
+    ctx.beginPath();
+    ctx.arc(tr.size * 0.78, 0, tr.size * 0.24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
   let lastT = 0;
   function frame(t) {
-    if (t && lastT && t - lastT < 28) { raf = requestAnimationFrame(frame); return; }
+    if (t && lastT && t - lastT < 34) { raf = requestAnimationFrame(frame); return; }
     lastT = t;
     ctx.clearRect(0, 0, w, h);
     for (const b of bubbles) {
@@ -3132,13 +3560,17 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
         b.y += b.vy;
         if (b.y < -20) { b.y = h + 20; b.x = Math.random() * w; }
       }
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.48)';
       ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+      ctx.beginPath();
+      ctx.arc(b.x - b.r * 0.28, b.y - b.r * 0.28, Math.max(0.9, b.r * 0.22), 0, Math.PI * 2);
+      ctx.fill();
     }
     for (let i = ripples.length - 1; i >= 0; i--) {
       const rp = ripples[i];
@@ -3149,6 +3581,12 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
       ctx.stroke();
+      if (rp.r > 8) {
+        ctx.strokeStyle = `rgba(124, 245, 255, ${(rp.a * 0.6).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(rp.x, rp.y, rp.r * 0.56, 0, Math.PI * 2);
+        ctx.stroke();
+      }
     }
     for (let i = pellets.length - 1; i >= 0; i--) {
       const p = pellets[i];
@@ -3158,6 +3596,57 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
       ctx.beginPath();
       ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
       ctx.fill();
+    }
+    for (const ff of fireflies) {
+      if (!reduced) {
+        ff.x += ff.vx + Math.sin(t * 0.002 + ff.phase) * 0.2;
+        ff.y += ff.vy;
+        if (ff.y < h * 0.72) ff.y = h * 0.94;
+        if (ff.x > w + 10) ff.x = -10;
+        if (ff.x < -10) ff.x = w + 10;
+      }
+      ctx.globalAlpha = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(t * 0.005 + ff.phase));
+      ctx.fillStyle = ff.col;
+      ctx.beginPath();
+      ctx.arc(ff.x, ff.y, ff.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (const tr of turtles) {
+      if (!reduced) {
+        tr.x += tr.vx;
+        if (tr.x > w + 50) tr.x = -50;
+        if (tr.x < -50) tr.x = w + 50;
+      }
+      drawTurtle(tr, t);
+    }
+    for (const m of motes) {
+      if (!reduced) {
+        m.x += m.vx + Math.sin(t * 0.0012 + m.phase) * 0.18;
+        m.y += m.vy;
+        if (ptrX > 0) {
+          const dx = ptrX - m.x, dy = ptrY - m.y, d = Math.hypot(dx, dy);
+          if (d < 160 && d > 12) { m.x += (dx / d) * 0.35; m.y += (dy / d) * 0.35; }
+        }
+        if (m.y < -15) { m.y = h + 15; m.x = Math.random() * w; }
+        if (m.x > w + 15) m.x = -15;
+        if (m.x < -15) m.x = w + 15;
+      }
+      ctx.globalAlpha = 0.35 + 0.55 * (0.5 + 0.5 * Math.sin(t * 0.004 + m.phase));
+      ctx.fillStyle = m.col;
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    for (const bf of butterflies) {
+      if (!reduced) {
+        bf.x += bf.vx;
+        bf.y += Math.sin(t * 0.004 + bf.phase) * 0.55;
+        if (bf.x > w + 30) bf.x = -30;
+        if (bf.x < -30) bf.x = w + 30;
+      }
+      drawButterfly(bf, t);
     }
     for (const b of birds) {
       if (!reduced) { b.x += b.vx; b.y += Math.sin(t * 0.002 + b.phase) * 0.25; if (b.x > w + 50) { b.x = -50; b.y = 38 + Math.random() * 110; } }
@@ -3190,6 +3679,32 @@ let dropFoodAt = () => {}, dropFoodCluster = () => {};
         if (f.x < -55) f.x = w + 55;
       }
       drawFish(f, t);
+    }
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const s = sparks[i];
+      s.x += s.vx; s.y += s.vy; s.vy += s.g; s.vx *= 0.985;
+      s.life -= 0.024;
+      if (s.life <= 0) { sparks.splice(i, 1); continue; }
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, s.life);
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.rot += s.vr);
+      ctx.fillStyle = s.col;
+      if (s.shape === 'bubble') {
+        ctx.strokeStyle = s.col; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.arc(0, 0, s.sz, 0, Math.PI * 2); ctx.stroke();
+      } else if (s.shape === 'star') {
+        ctx.beginPath();
+        for (let k = 0; k < 4; k++) {
+          const a = (k * Math.PI) / 2;
+          ctx.lineTo(Math.cos(a) * s.sz * 1.4, Math.sin(a) * s.sz * 1.4);
+          ctx.lineTo(Math.cos(a + Math.PI / 4) * s.sz * 0.45, Math.sin(a + Math.PI / 4) * s.sz * 0.45);
+        }
+        ctx.closePath(); ctx.fill();
+      } else {
+        ctx.fillRect(-s.sz, -s.sz * 0.55, s.sz * 2, s.sz * 1.1);
+      }
+      ctx.restore();
     }
     if (!reduced) raf = requestAnimationFrame(frame);
   }
@@ -5487,9 +6002,9 @@ window.addEventListener('DOMContentLoaded', async function loadLive() {
     let ptrX = 0.35, ptrY = 0.75, tPtrX = 0.35, tPtrY = 0.75;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
-      w = Math.max(1, Math.floor(window.innerWidth * dpr));
-      h = Math.max(1, Math.floor(window.innerHeight * dpr));
+      const scale = 0.65;
+      w = Math.max(1, Math.floor(window.innerWidth * scale));
+      h = Math.max(1, Math.floor(window.innerHeight * scale));
       canvas.width = w;
       canvas.height = h;
       gl.viewport(0, 0, w, h);
@@ -5922,35 +6437,29 @@ window.addEventListener('DOMContentLoaded', async function loadLive() {
     const raw = el.getAttribute('data-scramble-phrases') || '';
     const phrases = raw.split('|').map(s => s.trim()).filter(Boolean);
     if (phrases.length < 2) return;
-    const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789·&';
+    el.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+    el.style.display = 'inline-block';
     let idx = 0;
 
-    function scrambleTo(target) {
+    function swapPhrase(target) {
       if (reducedMotion() || document.hidden) { el.textContent = target; return; }
-      const steps = 16;
-      let step = 0;
-      const timer = setInterval(() => {
-        step++;
-        const p = step / steps;
-        let out = '';
-        for (let i = 0; i < target.length; i++) {
-          if (target[i] === ' ') out += ' ';
-          else if (p * target.length > i) out += target[i];
-          else out += chars[Math.floor(Math.random() * chars.length)];
-        }
-        el.textContent = out;
-        if (step >= steps) {
-          clearInterval(timer);
-          el.textContent = target;
-        }
-      }, 36);
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(-3px)';
+      setTimeout(() => {
+        el.textContent = target;
+        el.style.transform = 'translateY(3px)';
+        requestAnimationFrame(() => {
+          el.style.opacity = '1';
+          el.style.transform = 'translateY(0)';
+        });
+      }, 210);
     }
 
     setInterval(() => {
       if (document.hidden || reducedMotion()) return;
       idx = (idx + 1) % phrases.length;
-      scrambleTo(phrases[idx]);
-    }, 6000);
+      swapPhrase(phrases[idx]);
+    }, 5200);
   })();
 
   /* 7. NumberTicker Animated Hero Counters */
@@ -5987,6 +6496,124 @@ window.addEventListener('DOMContentLoaded', async function loadLive() {
   const topCnt = document.getElementById('top-cart-count');
   const dockCnt = document.getElementById('dock-cart-count');
   if (topCnt && dockCnt) dockCnt.textContent = topCnt.textContent || '0';
+
+  /* 8. Celebratory Particle Bursts (shared #scene-canvas) + Ripple Clicks + Magnetic Buttons */
+  (function initCelebrationAndRipples() {
+    let lastPtr = { x: window.innerWidth * 0.5, y: window.innerHeight * 0.5 };
+    document.addEventListener('pointerdown', e => {
+      lastPtr = { x: e.clientX, y: e.clientY };
+      if (reducedMotion()) return;
+      const btn = e.target.closest('.btn, .cat-card');
+      if (btn) {
+        const r = btn.getBoundingClientRect();
+        const dot = document.createElement('span');
+        dot.className = 'ff-ripple-dot';
+        dot.style.left = `${e.clientX - r.left}px`;
+        dot.style.top = `${e.clientY - r.top}px`;
+        btn.appendChild(dot);
+        setTimeout(() => dot.remove(), 620);
+      }
+    }, { passive: true });
+
+    window.ffBurstAt = function (x, y, mode = 'celebrate') {
+      if (reducedMotion() || typeof window._ffPushSparks !== 'function') return;
+      const cx = typeof x === 'number' ? x : lastPtr.x;
+      const cy = typeof y === 'number' ? y : lastPtr.y;
+      const palettes = {
+        celebrate: ['#25d366', '#ffd166', '#46e2ff', '#ff7b9c', '#ffffff'],
+        aqua: ['#66e8ff', '#a8f9ff', '#ffd166', '#ffffff'],
+        gold: ['#ffd166', '#ffe892', '#ffffff', '#65dc8c']
+      };
+      const cols = palettes[mode] || palettes.celebrate;
+      const count = mode === 'aqua' ? 18 : 26;
+      const batch = [];
+      for (let i = 0; i < count; i++) {
+        const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const spd = 2.2 + Math.random() * 4.8;
+        batch.push({
+          x: cx, y: cy,
+          vx: Math.cos(ang) * spd,
+          vy: Math.sin(ang) * spd - (mode === 'aqua' ? 1.8 : 2.6),
+          g: mode === 'aqua' ? 0.04 : 0.14,
+          sz: 3 + Math.random() * 3.5,
+          rot: Math.random() * Math.PI,
+          vr: (Math.random() - 0.5) * 0.18,
+          life: 0.9 + Math.random() * 0.35,
+          col: cols[i % cols.length],
+          shape: mode === 'aqua' ? (i % 3 === 0 ? 'star' : 'bubble') : (i % 3 === 0 ? 'star' : 'confetti')
+        });
+      }
+      window._ffPushSparks(batch);
+    };
+
+    // Hook interactive store actions to fire celebration bursts
+    const origAddItem = window.addItem;
+    if (typeof origAddItem === 'function') {
+      window.addItem = function () {
+        const res = origAddItem.apply(this, arguments);
+        window.ffBurstAt(lastPtr.x, lastPtr.y, 'celebrate');
+        return res;
+      };
+    }
+    const origDropCluster = window.dropFoodCluster;
+    if (typeof origDropCluster === 'function') {
+      window.dropFoodCluster = function () {
+        const res = origDropCluster.apply(this, arguments);
+        window.ffBurstAt(lastPtr.x, lastPtr.y, 'aqua');
+        return res;
+      };
+    }
+    const origOpenCert = window.openFreedomCert;
+    if (typeof origOpenCert === 'function') {
+      window.openFreedomCert = function () {
+        const res = origOpenCert.apply(this, arguments);
+        window.ffBurstAt(window.innerWidth * 0.5, window.innerHeight * 0.38, 'gold');
+        return res;
+      };
+    }
+    const origPickMood = window.pickMood;
+    if (typeof origPickMood === 'function') {
+      window.pickMood = function () {
+        const res = origPickMood.apply(this, arguments);
+        window.ffBurstAt(lastPtr.x, lastPtr.y, 'celebrate');
+        return res;
+      };
+    }
+    const origSetCat = window.setCat;
+    if (typeof origSetCat === 'function') {
+      window.setCat = function () {
+        const res = origSetCat.apply(this, arguments);
+        window.ffBurstAt(lastPtr.x, lastPtr.y, 'aqua');
+        return res;
+      };
+    }
+    const origToggleFx = window.toggleMotionMode;
+    if (typeof origToggleFx === 'function') {
+      window.toggleMotionMode = function () {
+        const res = origToggleFx.apply(this, arguments);
+        if (document.documentElement.dataset.fx !== 'calm') {
+          window.ffBurstAt(lastPtr.x, lastPtr.y, 'gold');
+        }
+        return res;
+      };
+    }
+
+    // Subtle magnetic pull on hero CTAs & 3D carousel buttons
+    document.querySelectorAll('.hero-box .btn, .carousel3d-controls .btn').forEach(btn => {
+      let r = null;
+      btn.addEventListener('pointerenter', () => { r = btn.getBoundingClientRect(); }, { passive: true });
+      btn.addEventListener('pointermove', e => {
+        if (reducedMotion() || !r) return;
+        const dx = ((e.clientX - r.left) / (r.width || 1) - 0.5) * 8;
+        const dy = ((e.clientY - r.top) / (r.height || 1) - 0.5) * 6;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      }, { passive: true });
+      btn.addEventListener('pointerleave', () => {
+        r = null;
+        btn.style.transform = '';
+      }, { passive: true });
+    });
+  })();
 })();
 </script>
 </body>

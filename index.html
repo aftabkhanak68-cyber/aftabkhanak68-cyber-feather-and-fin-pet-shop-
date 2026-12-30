@@ -302,11 +302,12 @@ main, footer { position: relative; z-index: 2; }
   text-overflow: ellipsis;
 }
 @media (max-width: 440px) {
-  .brand-mini .crest-sm { width: 36px; height: 36px; }
-  .brand-mini .title { font-size: 14.5px; }
-  .brand-mini .sub { font-size: 10.5px; }
+  .brand-mini .crest-sm { width: 34px; height: 34px; }
+  .brand-mini .title { font-size: 14px; }
+  .brand-mini .sub { font-size: 10px; }
   .top-actions { gap: 4px; }
-  .top-pill { padding: 6px 8px; font-size: 12px; gap: 4px; }
+  .top-pill { padding: 5px 8px; font-size: 11.5px; gap: 3px; }
+  .hide-xs { display: none; }
 }
 .desk-nav { display: none; gap: 4px; align-items: center; }
 .desk-nav a {
@@ -712,7 +713,6 @@ p.lead { margin: 4px 0 0; font-size: 14.5px; opacity: 0.95; max-width: 66ch; }
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
-  max-height: 268px;
   background: rgba(6, 46, 62, 0.22);
   display: grid;
   place-items: center;
@@ -861,8 +861,7 @@ p.lead { margin: 4px 0 0; font-size: 14.5px; opacity: 0.95; max-width: 66ch; }
 @keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
 .bundle-thumb {
   width: 100%;
-  aspect-ratio: 4 / 3;
-  max-height: 220px;
+  aspect-ratio: 1 / 1;
   border-radius: 16px;
   overflow: hidden;
   background: #e6f5eb;
@@ -1058,12 +1057,12 @@ details.faq p { margin: 8px 0 0; font-size: 14px; color: var(--muted-dark); }
 }
 @media (min-width: 940px) { #cart-bar { bottom: 20px; left: auto; right: 88px; width: 340px; } }
 .fab {
-  position: fixed; right: 16px; bottom: 88px; width: 58px; height: 58px; border-radius: 50%;
+  position: fixed; right: 12px; bottom: 82px; width: 50px; height: 50px; border-radius: 50%;
   background: linear-gradient(135deg, #25d366, #128c46); color: #fff;
-  display: grid; place-items: center; text-decoration: none; font-size: 27px;
+  display: grid; place-items: center; text-decoration: none; font-size: 23px;
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3); border: 2px solid rgba(255, 255, 255, 0.65); z-index: 36;
 }
-@media (min-width: 940px) { .fab { bottom: 20px; } }
+@media (min-width: 940px) { .fab { bottom: 20px; right: 16px; width: 58px; height: 58px; font-size: 27px; } }
 
 #toast-root { position: fixed; top: 74px; left: 16px; right: 16px; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; z-index: 90; }
 .toast-msg { pointer-events: auto; background: #1f5e3c; color: #fff; padding: 10px 18px; border-radius: 99px; font-weight: 800; font-size: 13.5px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28); max-width: 440px; text-align: center; }
@@ -1184,7 +1183,7 @@ footer a { color: #fff; font-weight: 800; }
   margin: 14px 0;
   box-shadow: 0 12px 28px rgba(16, 70, 52, 0.22);
 }
-@media (max-width: 780px) { .boarding-banner { grid-template-columns: 1fr; } }
+@media (max-width: 780px) { .boarding-banner { grid-template-columns: 1fr; } .boarding-photo { aspect-ratio: 1 / 1; } }
 .boarding-photo { position: relative; min-height: 220px; }
 .boarding-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .approval-gate {
@@ -1258,7 +1257,7 @@ footer a { color: #fff; font-weight: 800; }
   background: rgba(255, 253, 247, 0.92);
 }
 .dc-photo {
-  width: 100%; aspect-ratio: 4 / 3; max-height: 252px; border-radius: 16px; overflow: hidden; border: 1.5px solid #d4ead9; position: relative;
+  width: 100%; aspect-ratio: 1 / 1; border-radius: 16px; overflow: hidden; border: 1.5px solid #d4ead9; position: relative;
 }
 .dc-photo img { width: 100%; height: 100%; object-fit: cover; object-position: var(--img-pos, 50% 40%); display: block; transition: transform 0.35s ease; }
 .dc-card:hover .dc-photo img { transform: scale(1.05); }
@@ -1631,8 +1630,8 @@ p.lead, .hero-sub { text-wrap: pretty; }
   will-change: transform;
 }
 @media (max-width: 600px) {
-  .carousel3d-viewport { height: 282px; }
-  .carousel3d-ring { width: 184px; height: 226px; }
+  .carousel3d-viewport { height: 294px; }
+  .carousel3d-ring { width: 186px; height: 242px; }
 }
 .c3d-card {
   position: absolute;
@@ -1662,7 +1661,7 @@ p.lead, .hero-sub { text-wrap: pretty; }
   pointer-events: none;
 }
 @media (max-width: 600px) {
-  .c3d-card img { height: 154px; }
+  .c3d-card img { height: 174px; }
 }
 .c3d-meta {
   padding: 8px 10px;
@@ -1895,12 +1894,12 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
     </nav>
     <div class="top-actions">
       <button id="install-btn" class="top-pill" hidden onclick="installPwa()">⬇ App</button>
-      <button id="fx-btn" class="top-pill" onclick="toggleMotionMode()" title="Toggle WebGL Water Shader &amp; 3D Motion" aria-label="Toggle motion effects">✨ FX</button>
+      <button id="fx-btn" class="top-pill" onclick="toggleMotionMode()" title="Toggle WebGL Water Shader &amp; 3D Motion" aria-label="Toggle motion effects">✨<span class="hide-xs"> FX</span></button>
       <button id="sound-btn" class="top-pill" onclick="toggleNatureSound()" title="Toggle soothing birds &amp; water sound" aria-label="Toggle nature audio">🔇</button>
       <button class="top-pill" onclick="openCartDrawer()" aria-label="Open order bag">
         🛒 <span class="count-badge" id="top-cart-count">0</span>
       </button>
-      <a class="top-pill wa" id="top-wa" href="https://wa.me/918779487615" target="_blank" rel="noopener">💬 WhatsApp</a>
+      <a class="top-pill wa" id="top-wa" href="https://wa.me/918779487615" target="_blank" rel="noopener">💬<span class="hide-xs"> WhatsApp</span></a>
     </div>
   </div>
 </header>
@@ -2115,7 +2114,7 @@ html[data-fx="calm"] [data-reveal] { opacity: 1 !important; transform: none !imp
     <div class="dogs-cats-grid">
       <article class="cream-card dc-card">
         <div class="dc-photo">
-          <img src="./assets/catalog/golden-retriever.jpg" style="object-position:74% 36%" alt="Friendly Golden Retriever puppy available for ethical home match" loading="lazy" decoding="async">
+          <img src="./assets/catalog/golden-retriever.jpg" style="object-position:50% 50%" alt="Friendly Golden Retriever puppy available for ethical home match" loading="lazy" decoding="async">
           <span class="credit-pill">🐶 Dogs &amp; Puppies Desk</span>
         </div>
         <h3 style="margin:0;color:var(--brand-deep)">Healthy Puppies &amp; Family Breeds</h3>
@@ -3633,7 +3632,7 @@ const FF_IMG_FOCUS = {
   'sun-conure.jpg': { pos: '50% 26%' },
   'swordtail.jpg': { pos: '52% 48%' },
   'tank-setup.jpg': { pos: '50% 48%' },
-  'hblmkwvo.jpg': { pos: '42% 40%', zoom: 1.55, origin: '42% 42%' },
+  'hblmkwvo.jpg': { pos: '44% 52%', zoom: 1.4, origin: '44% 52%' },
   '91546jsq.jpg': { pos: '50% 44%' },
   '1fhewwq1.jpg': { pos: '70% 72%', zoom: 2.3, origin: '72% 76%' },
   '6fw86dm3.jpg': { fit: 'contain' },
@@ -5348,7 +5347,7 @@ window.addEventListener('DOMContentLoaded', async function loadLive() {
     const btn = document.getElementById('fx-btn');
     if (!btn) return;
     const isCalm = document.documentElement.dataset.fx === 'calm';
-    btn.textContent = isCalm ? '🌊 Calm' : '✨ FX';
+    btn.innerHTML = isCalm ? '🌊<span class="hide-xs"> Calm</span>' : '✨<span class="hide-xs"> FX</span>';
     btn.setAttribute('aria-pressed', isCalm ? 'false' : 'true');
   }
   window.toggleMotionMode = function () {
